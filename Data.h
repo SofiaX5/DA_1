@@ -7,10 +7,12 @@
 #include "City.h"
 #include "Reservoir.h"
 #include "Station.h"
+#include "/DataStructures/Graph.h"
 
+template<T>
 class Data {
 private:
-
+    Graph<string> graph;
 public:
     loadReservoirs();
     loadStations();
