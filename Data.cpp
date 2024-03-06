@@ -3,7 +3,7 @@
 //
 
 #include "Data.h"
-Data::loadReservoirs(){
+void Data::loadReservoirs(){
     ifstream in("Project1DataSetSmall/Reservoirs_Madeira.csv");
     vector<string> temp;
     string line;
@@ -15,11 +15,13 @@ Data::loadReservoirs(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         Reservoir reservoir = Reservoir(temp[0],temp[1],stoi(temp[2]),temp[3],stoi(temp[4]));
-        
+        graph.addVertex(temp[3]);
+        reservoirs.insert({ temp[3], reservoir});
         temp.clear();
     }
 }
-Data::loadStations(){
+
+void Data::loadStations(){
     ifstream in("Project1DataSetSmall/Stations_Madeira.csv");
     vector<string> temp;
     string line;
@@ -31,11 +33,13 @@ Data::loadStations(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         Station station = Station(stoi(temp[0]),temp[1]);
-
+        graph.addVertex(temp[1]);
+        stations.insert({ temp[1], station});
         temp.clear();
     }
 }
-Data::loadCities(){
+
+void Data::loadCities(){
     ifstream in("Project1DataSetSmall/Cities_Madeira.csv");
     vector<string> temp;
     string line;
@@ -47,11 +51,13 @@ Data::loadCities(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         City city = City(temp[0],stoi(temp[1]),temp[2],stoi(temp[3]),stoi(temp[4]));
-
+        graph.addVertex(temp[2]);
+        cities.insert({ temp[2], city});
         temp.clear();
     }
 }
-Data::loadPipes(){
+
+void Data::loadPipes(){
     ifstream in("Project1DataSetSmall/Pipes_Madeira.csv");
     vector<string> temp;
     string line;

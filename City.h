@@ -14,6 +14,8 @@ private:
     string code;
     int demand;
     int population;
+public:
+    City(string city_, int id_, string code_, int demand_, int population_);
 };
 
 

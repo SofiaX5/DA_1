@@ -9,15 +9,23 @@
 #include "Station.h"
 #include "/DataStructures/Graph.h"
 
-template<T>
+#include <fstream>
+#include <sstream>
+#include <unordered_map>
+
+
 class Data {
 private:
     Graph<string> graph;
+    unordered_map<string, Reservoir> reservoirs;
+    unordered_map<string, Station> stations;
+    unordered_map<string, City> cities;
+
 public:
-    loadReservoirs();
-    loadStations();
-    loadCities();
-    loadPipes();
+    void loadReservoirs();
+    void loadStations();
+    void loadCities();
+    void loadPipes();
 };
 
 

@@ -6,13 +6,14 @@
 #define PROJETODA1_STATION_H
 
 #include <string>
+using namespace std;
 
 class Station {
 private:
     int id;
     string code;
 public:
-    Station(id_,code_);
+    Station(int id_, string code_);
 };
 
 
