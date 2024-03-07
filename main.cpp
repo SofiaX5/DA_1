@@ -1,6 +1,7 @@
 #include <iostream>
+#include "Data.h"
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
+    Data::loadReservoirs();
     return 0;
 }

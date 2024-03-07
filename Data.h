@@ -7,7 +7,7 @@
 #include "City.h"
 #include "Reservoir.h"
 #include "Station.h"
-#include "/DataStructures/Graph.h"
+#include "DataStructures/Graph.h"
 
 #include <fstream>
 #include <sstream>
@@ -22,7 +22,7 @@ private:
     unordered_map<string, City> cities;
 
 public:
-    void loadReservoirs();
+    static void loadReservoirs();
     void loadStations();
     void loadCities();
     void loadPipes();
