@@ -3,7 +3,7 @@
 //
 
 #include "Data.h"
-void Data::loadReservoirs(){
+void Data::loadReservoirs(Graph<string> *graph, unordered_map<string, Reservoir> *reservoirs){
     ifstream in("Reservoir.csv");
     vector<string> temp;
     string line;
@@ -15,13 +15,13 @@ void Data::loadReservoirs(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         Reservoir reservoir = Reservoir(temp[0],temp[1],stoi(temp[2]),temp[3],stoi(temp[4]));
-        graph.addVertex(temp[3]);
-        reservoirs.insert({ temp[3], reservoir});
+        graph->addVertex(temp[3]);
+        reservoirs->insert({ temp[3], reservoir});
         temp.clear();
     }
 }
 
-void Data::loadStations(){
+void Data::loadStations(Graph<string> *graph, unordered_map<string, Station> *stations){
     ifstream in("Stations.csv");
     vector<string> temp;
     string line;
@@ -33,13 +33,13 @@ void Data::loadStations(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         Station station = Station(stoi(temp[0]),temp[1]);
-        graph.addVertex(temp[1]);
-        stations.insert({ temp[1], station});
+        graph->addVertex(temp[1]);
+        stations->insert({ temp[1], station});
         temp.clear();
     }
 }
 
-void Data::loadCities(){
+void Data::loadCities(Graph<string> *graph, unordered_map<string, City> *cities){
     ifstream in("Cities.csv");
     vector<string> temp;
     string line;
@@ -51,14 +51,14 @@ void Data::loadCities(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         City city = City(temp[0],stoi(temp[1]),temp[2],stoi(temp[3]),stoi(temp[4]));
-        graph.addVertex(temp[2]);
-        cities.insert({ temp[2], city});
+        graph->addVertex(temp[2]);
+        cities->insert({ temp[2], city});
         temp.clear();
     }
 }
 
-void Data::loadPipes(){
-    ifstream in("Pipes_Madeira.csv");
+void Data::loadPipes(Graph<string> *graph){
+    ifstream in("Pipes.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -69,9 +69,9 @@ void Data::loadPipes(){
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         if (stoi(temp[3]))
-            graph.addEdge(temp[0], temp[1], stoi(temp[2]));
+            graph->addEdge(temp[0], temp[1], stoi(temp[2]));
         else
-            graph.addBidirectionalEdge(temp[0], temp[1], stoi(temp[2]));
+            graph->addBidirectionalEdge(temp[0], temp[1], stoi(temp[2]));
         temp.clear();
     }
 }

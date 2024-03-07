@@ -16,16 +16,10 @@
 
 class Data {
 public:
-    Graph<string> graph;
-    unordered_map<string, Reservoir> reservoirs;
-    unordered_map<string, Station> stations;
-    unordered_map<string, City> cities;
-
-public:
-    static void loadReservoirs();
-    void loadStations();
-    void loadCities();
-    void loadPipes();
+    static void loadReservoirs(Graph<string> *graph, unordered_map<string, Reservoir> *reservoirs);
+    static void loadStations(Graph<string> *graph, unordered_map<string, Station> *stations);
+    static void loadCities(Graph<string> *graph, unordered_map<string, City> *cities);
+    static void loadPipes(Graph<string> *graph);
 };
 
 
