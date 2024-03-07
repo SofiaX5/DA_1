@@ -15,7 +15,7 @@
 
 
 class Data {
-private:
+public:
     Graph<string> graph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
