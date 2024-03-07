@@ -4,7 +4,7 @@
 
 #include "Data.h"
 void Data::loadReservoirs(){
-    ifstream in("Project1DataSetSmall/Reservoirs_Madeira.csv");
+    ifstream in("Reservoir.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -22,7 +22,7 @@ void Data::loadReservoirs(){
 }
 
 void Data::loadStations(){
-    ifstream in("Project1DataSetSmall/Stations_Madeira.csv");
+    ifstream in("Stations.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -40,7 +40,7 @@ void Data::loadStations(){
 }
 
 void Data::loadCities(){
-    ifstream in("Project1DataSetSmall/Cities_Madeira.csv");
+    ifstream in("Cities.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -58,7 +58,7 @@ void Data::loadCities(){
 }
 
 void Data::loadPipes(){
-    ifstream in("Project1DataSetSmall/Pipes_Madeira.csv");
+    ifstream in("Pipes_Madeira.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha

@@ -7,7 +7,7 @@
 #include "City.h"
 #include "Reservoir.h"
 #include "Station.h"
-#include "/DataStructures/Graph.h"
+#include "DataStructures/Graph.h"
 
 #include <fstream>
 #include <sstream>
@@ -15,7 +15,7 @@
 
 
 class Data {
-private:
+public:
     Graph<string> graph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
