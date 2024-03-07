@@ -68,8 +68,10 @@ void Data::loadPipes(){
         string eachWord;
 
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
-
-
+        if (stoi(temp[3]))
+            graph.addEdge(temp[0], temp[1], stoi(temp[2]));
+        else
+            graph.addBidirectionalEdge(temp[0], temp[1], stoi(temp[2]));
         temp.clear();
     }
 }

@@ -22,7 +22,7 @@ public:
     unordered_map<string, City> cities;
 
 public:
-    void loadReservoirs();
+    static void loadReservoirs();
     void loadStations();
     void loadCities();
     void loadPipes();
