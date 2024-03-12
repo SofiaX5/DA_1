@@ -14,6 +14,7 @@ public:
     unordered_map<string, City> cities;
 public:
     void loadInfos();
+    double edmondsKarp(Graph<string> *g, string target);
 };
 
 
