@@ -75,11 +75,6 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
     Vertex<string>* t = g->findVertex(target);
-    for (auto v : g->getVertexSet()) {
-        for (auto e: v->getAdj()) {
-            e->setFlow(0);
-        }
-    }
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R'){                   // To confirm that it is a Reservoir
             while(findAugmentingPath(g, s, t) ) {
@@ -89,6 +84,33 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
             }
         }
     }
-
     return total;
+}
+
+Graph<string>* Menu::getGraph(){
+    return &graph;
+}
+string Menu::checkCity(string s){
+    auto k = cities.find(s);
+    if (k != nullptr) return s;
+    for (auto pair : cities){
+        if (pair.second.getName() == s) return pair.first;
+    }
+    return "";
+}
+string Menu::checkReservoir(string s){
+    auto k = reservoirs.find(s);
+    if (k != nullptr) return s;
+    for (auto pair : reservoirs){
+        if (pair.second.getName() == s) return pair.first;
+    }
+    return "";
+}
+string Menu::checkStation(string s){
+    auto k = stations.find(s);
+    if (k != nullptr) return s;
+    string concat = "PS_" + s;
+    k = stations.find(concat);
+    if (k != nullptr) return s;
+    return "";
 }

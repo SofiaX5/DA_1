@@ -1,13 +1,11 @@
 #include <iostream>
-#include "Menu.h"
+#include "DisplayMenu.h"
+#include <sstream>
 
 int main() {
-    Menu menu = Menu();
-    menu.loadInfos();
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.graph,v->getInfo())<< endl;
-        }
-    }
+    DisplayMenu displayMenu = DisplayMenu();
+    displayMenu.menu = Menu();
+    displayMenu.menu.loadInfos();
+    displayMenu.Base();
     return 0;
 }
