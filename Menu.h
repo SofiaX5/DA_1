@@ -15,6 +15,8 @@ private:
     vector<int> results;
 public:
     string checkCity(string s);
+    string checkReservoir(string s);
+    string checkStation(string s);
     void loadInfos();
     double edmondsKarp(Graph<string> *g, string target);
     void showChanges(vector<int> prev);

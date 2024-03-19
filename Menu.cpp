@@ -98,3 +98,19 @@ string Menu::checkCity(string s){
     }
     return "";
 }
+string Menu::checkReservoir(string s){
+    auto k = reservoirs.find(s);
+    if (k != nullptr) return s;
+    for (auto pair : reservoirs){
+        if (pair.second.getName() == s) return pair.first;
+    }
+    return "";
+}
+string Menu::checkStation(string s){
+    auto k = stations.find(s);
+    if (k != nullptr) return s;
+    string concat = "PS_" + s;
+    k = stations.find(concat);
+    if (k != nullptr) return s;
+    return "";
+}

@@ -15,6 +15,9 @@ public:
     void Base();
     void MaxFlow();
     void Changes();
+        void changeReservoir();
+        void changeStation();
+        void changePipe();
 };
 
 
