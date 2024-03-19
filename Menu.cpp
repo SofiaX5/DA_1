@@ -92,3 +92,28 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
 
     return total;
 }
+
+
+void Menu::copyBaseGraph(Graph<string> *g) {
+    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
+        g->addVertex(vertex->getInfo());
+
+    for (auto vertex: graph.getVertexSet())
+        for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
+            g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+}
+
+
+void Menu::removeReservoirOrStation(string code) {
+    Vertex<string>* vertex = auxGraph.findVertex(code);
+    for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
+        string codeSour = inc->getDest()->getInfo();
+        auxGraph.removeEdge(codeSour, code);
+    }
+    auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
+}
+
+
+void Menu::removePipeline(string codeSour, string codeDest) {
+    auxGraph.removeEdge(codeSour, codeDest);
+}
