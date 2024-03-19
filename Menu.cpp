@@ -146,3 +146,4 @@ void Menu::removeReservoirOrStation(string code) {
 
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
+}
