@@ -7,18 +7,26 @@
 #include "Data.h"
 
 class Menu {
-public:
+private:
     Graph<string> graph;
     Graph<string> auxGraph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
     unordered_map<string, City> cities;
+    vector<int> results;
 public:
+    string checkCity(string s);
+    string checkReservoir(string s);
+    string checkStation(string s);
     void loadInfos();
     double edmondsKarp(Graph<string> *g, string target);
+
     void copyBaseGraph(Graph<string> *g);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
+
+    void showChanges(vector<int> prev);
+    Graph<string>* getGraph();
 };
 
 

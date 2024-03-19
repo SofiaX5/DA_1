@@ -11,7 +11,7 @@ using namespace std;
 
 
 class Reservoir {
-public:
+private:
     string name;
     string municipality;
     int id;
@@ -19,6 +19,7 @@ public:
     int maxDelivery;
 public:
     Reservoir(string name_, string municipality_, int id_, string code_, int maxDelivery_);
+    string getName();
 };
 
 

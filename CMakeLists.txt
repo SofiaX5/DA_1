@@ -8,4 +8,4 @@ add_executable(Projeto1 main.cpp
         Data.cpp
         Reservoir.cpp
         Station.cpp
-        City.cpp Menu.h Menu.cpp)
+        City.cpp Menu.h Menu.cpp DisplayMenu.h DisplayMenu.cpp)

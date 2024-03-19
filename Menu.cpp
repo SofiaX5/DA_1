@@ -10,6 +10,8 @@ void Menu::loadInfos() {
     Data::loadCities(&graph, &cities);
     Data::loadPipes(&graph);
 }
+
+
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
     if (!w->isVisited() && residual > 0) {
@@ -18,6 +20,7 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
         q.push(w);
     }
 }
+
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
     for(auto v : g->getVertexSet()) {
@@ -40,6 +43,7 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
     }
     return t->isVisited();
 }
+
 template <class T>
 double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
     double f = INF;
@@ -56,6 +60,7 @@ double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
     }
     return f;
 }
+
 template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     for (auto v = t; v != s; ) {
@@ -75,11 +80,6 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
     Vertex<string>* t = g->findVertex(target);
-    for (auto v : g->getVertexSet()) {
-        for (auto e: v->getAdj()) {
-            e->setFlow(0);
-        }
-    }
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R'){                   // To confirm that it is a Reservoir
             while(findAugmentingPath(g, s, t) ) {
@@ -89,8 +89,40 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
             }
         }
     }
-
     return total;
+}
+
+
+Graph<string>* Menu::getGraph(){
+    return &graph;
+}
+
+string Menu::checkCity(string s){
+    auto k = cities.find(s);
+    if (k != nullptr) return s;
+    for (auto pair : cities){
+        if (pair.second.getName() == s) return pair.first;
+    }
+    return "";
+}
+
+string Menu::checkReservoir(string s){
+    auto k = reservoirs.find(s);
+    if (k != nullptr) return s;
+    for (auto pair : reservoirs){
+        if (pair.second.getName() == s) return pair.first;
+    }
+    return "";
+}
+
+string Menu::checkStation(string s){
+    auto k = stations.find(s);
+    if (k != nullptr) return s;
+    string concat = "PS_" + s;
+    k = stations.find(concat);
+    if (k != nullptr) return s;
+    return "";
+
 }
 
 
@@ -103,7 +135,6 @@ void Menu::copyBaseGraph(Graph<string> *g) {
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 }
 
-
 void Menu::removeReservoirOrStation(string code) {
     Vertex<string>* vertex = auxGraph.findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
@@ -113,7 +144,5 @@ void Menu::removeReservoirOrStation(string code) {
     auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
 }
 
-
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
-}

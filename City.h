@@ -16,6 +16,7 @@ private:
     int population;
 public:
     City(string city_, int id_, string code_, int demand_, int population_);
+    string getName();
 };
 
 

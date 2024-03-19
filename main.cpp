@@ -1,10 +1,8 @@
 #include <iostream>
-#include "Menu.h"
+#include "DisplayMenu.h"
+#include <sstream>
 
 int main() {
-    Menu menu = Menu();
-    menu.loadInfos();
-
     /*
     menu.copyBaseGraph(&menu.auxGraph);
 
@@ -20,7 +18,13 @@ int main() {
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
         }
     }
+    */
+    Menu menu = Menu();
+    menu.loadInfos();
 
+    DisplayMenu displayMenu = DisplayMenu();
+    displayMenu.menu = Menu();
+    displayMenu.menu.loadInfos();
+    displayMenu.Base();
     return 0;
-     */
 }
