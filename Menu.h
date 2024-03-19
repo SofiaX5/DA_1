@@ -7,14 +7,19 @@
 #include "Data.h"
 
 class Menu {
-public:
+private:
     Graph<string> graph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
     unordered_map<string, City> cities;
+    vector<int> results;
 public:
+    string checkCity(string s);
     void loadInfos();
     double edmondsKarp(Graph<string> *g, string target);
+    void showChanges(vector<int> prev);
+    Graph<string>* getGraph();
+
 };
 
 
