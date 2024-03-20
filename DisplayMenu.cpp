@@ -8,19 +8,23 @@
 
 void DisplayMenu::Base(){
 
-    cout << "####################################" << endl;
+    cout << "----------------------------| Menu |----------------------------" << endl;
     cout << " 1-> Maximum amount of water for a a city" << endl; // 2.1
     cout << " 2-> Cities that cannot be supplied by the desired water rate" << endl; // 2.2
     cout << " 3-> Balanced distribution of water to each city" << endl; // 2.3
     cout << " 4-> Change network" << endl;
     cout << " 0-> Close menu" << endl;
-    cout << "####################################" << endl << endl;
+    cout << "----------------------------------------------------------------" << endl;
 
-    int k;
-    std::cout<<" Opcao: ";
-    std::cin>>k;
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
+    }
+    int option = stoi(k);
 
-    switch (k){
+    switch (option){
         case 1:
             MaxFlow();
         case 2:
@@ -32,8 +36,8 @@ void DisplayMenu::Base(){
         default:
             break;
     }
-
-    Base();
+    cout << endl;
+    Base(); // depois retirar
 }
 void DisplayMenu::MaxFlow(){
     cout << "####################################" << endl;
