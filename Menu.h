@@ -7,7 +7,7 @@
 #include "Data.h"
 
 class Menu {
-private:
+public:
     Graph<string> graph;
     Graph<string> auxGraph;
     unordered_map<string, Reservoir> reservoirs;
@@ -19,13 +19,13 @@ public:
     string checkReservoir(string s);
     string checkStation(string s);
     void loadInfos();
-    double edmondsKarp(Graph<string> *g, string target);
+    double edmondsKarp(Graph<string> *g,string source, string target, double maxV = INT16_MAX);
+    double avgDiffereceFlowCapacity(int& maxDiff);
 
     void copyBaseGraph(Graph<string> *g);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
-
-    void showChanges(vector<int> prev);
+    
     Graph<string>* getGraph();
 };
 

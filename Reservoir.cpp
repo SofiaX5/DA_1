@@ -9,3 +9,6 @@ name(name_),municipality(municipality_),id(id_),code(code_),maxDelivery(maxDeliv
 string Reservoir::getName(){
     return name;
 }
+int Reservoir::getMaxDelivery(){
+    return maxDelivery;
+}
