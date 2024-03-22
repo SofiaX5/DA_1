@@ -32,7 +32,9 @@ public:
     double getDist() const;
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
+    pair<double,int> getCombin() const;
 
+    void setCombin(pair<double,int> p);
     void setInfo(T info);
     void setVisited(bool visited);
     void setProcesssing(bool processing);
@@ -54,6 +56,7 @@ protected:
     unsigned int indegree; // used by topsort
     double dist = 0;
     Edge<T> *path = nullptr;
+    pair<double,int> combin;
 
     std::vector<Edge<T> *> incoming; // incoming edges
 
@@ -243,6 +246,15 @@ template <class T>
 std::vector<Edge<T> *> Vertex<T>::getIncoming() const {
     return this->incoming;
 }
+template <class T>
+pair<double,int> Vertex<T>::getCombin() const {
+    return combin;
+}
+template <class T>
+void Vertex<T>::setCombin(pair<double,int> p) {
+    combin = p;
+}
+
 
 template <class T>
 void Vertex<T>::setInfo(T in) {

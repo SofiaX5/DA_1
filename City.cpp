@@ -9,3 +9,7 @@ City::City(string city_, int id_, string code_, int demand_, int population_):
 string City::getName(){
     return city;
 }
+
+int City::getDemand() {
+    return demand;
+}
