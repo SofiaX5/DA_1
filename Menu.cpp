@@ -13,11 +13,9 @@ void Menu::loadInfos() {
 }
 template <class T>
 bool isCycle(Vertex<T> *s, Vertex<T> *t){
-    cout << s->getInfo() << "!!!!!!!!!" << t->getInfo();
     if (s == t) return true;
     while (s->getPath() != nullptr && s->getInfo()[0] != 'R'){
         if (s->getPath()->getOrig() == t) return true;
-        cout << s->getInfo();
         s = s->getPath()->getOrig();
     }
     return false;
@@ -26,7 +24,6 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
     if (residual > 0 && !isCycle(e->getOrig(),w)){
-        cout << "passou";
         if (!w->isVisited()){
             w->setVisited(true);
             w->setPath(e);
@@ -35,7 +32,6 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
         }else{
             int newV = min(e->getOrig()->getCombin().first,residual) * (e->getOrig()->getCombin().second+1);
             int lastV = w->getCombin().first * w->getCombin().second;
-            cout << newV<<","<<lastV;
             if (newV > lastV){
                 w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
                 w->setPath(e);
@@ -43,7 +39,6 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
             }
         }
     }
-    cout << endl;
 }
 
 template <class T>
@@ -106,13 +101,18 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
+    int maxDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
             s->setCombin({INT16_MAX, 0});
-            while (findAugmentingPath(g, s, t)) {
+            while (total < maxDemand && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
-                cout << "f is " << f << endl;
+                if (total + f > maxDemand){
+                    augmentFlowAlongPath(s, t, maxDemand - total);
+                    total = maxDemand;
+                     break;
+                }
                 total += f;
                 augmentFlowAlongPath(s, t, f);
             }
