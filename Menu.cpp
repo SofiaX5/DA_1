@@ -11,12 +11,22 @@ void Menu::loadInfos() {
     Data::loadCities(&graph, &cities);
     Data::loadPipes(&graph);
 }
-
+template <class T>
+bool isCycle(Vertex<T> *s, Vertex<T> *t){
+    cout << s->getInfo() << "!!!!!!!!!" << t->getInfo();
+    if (s == t) return true;
+    while (s->getPath() != nullptr && s->getInfo()[0] != 'R'){
+        if (s->getPath()->getOrig() == t) return true;
+        cout << s->getInfo();
+        s = s->getPath()->getOrig();
+    }
+    return false;
+}
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (residual > 0){
-        cout << e->getOrig()->getInfo() << ":" << w->getInfo() << endl;
+    if (residual > 0 && !isCycle(e->getOrig(),w)){
+        cout << "passou";
         if (!w->isVisited()){
             w->setVisited(true);
             w->setPath(e);
@@ -25,7 +35,7 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
         }else{
             int newV = min(e->getOrig()->getCombin().first,residual) * (e->getOrig()->getCombin().second+1);
             int lastV = w->getCombin().first * w->getCombin().second;
-            cout << newV<<","<<lastV<< endl;
+            cout << newV<<","<<lastV;
             if (newV > lastV){
                 w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
                 w->setPath(e);
@@ -33,27 +43,30 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
             }
         }
     }
+    cout << endl;
 }
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
+    int maxAttemps = 100;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
     s->setVisited(true);
     std::queue<Vertex<T> *> q;
     q.push(s);
-    while(! q.empty()) {
+    while(!q.empty() && !(t->isVisited() && maxAttemps <= 0)) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
-        /*for(auto e: v->getIncoming()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+        for(auto e: v->getIncoming()) {
+            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
-        }*/
+        }
+        maxAttemps--;
     }
     return t->isVisited();
 }
@@ -94,13 +107,17 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
     Vertex<string>* t = g->findVertex(target);
-    auto s = graph.findVertex("1");
-    s->setCombin({INT16_MAX,0});
-    findAugmentingPath(g, s, t);
-        double f = findMinResidualAlongPath(s, t);
-        total += f;
-        augmentFlowAlongPath(s, t, f);
-
+    for (Vertex<string> *s : g->getVertexSet()){
+        if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
+            s->setCombin({INT16_MAX, 0});
+            while (findAugmentingPath(g, s, t)) {
+                double f = findMinResidualAlongPath(s, t);
+                cout << "f is " << f << endl;
+                total += f;
+                augmentFlowAlongPath(s, t, f);
+            }
+        }
+    }
     return total;
 }
 
