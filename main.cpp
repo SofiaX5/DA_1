@@ -5,15 +5,25 @@
 int main() {
     Menu menu = Menu();
     menu.loadInfos();
-    int total{};
-    for (Vertex<string> *s : menu.graph.getVertexSet())
-        if (s->getInfo()[0] == 'C'){
-            double f = menu.edmondsKarp(&menu.graph,s->getInfo());
-            cout << s->getInfo() << ":" << f << "," << menu.cities.find(s->getInfo())->second.getDemand() << endl;
+    /*
+    menu.copyBaseGraph(&menu.auxGraph);
+
+    menu.removePipeline("R_22", "R_20");
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.graph,v->getInfo())<< endl;
+        }
+    }
+    */
+    int total = 0;
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            double f = menu.edmondsKarp(&menu.graph,v->getInfo());
+            cout <<v->getInfo()<<" : "<<f<< endl;
             total += f;
         }
+    }
     int maxDiff = 0;
-    cout << "Total flow :" << total << endl;
-    cout << menu.avgDiffereceFlowCapacity(maxDiff)<<","<<maxDiff << endl;
+    cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
     return 0;
 }

@@ -106,14 +106,10 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
             s->setCombin({INT16_MAX, 0});
-            while (total < maxDemand && findAugmentingPath(g, s, t)) {
+            while (s->getDist() > 0 && total < maxDemand && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
-                if (total + f > maxDemand){
-                    augmentFlowAlongPath(s, t, maxDemand - total);
-                    total = maxDemand;
-                     break;
-                }
                 total += f;
+                s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
             }
         }
