@@ -79,12 +79,14 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
+    int maxDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
     for (Vertex<string> *s : g->getVertexSet()){
-        if (s->getInfo()[0] == 'R'){                   // To confirm that it is a Reservoir
-            while(findAugmentingPath(g, s, t) ) {
+        if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
+            while (s->getDist() > 0 && total < maxDemand && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
                 total += f;
+                s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
             }
         }
@@ -146,4 +148,17 @@ void Menu::removeReservoirOrStation(string code) {
 
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
+}
+double Menu::avgDiffereceFlowCapacity(int& maxDiff){
+    int total = 0;
+    int c = 0;
+    for(auto v : graph.getVertexSet()){
+        for (auto e : v->getAdj()){
+            int d = e->getWeight() - e->getFlow();
+            maxDiff = max(maxDiff,d);
+            total += d;
+            c++;
+        }
+    }
+    return total / c;
 }

@@ -3,6 +3,8 @@
 #include <sstream>
 
 int main() {
+    Menu menu = Menu();
+    menu.loadInfos();
     /*
     menu.copyBaseGraph(&menu.auxGraph);
 
@@ -12,19 +14,16 @@ int main() {
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.graph,v->getInfo())<< endl;
         }
     }
-
-    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+    */
+    int total = 0;
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
+            double f = menu.edmondsKarp(&menu.graph,v->getInfo());
+            cout <<v->getInfo()<<" : "<<f<< endl;
+            total += f;
         }
     }
-    */
-    Menu menu = Menu();
-    menu.loadInfos();
-
-    DisplayMenu displayMenu = DisplayMenu();
-    displayMenu.menu = Menu();
-    displayMenu.menu.loadInfos();
-    displayMenu.Base();
+    int maxDiff = 0;
+    cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
     return 0;
 }

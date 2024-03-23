@@ -7,7 +7,7 @@
 #include "Data.h"
 
 class Menu {
-private:
+public:
     Graph<string> graph;
     Graph<string> auxGraph;
     unordered_map<string, Reservoir> reservoirs;
@@ -26,6 +26,7 @@ public:
     void removePipeline(string codeSour, string codeDest);
 
     void showChanges(vector<int> prev);
+    double avgDiffereceFlowCapacity(int& maxDiff);
     Graph<string>* getGraph();
 };
 

@@ -16,6 +16,8 @@ void Data::loadReservoirs(Graph<string> *graph, unordered_map<string, Reservoir>
         while (getline(iss, eachWord, ',')) temp.push_back(eachWord);
         Reservoir reservoir = Reservoir(temp[0],temp[1],stoi(temp[2]),temp[3],stoi(temp[4]));
         graph->addVertex(temp[3]);
+        auto v = graph->findVertex(temp[3]);
+        v->setDist(stoi(temp[4]));
         reservoirs->insert({ temp[3], reservoir});
         temp.clear();
     }
