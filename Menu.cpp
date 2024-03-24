@@ -3,6 +3,7 @@
 //
 
 #include "Menu.h"
+#include <algorithm>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -90,6 +91,46 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
         }
     }
     return total;
+}
+
+bool Menu::needEdmonds(Graph<string> *g, string s) {
+    for (auto v : g->getVertexSet())
+        v->setVisited(false);
+
+    queue<pair<Vertex<string>*,int>> q;
+    auto sVert = g->findVertex(s);
+    sVert->setVisited(true);
+    for (auto & edge : sVert->getAdj())  {
+        auto dest = edge->getDest();
+        int flow = edge->getFlow();
+        q.push(make_pair(dest, flow));
+        dest->setVisited(true);
+    }
+
+    while (!q.empty()) {
+        auto pair = q.front(); q.pop();
+        auto v = pair.first; int flow = pair.second;
+
+        for (auto & adj : v->getAdj()) {
+            auto w = adj->getDest();
+            int flow2 = adj->getFlow();
+            int newFlow = min(flow, flow2);
+            if (!w->isVisited() && w->getInfo()[0] == 'P') {
+                //int newFlow = flow - subFlow;
+                q.push(make_pair(w, newFlow));
+                w->setVisited(true);
+            }
+
+            //cout << adj->getOrig()->getInfo() << " to " << adj->getDest()->getInfo() << ": " << adj->getFlow() << endl;
+
+            if (!w->isVisited() && w->getInfo()[0] == 'C') {
+                cout << w->getInfo() << " - " << newFlow << endl;   // ou flow
+            }
+
+
+        }
+    }
+    return true;
 }
 
 
