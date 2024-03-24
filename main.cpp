@@ -5,16 +5,8 @@
 int main() {
     Menu menu = Menu();
     menu.loadInfos();
-    /*
     menu.copyBaseGraph(&menu.auxGraph);
 
-    menu.removePipeline("R_22", "R_20");
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.graph,v->getInfo())<< endl;
-        }
-    }
-    */
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
@@ -23,7 +15,23 @@ int main() {
             total += f;
         }
     }
-    int maxDiff = 0;
-    cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
+
+
+    //menu.removeReservoirOrStation("R_21");
+    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
+        }
+    }
+
+
+
+    /*
+    for (string s: menu.graph.bfs("R_5"))
+        cout << s << " - ";
+    */
+
+    //int maxDiff = 0;
+    //cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
     return 0;
 }
