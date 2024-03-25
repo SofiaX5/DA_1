@@ -16,6 +16,12 @@ int main() {
     }
     int maxDiff = 0;
     cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
+        if (v->getInfo()[0] == 'R'){
+            cout << v->getInfo() << "," << v->getDist() << endl;
+        }
+    }
+
 
     return 0;
 

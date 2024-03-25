@@ -37,7 +37,7 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+            if (e->getOrig() != t && e->getOrig()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
     }
@@ -79,18 +79,20 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
-    int maxDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
-            while (s->getDist() > 0 && total < maxDemand && findAugmentingPath(g, s, t)) {
+            //cout << "reservoir: " << s->getInfo() << " left: " << s->getDist() << endl;
+            while (s->getDist() > 0 && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
-                if (s->getDist() - f < 0) {
+                if (s->getDist() - f < 0){
                     total += s->getDist();
                     s->setDist(0);
                     augmentFlowAlongPath(s, t, s->getDist());
                     break;
                 }
+                //auto t = graph.findVertex(target);
+                //cout << f << "," <<endl;
                 total += f;
                 s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
