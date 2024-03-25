@@ -24,11 +24,13 @@ int main() {
         }
     }
     int maxDiff = 0;
-    cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
+    cout << "MaxFlow: " << total << endl;
+    cout << "AVG Diff: "<< menu.avgDiffereceFlowCapacity(maxDiff) << " and MaxDiff: " << maxDiff << endl;
+    cout << "Varience: " << menu.varianceOfDifferences() << endl;
+    /*for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'R'){
             cout << v->getInfo() << "," << v->getDist() << endl;
         }
-    }
+    }*/
     return 0;
 }

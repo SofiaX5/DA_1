@@ -26,6 +26,7 @@ public:
     void removePipeline(string codeSour, string codeDest);
 
     double avgDiffereceFlowCapacity(int& maxDiff);
+    double varianceOfDifferences();
     void showChanges(vector<int> prev);
     Graph<string>* getGraph();
 };
