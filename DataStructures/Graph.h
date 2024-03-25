@@ -512,7 +512,7 @@ void Graph<T>::dfsVisit(Vertex<T> *v, std::vector<T> & res) const {
  */
 template <class T>
 std::vector<T> Graph<T>::bfs(const T & source) const {
-    std::vector<int> res;
+    std::vector<T> res;
     // Get the source vertex
     auto s = findVertex(source);
     if (s == nullptr) {
@@ -532,10 +532,22 @@ std::vector<T> Graph<T>::bfs(const T & source) const {
         auto v = q.front();
         q.pop();
         res.push_back(v->getInfo());
+
         for (auto & e : v->getAdj()) {
             auto w = e->getDest();
             if ( ! w->isVisited()) {
                 q.push(w);
+                w->setVisited(true);
+            }
+        }
+
+        for (auto & i : v->getIncoming()) {
+            auto w = i->getOrig();
+            if ( ! w->isVisited()) {
+                if (w->getInfo()[0] == 'R')
+                    res.push_back(w->getInfo());
+                else
+                    q.push(w);
                 w->setVisited(true);
             }
         }

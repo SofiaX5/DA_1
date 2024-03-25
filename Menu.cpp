@@ -85,6 +85,12 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
             while (s->getDist() > 0 && total < maxDemand && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
+                if (s->getDist() - f < 0) {
+                    total += s->getDist();
+                    s->setDist(0);
+                    augmentFlowAlongPath(s, t, s->getDist());
+                    break;
+                }
                 total += f;
                 s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
@@ -135,7 +141,28 @@ void Menu::copyBaseGraph(Graph<string> *g) {
     for (auto vertex: graph.getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+
+    for (auto vert: g->getVertexSet())
+        if (vert->getInfo()[0] == 'R')
+            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
+
+void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
+    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
+        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
+            g->addVertex(vertex->getInfo());
+
+    for (auto vertex: graph.getVertexSet())
+        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
+            for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
+                if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
+                    g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+
+    for (auto vert: g->getVertexSet())
+        if (vert->getInfo()[0] == 'R')
+            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
+}
+
 
 void Menu::removeReservoirOrStation(string code) {
     Vertex<string>* vertex = auxGraph.findVertex(code);
@@ -149,6 +176,8 @@ void Menu::removeReservoirOrStation(string code) {
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
+
+
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;
     int c = 0;
