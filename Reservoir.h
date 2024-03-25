@@ -20,6 +20,7 @@ private:
 public:
     Reservoir(string name_, string municipality_, int id_, string code_, int maxDelivery_);
     string getName();
+    int getMaxDelivery();
 };
 
 

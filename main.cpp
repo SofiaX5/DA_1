@@ -7,6 +7,7 @@ int main() {
     menu.loadInfos();
     menu.copyBaseGraph(&menu.auxGraph);
 
+
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
@@ -18,14 +19,14 @@ int main() {
 
 
     //menu.removeReservoirOrStation("R_21");
+
     for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
         }
     }
 
-
-
+    
     /*
     for (string s: menu.graph.bfs("R_5"))
         cout << s << " - ";

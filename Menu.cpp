@@ -85,6 +85,12 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
             while (s->getDist() > 0 && total < maxDemand && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
+                if (s->getDist() - f < 0) {
+                    total += s->getDist();
+                    s->setDist(0);
+                    augmentFlowAlongPath(s, t, s->getDist());
+                    break;
+                }
                 total += f;
                 s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
@@ -135,6 +141,10 @@ void Menu::copyBaseGraph(Graph<string> *g) {
     for (auto vertex: graph.getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+
+    for (auto vert: g->getVertexSet())
+        if (vert->getInfo()[0] == 'R')
+            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
 void Menu::removeReservoirOrStation(string code) {
