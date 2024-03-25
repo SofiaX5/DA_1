@@ -5,6 +5,23 @@
 int main() {
     Menu menu = Menu();
     menu.loadInfos();
+
+    int total = 0;
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            double f = menu.edmondsKarp(&menu.graph,v->getInfo());
+            cout <<v->getInfo()<<" : "<<f<< endl;
+            total += f;
+        }
+    }
+    int maxDiff = 0;
+    cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
+
+    return 0;
+
+    /* Testes Sofia ---------------------
+    Menu menu = Menu();
+    menu.loadInfos();
     Graph<string> extGraph;
     menu.copyBaseGraph(&menu.auxGraph);
 
@@ -23,33 +40,5 @@ int main() {
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
         }
     }
-
-    return 0;
-
-    /*
-    int total = 0;
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            double f = menu.edmondsKarp(&menu.graph,v->getInfo());
-            cout <<v->getInfo()<<" : "<<f<< endl;
-            total += f;
-        }
-    }
-
-    menu.removeReservoirOrStation("R_21");
-    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
-        }
-    }
-
-
-    for (string s: menu.graph.bfs("R_21"))
-        cout << s << " - ";
-
-
-    //int maxDiff = 0;
-    //cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
-
      */
 }
