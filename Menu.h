@@ -15,6 +15,10 @@ public:
 public:
     void loadInfos();
     double edmondsKarp(Graph<string> *g, string target);
+    void waterDeficit();
+    unordered_map<string, City> getCities();
+    Graph<string>* getGraph();
+    unordered_map<string, Reservoir> getReservoir();
 };
 
 

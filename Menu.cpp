@@ -10,6 +10,7 @@ void Menu::loadInfos() {
     Data::loadCities(&graph, &cities);
     Data::loadPipes(&graph);
 }
+
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
     if (!w->isVisited() && residual > 0) {
@@ -91,4 +92,35 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
     }
 
     return total;
+}
+
+
+void Menu::waterDeficit() {
+    unordered_map<string, double> delivered;
+    for(const auto &city: cities) {
+        delivered[city.first]=0.0;
+    }
+    for(Vertex<string> *v: graph.getVertexSet()) {
+        if (v->getInfo()[0] == 'C') {
+            delivered[v->getInfo()]=edmondsKarp(&graph, v->getInfo());
+        }
+    }
+    for(const auto &city: cities) {
+        double deficit = city.second.getDemand()-delivered[city.first];
+        if (deficit > 0) {
+            cout<<city.first<<" deficit of: "<< deficit <<" m3/sec"<<endl;
+        }
+    }
+}
+
+unordered_map<string, City> Menu::getCities() {
+    return cities;
+}
+
+Graph<string>* Menu::getGraph() {
+    return &graph;
+}
+
+unordered_map<string, Reservoir> Menu::getReservoir() {
+    return reservoirs;
 }

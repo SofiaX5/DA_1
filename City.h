@@ -12,10 +12,11 @@ private:
     string city;
     int id;
     string code;
-    int demand;
     int population;
+    int demand;
 public:
     City(string city_, int id_, string code_, int demand_, int population_);
+    int getDemand() const;
 };
 
 
