@@ -5,9 +5,29 @@
 int main() {
     Menu menu = Menu();
     menu.loadInfos();
+    Graph<string> extGraph;
     menu.copyBaseGraph(&menu.auxGraph);
 
+    vector<string> vec = menu.graph.bfs("R_7");
+    vec.erase(vec.begin());
+    menu.copyBaseGraphV(&extGraph, vec);
+    for (Vertex<string> *v : extGraph.getVertexSet())
+        if (v->getInfo()[0] == 'C')
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&extGraph,v->getInfo())<< endl;
 
+    cout << endl;
+
+    menu.removeReservoirOrStation("R_7");
+    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
+        }
+    }
+
+
+
+
+    /*
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
@@ -17,18 +37,15 @@ int main() {
         }
     }
 
-
-    //menu.removeReservoirOrStation("R_21");
-
+    menu.removeReservoirOrStation("R_21");
     for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
         }
     }
 
-    
-    /*
-    for (string s: menu.graph.bfs("R_5"))
+
+    for (string s: menu.graph.bfs("R_21"))
         cout << s << " - ";
     */
 
