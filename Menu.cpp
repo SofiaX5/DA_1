@@ -58,7 +58,7 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+            if (e->getOrig() != t && e->getOrig()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
         maxAttemps--;
@@ -116,7 +116,6 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
                 }
                 auto t = graph.findVertex(target);
                 cout << f << "," <<  t->getCombin().second<< endl;
-
                 total += f;
                 s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);
