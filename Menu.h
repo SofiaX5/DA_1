@@ -22,7 +22,7 @@ public:
     double edmondsKarp(Graph<string> *g, string target);
 
     void copyBaseGraph(Graph<string> *g);
-    void copyBaseGraphV(Graph<string> *g, vector<string> v);
+    void copyBaseGraphVec(Graph<string> *g, vector<string> v);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
 

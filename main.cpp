@@ -10,7 +10,7 @@ int main() {
 
     vector<string> vec = menu.graph.bfs("R_7");
     vec.erase(vec.begin());
-    menu.copyBaseGraphV(&extGraph, vec);
+    menu.copyBaseGraphVec(&extGraph, vec);
     for (Vertex<string> *v : extGraph.getVertexSet())
         if (v->getInfo()[0] == 'C')
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&extGraph,v->getInfo())<< endl;
@@ -24,8 +24,7 @@ int main() {
         }
     }
 
-
-
+    return 0;
 
     /*
     int total = 0;
@@ -47,9 +46,10 @@ int main() {
 
     for (string s: menu.graph.bfs("R_21"))
         cout << s << " - ";
-    */
+
 
     //int maxDiff = 0;
     //cout << total << "," << menu.avgDiffereceFlowCapacity(maxDiff) << "," << maxDiff;
-    return 0;
+
+     */
 }

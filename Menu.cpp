@@ -147,8 +147,7 @@ void Menu::copyBaseGraph(Graph<string> *g) {
             vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
-
-void Menu::copyBaseGraphV(Graph<string> *g, vector<string> v) {
+void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
     for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
         if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
             g->addVertex(vertex->getInfo());
@@ -164,6 +163,7 @@ void Menu::copyBaseGraphV(Graph<string> *g, vector<string> v) {
             vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
+
 void Menu::removeReservoirOrStation(string code) {
     Vertex<string>* vertex = auxGraph.findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
@@ -176,6 +176,8 @@ void Menu::removeReservoirOrStation(string code) {
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
+
+
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;
     int c = 0;
