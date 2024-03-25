@@ -28,6 +28,7 @@ public:
 
     void showChanges(vector<int> prev);
     double avgDiffereceFlowCapacity(int& maxDiff);
+    double varianceOfDifferences();
     Graph<string>* getGraph();
 };
 

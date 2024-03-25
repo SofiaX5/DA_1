@@ -3,6 +3,7 @@
 //
 
 #include "Menu.h"
+#include <math.h>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -192,4 +193,18 @@ double Menu::avgDiffereceFlowCapacity(int& maxDiff){
         }
     }
     return total / c;
+}
+double Menu::varianceOfDifferences(){
+    int maxDiff = 0;
+    int c = 0;
+    int total = 0;
+    double avg = avgDiffereceFlowCapacity(maxDiff);
+    for(auto v : graph.getVertexSet()){
+        for (auto e : v->getAdj()){
+            int d = e->getWeight() - e->getFlow();
+            total += (d-avg)*(d-avg);
+            c++;
+        }
+    }
+    return sqrt(total/(c-1));
 }
