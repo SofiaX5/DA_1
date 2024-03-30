@@ -10,7 +10,7 @@ int main() {
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             double f = menu.edmondsKarp(&menu.graph,v->getInfo());
-            cout <<v->getInfo()<<" : "<<f<< endl;
+            cout <<v->getInfo()<<" : "<<f << ", maxDemand : " << menu.cities.find(v->getInfo())->second.getDemand()<< endl;
             total += f;
         }
     }
