@@ -209,3 +209,22 @@ double Menu::varianceOfDifferences(){
     }
     return sqrt(total/(c-1));
 }
+
+void Menu::waterDeficit() {
+    unordered_map<string, double> delivered;
+    for(const auto &city: cities) {
+        delivered[city.first]=0.0;
+    }
+    for(Vertex<string> *v: graph.getVertexSet()) {
+        if (v->getInfo()[0] == 'C') {
+            delivered[v->getInfo()]=edmondsKarp(&graph, v->getInfo());
+        }
+    }
+    for(const auto &city: cities) {
+
+        double deficit = city.second.getDemand()-delivered[city.first];
+        if (deficit > 0) {
+            cout<<city.first<<" deficit of: "<< deficit <<" m3/sec"<<endl;
+        }
+    }
+}

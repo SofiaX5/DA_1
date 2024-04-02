@@ -10,6 +10,6 @@ string City::getName(){
     return city;
 }
 
-double City::getDemand() {
+double City::getDemand() const {
     return demand;
 }
