@@ -11,6 +11,7 @@ class DisplayMenu {
 public:
     Menu menu;
 public:
+    int CloseMenu();
 
     void Base();
     void MaxFlow();

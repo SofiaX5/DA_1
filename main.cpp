@@ -3,9 +3,15 @@
 #include <sstream>
 
 int main() {
-    Menu menu = Menu();
-    menu.loadInfos();
+    DisplayMenu displayMenu = DisplayMenu();
+    displayMenu.menu = Menu();
+    displayMenu.menu.loadInfos();
+    displayMenu.Base();
 
+    return 0;
+
+
+    /* Testes Costinha ---------------------
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
@@ -18,12 +24,11 @@ int main() {
     cout << "MaxFlow: " << total << endl;
     cout << "AVG Diff: "<< menu.avgDiffereceFlowCapacity(maxDiff) << " and MaxDiff: " << maxDiff << endl;
     cout << "Varience: " << menu.varianceOfDifferences() << endl;
-    /*for (Vertex<string> *v : menu.graph.getVertexSet()){
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'R'){
             cout << v->getInfo() << "," << v->getDist() << endl;
         }
     }*/
-    return 0;
 
     /* Testes Sofia ---------------------
     Menu menu = Menu();

@@ -4,42 +4,52 @@
 
 #include "DisplayMenu.h"
 
-
+int DisplayMenu::CloseMenu() {
+    return 0;
+}
 
 void DisplayMenu::Base(){
-
-    cout << "####################################" << endl;
+    cout << "----------------------------| Menu |----------------------------" << endl;
     cout << " 1-> Maximum amount of water for a a city" << endl; // 2.1
     cout << " 2-> Cities that cannot be supplied by the desired water rate" << endl; // 2.2
     cout << " 3-> Balanced distribution of water to each city" << endl; // 2.3
     cout << " 4-> Change network" << endl;
     cout << " 0-> Close menu" << endl;
-    cout << "####################################" << endl << endl;
+    cout << "----------------------------------------------------------------" << endl;
 
-    int k;
-    std::cout<<" Opcao: ";
-    std::cin>>k;
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
+    }
+    int option = stoi(k);
 
-    switch (k){
+    switch (option){
         case 1:
             MaxFlow();
+            break;
         case 2:
             //
         case 3:
             //
         case 4:
             Changes();
+            break;
+        case 0:
+            CloseMenu();
         default:
             break;
     }
-
-    Base();
+    cout << endl;
+    //Base(); // depois retirar
 }
+
 void DisplayMenu::MaxFlow(){
-    cout << "####################################" << endl;
+    cout << "----------------------------------------------" << endl;
     cout << " Print the city:  " << endl;
     cout << " 0-> Back" << endl;
-    cout << "####################################" << endl << endl;
+    cout << "----------------------------------------------" << endl << endl;
 
     string k;
     std::cout<<" City: ";
@@ -52,6 +62,7 @@ void DisplayMenu::MaxFlow(){
     else cout << " Print valid code/name of the city" << endl;
     MaxFlow();
 }
+
 void DisplayMenu::Changes(){
     cout << "####################################" << endl;
     cout << " 1-> Reservoir" << endl;
@@ -78,6 +89,7 @@ void DisplayMenu::Changes(){
     }
     Changes();
 }
+
 void DisplayMenu::changeReservoir(){
     cout << "####################################" << endl;
     cout << " Print the Reservoir:  " << endl;
@@ -95,6 +107,7 @@ void DisplayMenu::changeReservoir(){
     else cout << " Print valid code/name of the Reservoir" << endl;
     changeReservoir();
 }
+
 void DisplayMenu::changeStation(){
     cout << "####################################" << endl;
     cout << " Print the Station:  " << endl;
@@ -112,6 +125,7 @@ void DisplayMenu::changeStation(){
     else cout << " Print valid code/name of the Station" << endl;
     changeReservoir();
 }
+
 void DisplayMenu::changePipe(){
     cout << "####################################" << endl;
     cout << " Print the Pipe:  " << endl;
