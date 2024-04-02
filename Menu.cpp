@@ -209,3 +209,13 @@ double Menu::varianceOfDifferences(){
     }
     return sqrt(total/(c-1));
 }
+
+void Menu::Diff(vector<int> orig, vector<int> vect) {
+    for (int i = 0; i < 23; i++) {
+        if (orig[i] != vect[i]) {
+            cout << "Origin: C_" << i << " -" << orig[i] << endl;
+            cout << "New: C_" << i << " - " << vect[i] << endl;
+            cout << " " << endl;
+        }
+    }
+}

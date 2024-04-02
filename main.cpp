@@ -3,26 +3,70 @@
 #include <sstream>
 
 int main() {
+
     Menu menu = Menu();
     menu.loadInfos();
+    vector<int> orig;
+    vector<int> vect;
+    vector<int> vect2;
+    string s = "R_19";
+    for (int i = 0; i < 23; i++) {
+        orig.push_back(0); vect.push_back(0); vect2.push_back(0);
+    }
 
-    int total = 0;
+    Graph<string> extGraph;
+    menu.copyBaseGraph(&menu.auxGraph);
+
+    vector<string> vec = menu.graph.bfs(s);
+    vec.erase(vec.begin());
+    menu.copyBaseGraphVec(&extGraph, vec);
+
+
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             double f = menu.edmondsKarp(&menu.graph,v->getInfo());
-            cout <<v->getInfo()<<" : "<<f << ", maxDemand : " << menu.cities.find(v->getInfo())->second.getDemand()<< endl;
-            total += f;
+            if (v->getInfo().size() == 3) {
+                orig[v->getInfo()[2]-'0'] = f;
+                vect[v->getInfo()[2]-'0'] = f;
+            }
+            else {
+                int a = (v->getInfo()[2]-'0')*10 + (v->getInfo()[3]-'0');
+                orig[a] = f;
+                vect[a] = f;
+            }
         }
     }
-    int maxDiff = 0;
-    cout << "MaxFlow: " << total << endl;
-    cout << "AVG Diff: "<< menu.avgDiffereceFlowCapacity(maxDiff) << " and MaxDiff: " << maxDiff << endl;
-    cout << "Varience: " << menu.varianceOfDifferences() << endl;
-    /*for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'R'){
-            cout << v->getInfo() << "," << v->getDist() << endl;
+
+    for (Vertex<string> *v : extGraph.getVertexSet())
+        if (v->getInfo()[0] == 'C') {
+            double f = menu.edmondsKarp(&extGraph,v->getInfo());
+            if (v->getInfo().size() == 3)
+                vect[v->getInfo()[2]-'0'] = f;
+            else {
+                int a = (v->getInfo()[2]-'0')*10 + (v->getInfo()[3]-'0');
+                vect[a] = f;
+            }
         }
-    }*/
+
+    cout << endl;
+
+    menu.removeReservoirOrStation(s);
+    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+        if (v->getInfo()[0] == 'C') {
+            double f = menu.edmondsKarp(&menu.auxGraph,v->getInfo());
+            if (v->getInfo().size() == 3)
+                vect2[v->getInfo()[2]-'0'] = f;
+            else {
+                int a = (v->getInfo()[2]-'0')*10 + (v->getInfo()[3]-'0');
+                vect2[a] = f;
+            }
+        }
+    }
+
+    menu.Diff(orig, vect);
+    cout << "-------------------------------------------------" << endl;
+    menu.Diff(orig, vect2);
+
     return 0;
 
     /* Testes Sofia ---------------------
@@ -31,7 +75,7 @@ int main() {
     Graph<string> extGraph;
     menu.copyBaseGraph(&menu.auxGraph);
 
-    vector<string> vec = menu.graph.bfs("R_7");
+    vector<string> vec = menu.graph.bfs("R_1");
     vec.erase(vec.begin());
     menu.copyBaseGraphVec(&extGraph, vec);
     for (Vertex<string> *v : extGraph.getVertexSet())
@@ -40,7 +84,7 @@ int main() {
 
     cout << endl;
 
-    menu.removeReservoirOrStation("R_7");
+    menu.removeReservoirOrStation("R_1");
     for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
