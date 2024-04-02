@@ -101,9 +101,9 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
 double Menu::edmondsKarp(Graph<string> *g, string target) {
     double total = 0;
     Vertex<string>* t = g->findVertex(target);
+    int cityDemand = cities.find(target)->second.getDemand();
     for (Vertex<string> *s : g->getVertexSet()){
         if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
-            cout << "reservoir: " << s->getInfo() << " left: " << s->getDist() << endl;
             s->setCombin({INT16_MAX, 0});
             while (s->getDist() > 0 && findAugmentingPath(g, s, t)) {
                 double f = findMinResidualAlongPath(s, t);
@@ -112,9 +112,10 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
                     s->setDist(0);
                     augmentFlowAlongPath(s, t, s->getDist());
                     break;
+                }else if (total + f > cityDemand){
+                    augmentFlowAlongPath(s, t, cityDemand - total);
+                    return cityDemand;
                 }
-                auto t = graph.findVertex(target);
-                cout << f << "," <<  t->getCombin().second<< endl;
                 total += f;
                 s->setDist(s->getDist() - f);
                 augmentFlowAlongPath(s, t, f);

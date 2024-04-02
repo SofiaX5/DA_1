@@ -5,21 +5,12 @@
 int main() {
     Menu menu = Menu();
     menu.loadInfos();
-    /*
-    menu.copyBaseGraph(&menu.auxGraph);
 
-    menu.removePipeline("R_22", "R_20");
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.graph,v->getInfo())<< endl;
-        }
-    }
-    */
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             double f = menu.edmondsKarp(&menu.graph,v->getInfo());
-            cout <<v->getInfo()<<" : "<<f<< endl;
+            cout <<v->getInfo()<<" : "<<f << ", maxDemand : " << menu.cities.find(v->getInfo())->second.getDemand()<< endl;
             total += f;
         }
     }
@@ -33,4 +24,27 @@ int main() {
         }
     }*/
     return 0;
+
+    /* Testes Sofia ---------------------
+    Menu menu = Menu();
+    menu.loadInfos();
+    Graph<string> extGraph;
+    menu.copyBaseGraph(&menu.auxGraph);
+
+    vector<string> vec = menu.graph.bfs("R_7");
+    vec.erase(vec.begin());
+    menu.copyBaseGraphVec(&extGraph, vec);
+    for (Vertex<string> *v : extGraph.getVertexSet())
+        if (v->getInfo()[0] == 'C')
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&extGraph,v->getInfo())<< endl;
+
+    cout << endl;
+
+    menu.removeReservoirOrStation("R_7");
+    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
+        }
+    }
+     */
 }

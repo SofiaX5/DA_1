@@ -73,7 +73,7 @@ void Data::loadPipes(Graph<string> *graph){
         if (stoi(temp[3]))
             graph->addEdge(temp[0], temp[1], stoi(temp[2]));
         else
-            graph->addBidirectionalEdge(temp[0], temp[1], stoi(temp[2]));
+           graph->addBidirectionalEdge(temp[0], temp[1], stoi(temp[2]));
         temp.clear();
     }
 }
