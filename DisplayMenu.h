@@ -10,6 +10,8 @@
 class DisplayMenu {
 private:
     Menu menu;
+    bool newNetwork;
+
 public:
     void OpenMenu();
     int CloseMenu();

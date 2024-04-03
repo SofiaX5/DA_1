@@ -7,8 +7,10 @@
 
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
+    menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
     Base();
 }
+
 int DisplayMenu::CloseMenu(){
     return 0;
 }
@@ -42,6 +44,7 @@ void DisplayMenu::Base(){
             Balance();
             break;
         case 4:
+            newNetwork = true;
             Changes();
             break;
         case 0:
@@ -70,7 +73,7 @@ void DisplayMenu::MaxFlow(){
 
     if (!c.empty()) {
         cout << endl;
-        cout << k << " : " << menu.edmondsKarp(menu.getGraph(),c) << endl;  //ALTERAR FUNÇÃO
+        //ALTERAR FUNÇÃO cout << k << " : " << menu.edmondsKarp(menu.getGraph(),c) << endl;
     }
     cout << endl << endl;
     Base();
@@ -126,6 +129,11 @@ void DisplayMenu::Changes(){
     }
     cout << endl << endl;
 
+    if (newNetwork) {
+        menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
+        newNetwork = false;
+    }
+
     int option = stoi(k);
     switch (option) {
         case 1:
@@ -151,20 +159,20 @@ void DisplayMenu::changeReservoir(){
 
     bool first = true;
     string k; getline(cin, k);
-    string c = menu.checkReservoir(k);
+    string r = menu.checkReservoir(k);
 
-    while (c.empty()) {
+    while (r.empty()) {
         if (k == "0") break;
 
         if (first) { cout << "Reservoir (name or code): "; first = false; }
         else cout << "Invalid, try again. Reservoir: ";
         getline(cin, k);
-        c = menu.checkReservoir(k);
+        r = menu.checkReservoir(k);
     }
 
     if (k == "0") Base();
     else {
-        // FUNÇÃO PARA REMOVER
+        menu.removeReservoirOrStation(r);
         cout << endl;
         cout << "The reservoir " << k << " was removed!" << endl << endl;
         askContinue();
@@ -177,20 +185,20 @@ void DisplayMenu::changeStation(){
 
     bool first = true;
     string k; getline(cin, k);
-    string c = menu.checkStation(k);
+    string s = menu.checkStation(k);
 
-    while (c.empty()) {
+    while (s.empty()) {
         if (k == "0") break;
 
         if (first) { cout << "Station (code): "; first = false; }
         else cout << "Invalid, try again. Station: ";
         getline(cin, k);
-        c = menu.checkStation(k);
+        s = menu.checkStation(k);
     }
 
     if (k == "0") Base();
     else {
-        // FUNÇÃO PARA REMOVER
+        menu.removeReservoirOrStation(s);
         cout << endl;
         cout << "The station " << k << " was removed!" << endl << endl;
         askContinue();
@@ -221,7 +229,7 @@ void DisplayMenu::changePipe(){
 
     if (a == "0" || b == "0") Base();
     else {
-        // FUNÇÃO PARA REMOVER
+        menu.removePipeline(a,b);
         cout << endl;
         cout << "The pipeline from " << a << " to " << b << " was removed!" << endl << endl;
         askContinue();

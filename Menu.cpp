@@ -105,14 +105,17 @@ double Menu::edmondsKarp(Graph<string> *g, string target) {
 }
 
 
-Graph<string>* Menu::getGraph(){
-    return &graph;
-}
+Graph<string>* Menu::getGraph() { return &graph; }
+
+Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
+
+Graph<string> *Menu::getAuxGraph() { return &auxGraph; }
+
 
 string Menu::checkCity(string s){
     auto k = cities.find(s);
     if (k != nullptr) return s;
-    for (auto pair : cities){
+    for (auto pair : cities) {
         if (pair.second.getName() == s) return pair.first;
     }
     return "";
@@ -121,7 +124,7 @@ string Menu::checkCity(string s){
 string Menu::checkReservoir(string s){
     auto k = reservoirs.find(s);
     if (k != nullptr) return s;
-    for (auto pair : reservoirs){
+    for (auto pair : reservoirs) {
         if (pair.second.getName() == s) return pair.first;
     }
     return "";
@@ -134,24 +137,39 @@ string Menu::checkStation(string s){
     k = stations.find(concat);
     if (k != nullptr) return s;
     return "";
-
 }
 
 string Menu::checkVertex(string s) {
-    return std::string();
+    string v = checkCity(s);
+    if (!v.empty()) return v;
+
+    v = checkReservoir(s);
+    if (!v.empty()) return v;
+
+    v = checkStation(s);
+    if (!v.empty()) return v;
+
+    return "";
 }
 
 bool Menu::checkPipeline(string s1, string s2) {
+    if (checkVertex(s1).empty() || checkVertex(s2).empty())
+        return false;
+
+    auto v1 = graph.findVertex(s1);
+    for (auto adj: v1->getAdj())
+        if (adj->getDest()->getInfo() == s2)
+            return true;
 
     return false;
 }
 
 
-void Menu::copyBaseGraph(Graph<string> *g) {
-    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
+void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
+    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
 
-    for (auto vertex: graph.getVertexSet())
+    for (auto vertex: base->getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 
@@ -186,7 +204,8 @@ void Menu::removeReservoirOrStation(string code) {
     auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
 }
 
-void Menu::removePipeline(string codeSour, string codeDest) {
+void Menu::removePipeline(string sour, string dest) {
+    string codeSour = checkVertex(sour), codeDest = checkVertex(dest);
     auxGraph.removeEdge(codeSour, codeDest);
 }
 
