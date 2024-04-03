@@ -4,7 +4,7 @@
 
 #include "Data.h"
 void Data::loadReservoirs(Graph<string> *graph, unordered_map<string, Reservoir> *reservoirs){
-    ifstream in("Reservoir.csv");
+    ifstream in("Reservoirs_Madeira.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -24,7 +24,7 @@ void Data::loadReservoirs(Graph<string> *graph, unordered_map<string, Reservoir>
 }
 
 void Data::loadStations(Graph<string> *graph, unordered_map<string, Station> *stations){
-    ifstream in("Stations.csv");
+    ifstream in("Stations_Madeira.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -42,7 +42,7 @@ void Data::loadStations(Graph<string> *graph, unordered_map<string, Station> *st
 }
 
 void Data::loadCities(Graph<string> *graph, unordered_map<string, City> *cities){
-    ifstream in("Cities.csv");
+    ifstream in("Cities_Madeira.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
@@ -60,7 +60,7 @@ void Data::loadCities(Graph<string> *graph, unordered_map<string, City> *cities)
 }
 
 void Data::loadPipes(Graph<string> *graph){
-    ifstream in("Pipes.csv");
+    ifstream in("Pipes_Madeira.csv");
     vector<string> temp;
     string line;
     getline(in, line);  //ignorar a primeira linha
