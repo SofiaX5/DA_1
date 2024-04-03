@@ -4,9 +4,7 @@
 
 int main() {
     DisplayMenu displayMenu = DisplayMenu();
-    displayMenu.menu = Menu();
-    displayMenu.menu.loadInfos();
-    displayMenu.Base();
+    displayMenu.OpenMenu();
 
     return 0;
 

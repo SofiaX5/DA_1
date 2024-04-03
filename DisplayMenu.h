@@ -8,17 +8,21 @@
 
 
 class DisplayMenu {
-public:
+private:
     Menu menu;
 public:
+    void OpenMenu();
     int CloseMenu();
 
     void Base();
     void MaxFlow();
+    void CitiesLack();
+    void Balance();
     void Changes();
         void changeReservoir();
         void changeStation();
         void changePipe();
+        void askContinue();
 };
 
 

@@ -18,6 +18,8 @@ public:
     string checkCity(string s);
     string checkReservoir(string s);
     string checkStation(string s);
+    string checkVertex(string s);
+    bool checkPipeline(string s1, string s2);
     void loadInfos();
     double edmondsKarp(Graph<string> *g, string target);
 

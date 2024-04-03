@@ -137,6 +137,15 @@ string Menu::checkStation(string s){
 
 }
 
+string Menu::checkVertex(string s) {
+    return std::string();
+}
+
+bool Menu::checkPipeline(string s1, string s2) {
+
+    return false;
+}
+
 
 void Menu::copyBaseGraph(Graph<string> *g) {
     for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
