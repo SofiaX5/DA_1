@@ -204,9 +204,23 @@ void Menu::removeReservoirOrStation(string code) {
     auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
 }
 
-void Menu::removePipeline(string sour, string dest) {
-    string codeSour = checkVertex(sour), codeDest = checkVertex(dest);
+void Menu::removePipeline(string codeSour, string codeSour) {
     auxGraph.removeEdge(codeSour, codeDest);
+}
+
+void Menu::Diff(vector<int> vect) {
+    bool first = true;
+    for (int i = 0; i < 23; i++) {
+        if (results[i] != vect[i]) {
+            if (first) {
+                first = false;
+                cout << "City: before -> after " << endl;
+            }
+            cout <<  "C_" << i << ": " << results[i] << " -> " << vect[i] << endl;
+        }
+    }
+    if (first)
+        cout << "No city is affected!" << endl;
 }
 
 

@@ -131,7 +131,7 @@ void DisplayMenu::Changes(){
 
     if (newNetwork) {
         menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
-        newNetwork = false;
+        newNetwork = false; removedCodes.clear();
     }
 
     int option = stoi(k);
@@ -173,8 +173,9 @@ void DisplayMenu::changeReservoir(){
     if (k == "0") Base();
     else {
         menu.removeReservoirOrStation(r);
+        removedCodes.push_back(r);
         cout << endl;
-        cout << "The reservoir " << k << " was removed!" << endl << endl;
+        cout << "The reservoir " << r << " was removed!" << endl << endl;
         askContinue();
     }
 }
@@ -199,8 +200,9 @@ void DisplayMenu::changeStation(){
     if (k == "0") Base();
     else {
         menu.removeReservoirOrStation(s);
+        removedCodes.push_back(s);
         cout << endl;
-        cout << "The station " << k << " was removed!" << endl << endl;
+        cout << "The station " << s << " was removed!" << endl << endl;
         askContinue();
     }
 }
@@ -229,9 +231,11 @@ void DisplayMenu::changePipe(){
 
     if (a == "0" || b == "0") Base();
     else {
-        menu.removePipeline(a,b);
+        string sour = menu.checkVertex(a), dest= menu.checkVertex(b);
+        menu.removePipeline(sour, dest);
+        removedCodes.push_back(sour+"->"+dest);
         cout << endl;
-        cout << "The pipeline from " << a << " to " << b << " was removed!" << endl << endl;
+        cout << "The pipeline from " << sour << " to " << dest << " was removed!" << endl << endl;
         askContinue();
     }
 }
@@ -251,13 +255,29 @@ void DisplayMenu::askContinue() {
     }
     cout << endl << endl;
 
-    int option = stoi(k);
+    int option = stoi(k); bool first = true;
     switch (option) {
         case 1:
             Changes();
             break;
         case 2:
             // FUNÇÃO DIFERENÇAS
+            /*
+            cout << "-------------------------| Cities affected |------------------------" << endl;
+            cout << "Removed:";
+
+            for (string code: removedCodes) {
+                if (!first) cout << ",";
+                else first = false;
+
+                if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
+                else if (code.size() < 5 && code[0] == 'P') cout << " station ";
+                else cout << " pipe ";
+                cout << code;
+            }
+            vector<int> new_res;    //NOVO VETOR PARA COMPARAR
+            menu.Diff(new_res);
+             */
             break;
         case 0:
             Base();
