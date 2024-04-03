@@ -51,7 +51,7 @@ int main() {
     cout << endl;
 
     menu.removeReservoirOrStation(s);
-    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
+    for (Vertex<string> *v : menu.auxGraph.getVertexSet()) {
         if (v->getInfo()[0] == 'C') {
             double f = menu.edmondsKarp(&menu.auxGraph,v->getInfo());
             if (v->getInfo().size() == 3)
