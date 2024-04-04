@@ -3,7 +3,7 @@
 #include <sstream>
 
 int main() {
-    Menu menu = Menu();
+  /*  Menu menu = Menu();
     menu.loadInfos();
 
     int total = 0;
@@ -18,11 +18,15 @@ int main() {
     cout << "MaxFlow: " << total << endl;
     cout << "AVG Diff: "<< menu.avgDiffereceFlowCapacity(maxDiff) << " and MaxDiff: " << maxDiff << endl;
     cout << "Varience: " << menu.varianceOfDifferences() << endl;
-    /*for (Vertex<string> *v : menu.graph.getVertexSet()){
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'R'){
             cout << v->getInfo() << "," << v->getDist() << endl;
         }
     }*/
+    Menu menu = Menu();
+    menu.loadInfos();
+    cout << "ola"<<endl;
+    menu.waterDeficit();
     return 0;
 
     /* Testes Sofia ---------------------

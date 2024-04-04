@@ -13,7 +13,7 @@ public:
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
     unordered_map<string, City> cities;
-    vector<int> results;
+    vector<int> results; //flow
 public:
     string checkCity(string s);
     string checkReservoir(string s);
@@ -30,6 +30,8 @@ public:
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
     Graph<string>* getGraph();
+
+    void waterDeficit();
 };
 
 
