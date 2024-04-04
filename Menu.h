@@ -20,6 +20,7 @@ public:
     void loadInfos();
     void addSuper(Graph<string> *g);
     double edmondsKarp(Graph<string> *g,string source, string target);
+
     void saveResults();
     int numCity (string s);
 

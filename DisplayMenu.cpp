@@ -119,6 +119,8 @@ void DisplayMenu::MaxFlowAll() {
         pair<int,int> p = menu.getResults()[i];
         cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
     }
+    cout << endl;
+    cout << "Maximum flow: " << menu.getMaxFlow() << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
@@ -308,7 +310,7 @@ void DisplayMenu::askContinue() {
     }
     cout << endl << endl;
 
-    bool first = true; vector<int> new_res;
+    bool first = true; vector<int> new_res; string k2;
     int option = stoi(k);
     switch (option) {
         case 1:
@@ -342,6 +344,16 @@ void DisplayMenu::askContinue() {
             }
             menu.diffCities(new_res);
 
+            cout << endl;
+            cout << " 0-> Go back to menu" << endl;
+            std::cout << " Option: ";
+            cin >> k2;
+            while (!(k2 == "0")) {
+                cout << "Invalid input. Option: ";
+                cin >> k2;
+            }
+            cout << endl << endl;
+            Base();
             break;
         case 0:
             Base();
