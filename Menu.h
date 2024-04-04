@@ -39,7 +39,7 @@ public:
     void copyBaseGraphVec(Graph<string> *g, vector<string> v);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
-    void diff(vector<int> vect);
+    void diffCities(vector<int> vect);
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
