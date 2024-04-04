@@ -204,7 +204,7 @@ void Menu::removeReservoirOrStation(string code) {
     auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
 }
 
-void Menu::removePipeline(string codeSour, string codeSour) {
+void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
 
