@@ -34,13 +34,14 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            if (e->getOrig() != t && e->getOrig()->getInfo()[0] != 'P') continue;
+            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
+
     }
     return t->isVisited();
 }
@@ -78,30 +79,36 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     }
 }
 
-double Menu::edmondsKarp(Graph<string> *g, string target) {
+double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     double total = 0;
-    int cityDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
-    for (Vertex<string> *s : g->getVertexSet()){
-        if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
-            while (s->getDist() > 0 && findAugmentingPath(g, s, t)) {
-                double f = findMinResidualAlongPath(s, t);
-                if (s->getDist() - f < 0){
-                    total += s->getDist();
-                    s->setDist(0);
-                    augmentFlowAlongPath(s, t, s->getDist());
-                    break;
-                }else if (total + f > cityDemand){
-                    augmentFlowAlongPath(s, t, cityDemand - total);
-                    return cityDemand;
-                }
-                total += f;
-                s->setDist(s->getDist() - f);
-                augmentFlowAlongPath(s, t, f);
+    Vertex<string>* s = g->findVertex(source);
+    while(findAugmentingPath(g, s, t)) {
+        double f = findMinResidualAlongPath(s, t);
+        total += f;
+        augmentFlowAlongPath(s, t, f);
+    }
+    return total;
+}
+
+
+void Menu::saveResults() {
+    for (int i = 0; i < 23; i++) results.push_back(0);
+
+    for (Vertex<string> *v : graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            double f = edmondsKarp(&graph,v->getInfo(), //);
+            if (v->getInfo().size() == 3) {
+                orig[v->getInfo()[2]-'0'] = f;
+                vect[v->getInfo()[2]-'0'] = f;
+            }
+            else {
+                int a = (v->getInfo()[2]-'0')*10 + (v->getInfo()[3]-'0');
+                orig[a] = f;
+                vect[a] = f;
             }
         }
     }
-    return total;
 }
 
 

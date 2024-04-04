@@ -18,7 +18,8 @@ private:
 
 public:
     void loadInfos();
-    double edmondsKarp(Graph<string> *g, string target);
+    double edmondsKarp(Graph<string> *g,string source, string target);
+    void saveResults();
 
     Graph<string>* getGraph();
     Graph<string>* getBaseGraph();
