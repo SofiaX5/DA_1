@@ -15,7 +15,7 @@ void Menu::loadInfos() {
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (!w->isVisited() && residual > 0) {
+    if (!w->isVisited() && residual > 0 && !(w->getInfo()[0] == 'R' && e->getOrig()->getInfo() != "source")) {
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
@@ -24,6 +24,8 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
+    bool Fc = false;
+    bool Fr = false;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
@@ -34,11 +36,9 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
 
@@ -67,6 +67,7 @@ template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     for (auto v = t; v != s; ) {
         auto e = v->getPath();
+        cout << e->getOrig()->getInfo() << endl;
         double flow = e->getFlow();
         if (e->getDest() == v) {
             e->setFlow(flow + f);
@@ -85,6 +86,7 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     Vertex<string>* s = g->findVertex(source);
     while(findAugmentingPath(g, s, t)) {
         double f = findMinResidualAlongPath(s, t);
+        cout << "Flow : " << f << endl;
         total += f;
         augmentFlowAlongPath(s, t, f);
     }
