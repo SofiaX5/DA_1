@@ -134,8 +134,7 @@ void DisplayMenu::MaxFlowAll() {
 
 void DisplayMenu::CitiesLack(){
     cout << "---| Cities that cannot be supplied by the desired water rate |---" << endl;
-    // CHAMAR FUNÇÃO
-
+    menu.waterDeficit();
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
     std::cout << " Option: ";
