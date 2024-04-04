@@ -45,6 +45,8 @@ public:
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
+
+    void waterDeficit();
 };
 
 

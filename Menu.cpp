@@ -281,3 +281,18 @@ double Menu::varianceOfDifferences(){
     }
     return sqrt(total/(c-1));
 }
+
+void Menu::waterDeficit() {
+    unordered_map<string, double> delivered;
+    for(const auto &city: cities) {
+        delivered[city.first]=0.0;
+    }
+    int i=1;
+    while (i < results.size()) {
+            double deficit = results[i].second - results[i].first;
+            if (deficit > 0) {
+                cout << "C_" << i << " deficit of: " << deficit << " m3/sec" << endl;
+            }
+            i++;
+    }
+}
