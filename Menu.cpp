@@ -3,7 +3,7 @@
 //
 
 #include "Menu.h"
-#include <math.h>
+#include <algorithm>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -34,13 +34,14 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
+            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            if (e->getOrig() != t && e->getOrig()->getInfo()[0] != 'P') continue;
+            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
+
     }
     return t->isVisited();
 }
@@ -78,28 +79,14 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     }
 }
 
-double Menu::edmondsKarp(Graph<string> *g, string target) {
+double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     double total = 0;
-    int cityDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
-    for (Vertex<string> *s : g->getVertexSet()){
-        if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
-            while (s->getDist() > 0 && findAugmentingPath(g, s, t)) {
-                double f = findMinResidualAlongPath(s, t);
-                if (s->getDist() - f < 0){
-                    total += s->getDist();
-                    s->setDist(0);
-                    augmentFlowAlongPath(s, t, s->getDist());
-                    break;
-                }else if (total + f > cityDemand){
-                    augmentFlowAlongPath(s, t, cityDemand - total);
-                    return cityDemand;
-                }
-                total += f;
-                s->setDist(s->getDist() - f);
-                augmentFlowAlongPath(s, t, f);
-            }
-        }
+    Vertex<string>* s = g->findVertex(source);
+    while(findAugmentingPath(g, s, t)) {
+        double f = findMinResidualAlongPath(s, t);
+        total += f;
+        augmentFlowAlongPath(s, t, f);
     }
     return total;
 }
@@ -145,28 +132,7 @@ void Menu::copyBaseGraph(Graph<string> *g) {
     for (auto vertex: graph.getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
-
-void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
-    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            g->addVertex(vertex->getInfo());
-
-    for (auto vertex: graph.getVertexSet())
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
-                if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
-                    g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
-}
-
 
 void Menu::removeReservoirOrStation(string code) {
     Vertex<string>* vertex = auxGraph.findVertex(code);
@@ -180,8 +146,6 @@ void Menu::removeReservoirOrStation(string code) {
 void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
-
-
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;
     int c = 0;
@@ -194,18 +158,4 @@ double Menu::avgDiffereceFlowCapacity(int& maxDiff){
         }
     }
     return total / c;
-}
-double Menu::varianceOfDifferences(){
-    int maxDiff = 0;
-    int c = 0;
-    int total = 0;
-    double avg = avgDiffereceFlowCapacity(maxDiff);
-    for(auto v : graph.getVertexSet()){
-        for (auto e : v->getAdj()){
-            int d = e->getWeight() - e->getFlow();
-            total += (d-avg)*(d-avg);
-            c++;
-        }
-    }
-    return sqrt(total/(c-1));
 }

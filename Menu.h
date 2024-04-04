@@ -19,7 +19,7 @@ public:
     string checkReservoir(string s);
     string checkStation(string s);
     void loadInfos();
-    double edmondsKarp(Graph<string> *g, string target);
+    double edmondsKarp(Graph<string> *g,string source, string target);
 
     void copyBaseGraph(Graph<string> *g);
     void copyBaseGraphVec(Graph<string> *g, vector<string> v);

@@ -3,71 +3,47 @@
 #include <sstream>
 
 int main() {
-
     Menu menu = Menu();
-    menu.loadInfos();
-    Graph<string> extGraph;
-    menu.copyBaseGraph(&menu.auxGraph);
-    /*
-    vector<string> vec = menu.graph.bfs("PS_1");
-    vec.erase(vec.begin());
-    menu.copyBaseGraphVec(&extGraph, vec);
-    for (Vertex<string> *v : extGraph.getVertexSet())
-        if (v->getInfo()[0] == 'C')
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&extGraph,v->getInfo())<< endl;
+    //menu.copyBaseGraph(&menu.auxGraph);
 
-    cout << endl;*/
-
-    menu.removePipeline("PS_9", "PS_10");
-    menu.removePipeline("PS_4", "PS_5");
-    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
-        }
-    }
-
-    /*
-    Menu menu = Menu();
-    menu.loadInfos();
+    //menu.removePipeline("R_22", "R_20");
     int total = 0;
-    for (Vertex<string> *v : menu.graph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            double f = menu.edmondsKarp(&menu.graph,v->getInfo());
-            cout <<v->getInfo()<<" : "<<f << ", maxDemand : " << menu.cities.find(v->getInfo())->second.getDemand()<< endl;
-            total += f;
-        }
-    }
-    int maxDiff = 0;
-    cout << "MaxFlow: " << total << endl;
-    cout << "AVG Diff: "<< menu.avgDiffereceFlowCapacity(maxDiff) << " and MaxDiff: " << maxDiff << endl;
-    cout << "Varience: " << menu.varianceOfDifferences() << endl;
+    menu.loadInfos();
+    menu.graph.addVertex("source");
+    menu.graph.addVertex("target");
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'R'){
-            cout << v->getInfo() << "," << v->getDist() << endl;
+            menu.graph.addEdge("source",v->getInfo(),menu.reservoirs.find(v->getInfo())->second.getMaxDelivery());
         }
-    }*/
-    return 0;
-
-    /* Testes Sofia ---------------------
-    Menu menu = Menu();
-    menu.loadInfos();
-    Graph<string> extGraph;
-    menu.copyBaseGraph(&menu.auxGraph);
-
-    vector<string> vec = menu.graph.bfs("R_7");
-    vec.erase(vec.begin());
-    menu.copyBaseGraphVec(&extGraph, vec);
-    for (Vertex<string> *v : extGraph.getVertexSet())
-        if (v->getInfo()[0] == 'C')
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&extGraph,v->getInfo())<< endl;
-
-    cout << endl;
-
-    menu.removeReservoirOrStation("R_7");
-    for (Vertex<string> *v : menu.auxGraph.getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            cout <<v->getInfo()<<" : "<<menu.edmondsKarp(&menu.auxGraph,v->getInfo())<< endl;
+        else if (v->getInfo()[0] == 'C'){
+            menu.graph.addEdge(v->getInfo(),"target",menu.cities.find(v->getInfo())->second.getDemand());
         }
     }
-     */
+    cout << menu.graph.findVertex("source")->getAdj().size() << endl;
+    cout << menu.graph.findVertex("target")->getIncoming().size() << endl;
+    total = menu.edmondsKarp(&menu.graph,"source","target");
+    for (auto v : menu.graph.findVertex("source")->getAdj()){
+        menu.graph.removeEdge("source",v->getDest()->getInfo());
+    }
+    for (auto v : menu.graph.findVertex("target")->getIncoming()){
+        menu.graph.removeEdge(v->getOrig()->getInfo(),"target");
+    }
+    /*
+    for (Vertex<string> *v : menu.graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            total += menu.edmondsKarp(&menu.graph,v->getInfo(),menu.cities.find(v->getInfo())->second.getDemand());
+        }
+    }*/
+    cout << total << endl;
+    int maxDiff = 0;
+    cout << menu.avgDiffereceFlowCapacity(maxDiff)<<","<<maxDiff << endl;
+
+    /*Menu menu = Menu();
+    menu.loadInfos();
+
+    DisplayMenu displayMenu = DisplayMenu();
+    displayMenu.menu = Menu();
+    displayMenu.menu.loadInfos();
+    displayMenu.Base();*/
+    return 0;
 }
