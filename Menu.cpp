@@ -250,6 +250,9 @@ void Menu::diffCities(vector<int> vect) {
         cout << "No city is affected!" << endl;
 }
 
+void Menu::diffRmStation() {
+
+}
 
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;

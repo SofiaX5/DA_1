@@ -41,6 +41,7 @@ public:
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
     void diffCities(vector<int> vect);
+    void diffRmStation();
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
