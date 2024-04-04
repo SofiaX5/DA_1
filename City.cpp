@@ -3,10 +3,10 @@
 /**
  * @brief Constuctor of the City class.
  *
- * Construtor that initializes the atributtes of the City class.
+ * Construtor that initializes the atributes of the City class.
  *
  * @param city_ the name of the city.
- * @param id_ The id of the city.
+ * @param id_ The identifier of the city.
  * @param code_ The code of the city.
  * @param demand_ The demand of the city.
  * @param population_ The population of the city.
