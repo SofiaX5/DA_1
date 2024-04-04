@@ -3,6 +3,7 @@
 #include <sstream>
 
 int main() {
+
     DisplayMenu displayMenu = DisplayMenu();
     displayMenu.OpenMenu();
     return 0;
@@ -12,6 +13,7 @@ int main() {
     int total = 0;
     for (Vertex<string> *v : menu.graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
+            cout << v->getInfo() << endl;
             double f = menu.edmondsKarp(&menu.graph,v->getInfo());
             cout <<v->getInfo()<<" : "<<f << ", maxDemand : " << menu.cities.find(v->getInfo())->second.getDemand()<< endl;
             total += f;
