@@ -43,7 +43,6 @@ public:
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
-    Graph<string>* getGraph();
 
     void waterDeficit();
 };

@@ -281,21 +281,15 @@ double Menu::varianceOfDifferences(){
 
 void Menu::waterDeficit() {
     unordered_map<string, double> delivered;
-    for(auto i:results){
-        cout<<i<<endl;
-    }
     for(const auto &city: cities) {
         delivered[city.first]=0.0;
     }
-    for(Vertex<string> *v: graph.getVertexSet()) {
-        if (v->getInfo()[0] == 'C') {
-            delivered[v->getInfo()]=edmondsKarp(&graph, v->getInfo());
-        }
-    }
-    for(const auto &city: cities) {
-        double deficit = city.second.getDemand()-delivered[city.first];
-        if (deficit > 0) {
-            cout<<city.first<<" deficit of: "<< deficit <<" m3/sec"<<endl;
-        }
+    int i=1;
+    while (i < results.size()) {
+            double deficit = results[i].second - results[i].first;
+            if (deficit > 0) {
+                cout << "C_" << i << " deficit of: " << deficit << " m3/sec" << endl;
+            }
+            i++;
     }
 }
