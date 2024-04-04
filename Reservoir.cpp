@@ -1,7 +1,7 @@
 #include "Reservoir.h"
 
 /**
- * @brief Constructor for the Reservoir class.
+ * @brief Constructor of the Reservoir class.
  *
  * Constructor that initializes the atributes of the Reservoir class.
  *
