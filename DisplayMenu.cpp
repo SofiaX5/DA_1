@@ -8,6 +8,8 @@
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
     menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
+    menu.addSuper(menu.getGraph());
+    menu.saveResults();
     Base();
 }
 
@@ -17,7 +19,7 @@ int DisplayMenu::CloseMenu(){
 
 void DisplayMenu::Base(){
     cout << "-----------------------------| Menu |-----------------------------" << endl;
-    cout << " 1-> Maximum amount of water for a city" << endl; // 2.1
+    cout << " 1-> Maximum amount of water for a city or all cities" << endl; // 2.1
     cout << " 2-> Cities that cannot be supplied by the desired water rate" << endl; // 2.2
     cout << " 3-> Balanced distribution of water to each city" << endl; // 2.3
     cout << " 4-> Change network" << endl;
@@ -55,6 +57,36 @@ void DisplayMenu::Base(){
 }
 
 void DisplayMenu::MaxFlow(){
+    cout << "--------------------| Maximum amount of water |-------------------" << endl;
+    cout << " 1-> Maximum amount of water for a city" << endl;
+    cout << " 2-> Maximum amount of water for all cities" << endl;
+    cout << " 0-> Back" << endl << endl;
+
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "1" || k == "2" || k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
+    }
+    cout << endl << endl;
+
+    int option = stoi(k);
+    switch (option){
+        case 1:
+            MaxFlowCity();
+            break;
+        case 2:
+            MaxFlowAll();
+            break;
+        case 0:
+            CloseMenu();
+        default:
+            break;
+    }
+
+}
+
+void DisplayMenu::MaxFlowCity() {
     cout << "--------------| Maximum amount of water for a city |--------------" << endl;
     cout << " 0-> Go back to menu" << endl << endl;
 
@@ -72,15 +104,36 @@ void DisplayMenu::MaxFlow(){
     }
 
     if (!c.empty()) {
-        cout << endl;
-        //ALTERAR FUNÇÃO cout << k << " : " << menu.edmondsKarp(menu.getGraph(),c) << endl;
+        int index = menu.numCity(c);
+        pair<int,int> p = menu.getResults()[index];
+        cout << c << " -> flow: " << p.first << " || demand: " << p.second << endl;
+    }
+    cout << endl << endl;
+    Base();
+}
+
+void DisplayMenu::MaxFlowAll() {
+    cout << "------------| Maximum amount of water for all cities |------------" << endl;
+    cout << "City -> flow || demand" << endl;
+    for (int i = 1; i < 23; i++) {
+        pair<int,int> p = menu.getResults()[i];
+        cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
+    }
+
+    cout << endl;
+    cout << " 0-> Go back to menu" << endl;
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
     }
     cout << endl << endl;
     Base();
 }
 
 void DisplayMenu::CitiesLack(){
-    cout << "----| Cities that cannot be supplied by the desired water rate |----" << endl;
+    cout << "---| Cities that cannot be supplied by the desired water rate |---" << endl;
     // CHAMAR FUNÇÃO
 
     cout << endl;
@@ -114,7 +167,7 @@ void DisplayMenu::Balance() {
 
 
 void DisplayMenu::Changes(){
-    cout << "-------------------------| Change network |-------------------------" << endl;
+    cout << "------------------------| Change network |------------------------" << endl;
     cout << "What do you want to remove?" << endl;
     cout << " 1-> Reservoir" << endl;
     cout << " 2-> Pumping station" << endl;
@@ -154,7 +207,7 @@ void DisplayMenu::Changes(){
 }
 
 void DisplayMenu::changeReservoir(){
-    cout << "------------------------| Remove Reservoir |------------------------" << endl;
+    cout << "-----------------------| Remove Reservoir |-----------------------" << endl;
     cout << " 0-> Back" << endl << endl;
 
     bool first = true;
@@ -181,7 +234,7 @@ void DisplayMenu::changeReservoir(){
 }
 
 void DisplayMenu::changeStation(){
-    cout << "-------------------------| Remove Station |-------------------------" << endl;
+    cout << "------------------------| Remove Station |------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
 
     bool first = true;
@@ -208,7 +261,7 @@ void DisplayMenu::changeStation(){
 }
 
 void DisplayMenu::changePipe(){
-    cout << "---------------------------| Remove Pipe |--------------------------" << endl;
+    cout << "--------------------------| Remove Pipe |-------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
 
 
@@ -241,7 +294,7 @@ void DisplayMenu::changePipe(){
 }
 
 void DisplayMenu::askContinue() {
-    cout << "--------------------------------------------------------------------" << endl;
+    cout << "------------------------------------------------------------------" << endl;
     cout << "What do you want to do?" << endl;
     cout << " 1-> Remove more" << endl;
     cout << " 2-> Check the differences" << endl;

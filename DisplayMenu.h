@@ -19,6 +19,8 @@ public:
 
     void Base();
     void MaxFlow();
+        void MaxFlowCity();
+        void MaxFlowAll();
     void CitiesLack();
     void Balance();
     void Changes();

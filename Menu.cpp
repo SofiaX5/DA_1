@@ -12,10 +12,22 @@ void Menu::loadInfos() {
     Data::loadPipes(&graph);
 }
 
+void Menu::addSuper(Graph<string> *g) {
+    g->addVertex("source");
+    g->addVertex("target");
+    for (Vertex<string> *v : g->getVertexSet()){
+        if (v->getInfo()[0] == 'R'){
+            g->addEdge("source",v->getInfo(),reservoirs.find(v->getInfo())->second.getMaxDelivery());
+        }
+        else if (v->getInfo()[0] == 'C'){
+            g->addEdge(v->getInfo(),"target",cities.find(v->getInfo())->second.getDemand());
+        }
+    }
+}
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (!w->isVisited() && residual > 0) {
+    if (!w->isVisited() && residual > 0 && !(w->getInfo()[0] == 'R' && e->getOrig()->getInfo() != "source")) {
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
@@ -24,6 +36,8 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
+    bool Fc = false;
+    bool Fr = false;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
@@ -34,11 +48,9 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            //if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
 
@@ -93,22 +105,26 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
 
 
 void Menu::saveResults() {
-    for (int i = 0; i < 23; i++) results.push_back(0);
+    for (int i = 0; i < 23; i++) results.push_back(make_pair(0,0));
+    maxFlox = edmondsKarp(&graph, "source", "target");
 
     for (Vertex<string> *v : graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
-            double f = edmondsKarp(&graph,v->getInfo(), //);
-            if (v->getInfo().size() == 3) {
-                orig[v->getInfo()[2]-'0'] = f;
-                vect[v->getInfo()[2]-'0'] = f;
-            }
-            else {
-                int a = (v->getInfo()[2]-'0')*10 + (v->getInfo()[3]-'0');
-                orig[a] = f;
-                vect[a] = f;
+            for(auto e: v->getAdj()){
+                if (e->getDest()->getInfo() == "target"){
+                    int index = numCity(v->getInfo());
+                    results[index] = make_pair(e->getFlow(), e->getWeight());
+                }
             }
         }
     }
+}
+
+int Menu::numCity(string s) {
+    if (s.size() == 3)
+        return s[2]-'0';
+    else
+        return (s[2]-'0')*10 + (s[3]-'0');
 }
 
 
@@ -117,6 +133,10 @@ Graph<string>* Menu::getGraph() { return &graph; }
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
 
 Graph<string> *Menu::getAuxGraph() { return &auxGraph; }
+
+vector<pair<int, int>> Menu::getResults() { return results; }
+
+int Menu::getMaxFlow() { return maxFlox; }
 
 
 string Menu::checkCity(string s){
@@ -215,15 +235,15 @@ void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
 
-void Menu::Diff(vector<int> vect) {
+void Menu::diff(vector<int> vect) {
     bool first = true;
     for (int i = 0; i < 23; i++) {
-        if (results[i] != vect[i]) {
+        if (results[i].first != vect[i]) {
             if (first) {
                 first = false;
-                cout << "City: before -> after " << endl;
+                cout << "City: before -> after (demand)" << endl;
             }
-            cout <<  "C_" << i << ": " << results[i] << " -> " << vect[i] << endl;
+            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " (" << results[i].second << ")" << endl;
         }
     }
     if (first)
