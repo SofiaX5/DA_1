@@ -18,6 +18,8 @@ public:
         void changeReservoir();
         void changeStation();
         void changePipe();
+
+    void BalancedDistribution();
 };
 
 

@@ -4,7 +4,7 @@
 
 #include "DisplayMenu.h"
 
-
+Menu menu= Menu();
 
 void DisplayMenu::Base(){
 
@@ -17,18 +17,21 @@ void DisplayMenu::Base(){
     cout << "####################################" << endl << endl;
 
     int k;
-    std::cout<<" Opcao: ";
-    std::cin>>k;
+    cout<<" Option: ";
+    cin>>k;
 
     switch (k){
         case 1:
             MaxFlow();
+            break;
         case 2:
-            //
+           // menu.waterDeficit();
         case 3:
-            //
+            BalancedDistribution();
+            break;
         case 4:
             Changes();
+            break;
         default:
             break;
     }
@@ -61,7 +64,7 @@ void DisplayMenu::Changes(){
     cout << "####################################" << endl << endl;
 
     int k;
-    std::cout<<" Opcao: ";
+    std::cout<<" Option: ";
     std::cin>>k;
 
     switch (k){
@@ -128,4 +131,57 @@ void DisplayMenu::changePipe(){
     if (!c.empty()) Changes(); // Put here the function, Changes is just temporary
     else cout << " Print valid code/name of the Pipe" << endl;
     changeReservoir();
+}
+
+void DisplayMenu::BalancedDistribution() {
+    menu.loadInfos();
+    cout << "####################################" << endl;
+    cout << " Balanced distribution in terms of: " << endl;
+    cout << " 1-> Average" << endl;
+    cout << " 2-> Variance of the differences" << endl;
+    cout << " 3-> Maximum difference" << endl;
+    cout << " 4-> All of them" << endl;
+    cout << " 0-> Back" << endl;
+    cout << "####################################" << endl << endl;
+    int k;
+    cout<<" Option: ";
+    cin>>k;
+    switch (k) {
+        case 1:
+            cout << "----Before balancing algorithm------" << endl;
+            cout << "            Average:                " << endl;
+            // menu.avgDiffereceFlowCapacity();
+            // executing your balancing algorithm
+            cout << "####################################" << endl;
+            cout << "-----After balancing algorithm------" << endl;
+            cout << "            Average:                " << endl;
+            // menu.avgDiffereceFlowCapacity();
+            break;
+        case 2:
+            //cout << "####################################" << endl;
+            cout << "----Before balancing algorithm------" << endl;
+            cout << "    Variance of the differences:    " << endl;
+            //menu.varianceOfDifferences();
+            // executing your balancing algorithm
+            cout << "-----After balancing algorithm------" << endl;
+            cout << "    Variance of the differences:    " << endl;
+            //menu.varianceOfDifferences();
+            break;
+        case 3:
+            cout << "####################################" << endl;
+            cout << "----Before balancing algorithm------" << endl;
+            cout << "        Maximum difference:         " << endl;
+             //criar funçao
+            // executing your balancing algorithm
+            cout << "-----After balancing algorithm------" << endl;
+            cout << "        Maximum difference:         " << endl;
+            //criar função
+            break;
+        case 4:
+            //all
+        case 0:
+            Base();
+        default:
+            break;
+    }
 }
