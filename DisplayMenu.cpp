@@ -7,8 +7,8 @@
 
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
-    menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
     menu.addSuper(menu.getGraph());
+    menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
     menu.saveResults();
     Base();
 }
@@ -119,6 +119,8 @@ void DisplayMenu::MaxFlowAll() {
         pair<int,int> p = menu.getResults()[i];
         cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
     }
+    cout << endl;
+    cout << "Maximum flow: " << menu.getMaxFlow() << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
@@ -307,17 +309,15 @@ void DisplayMenu::askContinue() {
     }
     cout << endl << endl;
 
-    int option = stoi(k); bool first = true;
+    bool first = true; vector<int> new_res; string k2;
+    int option = stoi(k);
     switch (option) {
         case 1:
             Changes();
             break;
         case 2:
-            // FUNÇÃO DIFERENÇAS
-            /*
             cout << "-------------------------| Cities affected |------------------------" << endl;
             cout << "Removed:";
-
             for (string code: removedCodes) {
                 if (!first) cout << ",";
                 else first = false;
@@ -327,9 +327,32 @@ void DisplayMenu::askContinue() {
                 else cout << " pipe ";
                 cout << code;
             }
-            vector<int> new_res;    //NOVO VETOR PARA COMPARAR
-            menu.Diff(new_res);
-             */
+            cout << endl << endl;
+
+            for (int i = 0; i < 23; i++) new_res.push_back(menu.getResults()[i].first);
+            menu.edmondsKarp(menu.getAuxGraph(), "source", "target");
+            for (Vertex<string> *v : menu.getAuxGraph()->getVertexSet()){
+                if (v->getInfo()[0] == 'C'){
+                    for(auto e: v->getAdj()){
+                        if (e->getDest()->getInfo() == "target"){
+                            int index = menu.numCity(v->getInfo());
+                            new_res[index] = e->getFlow();
+                        }
+                    }
+                }
+            }
+            menu.diffCities(new_res);
+
+            cout << endl;
+            cout << " 0-> Go back to menu" << endl;
+            std::cout << " Option: ";
+            cin >> k2;
+            while (!(k2 == "0")) {
+                cout << "Invalid input. Option: ";
+                cin >> k2;
+            }
+            cout << endl << endl;
+            Base();
             break;
         case 0:
             Base();

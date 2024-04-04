@@ -235,15 +235,15 @@ void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
 
-void Menu::diff(vector<int> vect) {
+void Menu::diffCities(vector<int> vect) {
     bool first = true;
     for (int i = 0; i < 23; i++) {
         if (results[i].first != vect[i]) {
             if (first) {
                 first = false;
-                cout << "City: before -> after (demand)" << endl;
+                cout << "City: before -> after || demand" << endl;
             }
-            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " (" << results[i].second << ")" << endl;
+            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " || " << results[i].second << endl;
         }
     }
     if (first)

@@ -20,6 +20,7 @@ public:
     void loadInfos();
     void addSuper(Graph<string> *g);
     double edmondsKarp(Graph<string> *g,string source, string target);
+
     void saveResults();
     int numCity (string s);
 
@@ -39,7 +40,7 @@ public:
     void copyBaseGraphVec(Graph<string> *g, vector<string> v);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
-    void diff(vector<int> vect);
+    void diffCities(vector<int> vect);
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
