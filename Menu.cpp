@@ -132,7 +132,7 @@ Graph<string>* Menu::getGraph() { return &graph; }
 
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
 
-Graph<string> *Menu::getAuxGraph() { return &auxGraph; }
+Graph<string> *Menu::getAuxGraph() { return auxGraph; }
 
 vector<pair<int, int>> Menu::getResults() { return results; }
 
@@ -192,6 +192,10 @@ bool Menu::checkPipeline(string s1, string s2) {
 }
 
 
+void Menu::clearAuxGraph() {
+    auxGraph = new Graph<string>();
+}
+
 void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
@@ -199,10 +203,6 @@ void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
 void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
@@ -215,24 +215,20 @@ void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
             for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
                 if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
                     g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
 
 void Menu::removeReservoirOrStation(string code) {
-    Vertex<string>* vertex = auxGraph.findVertex(code);
+    Vertex<string>* vertex = auxGraph->findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
         string codeSour = inc->getDest()->getInfo();
-        auxGraph.removeEdge(codeSour, code);
+        auxGraph->removeEdge(codeSour, code);
     }
-    auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
+    auxGraph->removeVertex(code);    // Removing outgoing edges and vertex
 }
 
 void Menu::removePipeline(string codeSour, string codeDest) {
-    auxGraph.removeEdge(codeSour, codeDest);
+    auxGraph->removeEdge(codeSour, codeDest);
 }
 
 void Menu::diffCities(vector<int> vect) {

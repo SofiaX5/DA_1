@@ -184,6 +184,7 @@ void DisplayMenu::Changes(){
     cout << endl << endl;
 
     if (newNetwork) {
+        menu.clearAuxGraph();
         menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
         newNetwork = false; removedCodes.clear();
     }
