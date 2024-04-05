@@ -131,7 +131,7 @@ Graph<string>* Menu::getGraph() { return &graph; }
 
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
 
-Graph<string> *Menu::getAuxGraph() { return &auxGraph; }
+Graph<string> *Menu::getAuxGraph() { return auxGraph; }
 
 vector<pair<int, int>> Menu::getResults() { return results; }
 
@@ -190,6 +190,11 @@ bool Menu::checkPipeline(string s1, string s2) {
     return false;
 }
 
+void Menu::clearAuxGraph() {
+    auxGraph = new Graph<string>();
+}
+
+
 void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
@@ -197,10 +202,6 @@ void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
 void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
@@ -213,39 +214,77 @@ void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
             for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
                 if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
                     g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-
-    for (auto vert: g->getVertexSet())
-        if (vert->getInfo()[0] == 'R')
-            vert->setDist(reservoirs.find(vert->getInfo())->second.getMaxDelivery());
 }
 
-
 void Menu::removeReservoirOrStation(string code) {
-    Vertex<string>* vertex = auxGraph.findVertex(code);
+    Vertex<string>* vertex = auxGraph->findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
         string codeSour = inc->getDest()->getInfo();
-        auxGraph.removeEdge(codeSour, code);
+        auxGraph->removeEdge(codeSour, code);
     }
-    auxGraph.removeVertex(code);    // Removing outgoing edges and vertex
+    auxGraph->removeVertex(code);    // Removing outgoing edges and vertex
 }
 
 void Menu::removePipeline(string codeSour, string codeDest) {
-    auxGraph.removeEdge(codeSour, codeDest);
+    auxGraph->removeEdge(codeSour, codeDest);
 }
 
-void Menu::diffCities(vector<int> vect) {
-    bool first = true;
-    for (int i = 0; i < 23; i++) {
-        if (results[i].first != vect[i]) {
-            if (first) {
-                first = false;
-                cout << "City: before -> after || demand" << endl;
+vector<int> Menu::saveNewResults() {
+    vector<int> new_res;
+    for (int i = 0; i < 23; i++) new_res.push_back(results[i].first);
+    edmondsKarp(auxGraph, "source", "target");
+    for (Vertex<string> *v : auxGraph->getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            for(auto e: v->getAdj()){
+                if (e->getDest()->getInfo() == "target"){
+                    int index = numCity(v->getInfo());
+                    new_res[index] = e->getFlow();
+                }
             }
-            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " || " << results[i].second << endl;
         }
     }
-    if (first)
-        cout << "No city is affected!" << endl;
+    return new_res;
+}
+
+vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
+    vector<pair<int, int>> affected;
+    for (int i = 1; i < 23; i++)
+        if (results[i].first != vect[i])
+            affected.push_back(make_pair(i,vect[i]));
+
+    return affected;
+}
+
+
+void Menu::diffRmStation() {
+    cout << "Remove pumping station -----------" << endl;
+    cout << "City: before -> after || demand" << endl << endl;
+
+    for (int ind = 1; ind < stations.size()+1; ind++) {
+        // Tentar encontrar a estação com a chave construída
+        auto s = stations.find("PS_" + to_string(ind));
+        cout << s->first << " -----------------------------" << endl;
+
+        clearAuxGraph();
+        copyBaseGraph(&baseGraph, auxGraph);
+        removeReservoirOrStation(s->first);
+
+        vector<int> new_res = saveNewResults();
+        vector<pair<int, int>> diffs = diffCities(new_res);
+        if (diffs.empty())
+            cout << "No city is affected!" << endl;
+        for (pair<int, int> p: diffs) {
+            int i = p.first;
+            cout <<  "C_" << i << ": " << getResults()[i].first << " -> " << p.second << " || " << getResults()[i].second << endl;
+        }
+        cout << endl;
+    }
+}
+
+void Menu::diffRmPipe() {
+    for (auto v: baseGraph.getVertexSet()) {
+        
+    }
 }
 
 

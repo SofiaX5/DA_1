@@ -22,13 +22,14 @@ void DisplayMenu::Base(){
     cout << " 1-> Maximum amount of water for a city or all cities" << endl; // 2.1
     cout << " 2-> Cities that cannot be supplied by the desired water rate" << endl; // 2.2
     cout << " 3-> Balanced distribution of water to each city" << endl; // 2.3
-    cout << " 4-> Change network" << endl;
+    cout << " 4-> List of affected cities" << endl;
+    cout << " 5-> Change network" << endl;
     cout << " 0-> Close menu" << endl;
 
     cout << endl;
     std::cout << " Option: ";
     string k; cin >> k;
-    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "0")) {
+    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "5" || k == "0")) {
         cout << "Invalid input. Option: ";
         cin >> k;
     }
@@ -46,6 +47,9 @@ void DisplayMenu::Base(){
             Balance();
             break;
         case 4:
+            ListAffected();
+            break;
+        case 5:
             newNetwork = true;
             Changes();
             break;
@@ -176,6 +180,50 @@ void DisplayMenu::Balance() {
     Base();
 }
 
+
+void DisplayMenu::ListAffected() {
+    cout << "--------------------| List of affected cities |-------------------" << endl;
+    cout << " 1-> For pumping stations" << endl;
+    cout << " 2-> For pipelines" << endl;
+    cout << " 0-> Back" << endl << endl;
+
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "1" || k == "2" || k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
+    }
+    cout << endl << endl;
+
+    int option = stoi(k);
+    switch (option) {
+        case 1:
+            menu.diffRmStation();
+            break;
+        case 2:
+            break;
+        case 0:
+            Base();
+            break;
+        default:
+            break;
+    }
+    if (option != 0) {
+        string k2;
+        cout << endl;
+        cout << " 0-> Go back to menu" << endl;
+        std::cout << " Option: ";
+        cin >> k2;
+        while (!(k2 == "0")) {
+            cout << "Invalid input. Option: ";
+            cin >> k2;
+        }
+        cout << endl << endl;
+        Base();
+    }
+}
+
+
 void DisplayMenu::Changes(){
     cout << "------------------------| Change network |------------------------" << endl;
     cout << "What do you want to remove?" << endl;
@@ -193,6 +241,7 @@ void DisplayMenu::Changes(){
     cout << endl << endl;
 
     if (newNetwork) {
+        menu.clearAuxGraph();
         menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
         newNetwork = false; removedCodes.clear();
     }
@@ -318,50 +367,13 @@ void DisplayMenu::askContinue() {
     }
     cout << endl << endl;
 
-    bool first = true; vector<int> new_res; string k2;
     int option = stoi(k);
     switch (option) {
         case 1:
             Changes();
             break;
         case 2:
-            cout << "-------------------------| Cities affected |------------------------" << endl;
-            cout << "Removed:";
-            for (string code: removedCodes) {
-                if (!first) cout << ",";
-                else first = false;
-
-                if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
-                else if (code.size() < 5 && code[0] == 'P') cout << " station ";
-                else cout << " pipe ";
-                cout << code;
-            }
-            cout << endl << endl;
-
-            for (int i = 0; i < 23; i++) new_res.push_back(menu.getResults()[i].first);
-            menu.edmondsKarp(menu.getAuxGraph(), "source", "target");
-            for (Vertex<string> *v : menu.getAuxGraph()->getVertexSet()){
-                if (v->getInfo()[0] == 'C'){
-                    for(auto e: v->getAdj()){
-                        if (e->getDest()->getInfo() == "target"){
-                            int index = menu.numCity(v->getInfo());
-                            new_res[index] = e->getFlow();
-                        }
-                    }
-                }
-            }
-            menu.diffCities(new_res);
-
-            cout << endl;
-            cout << " 0-> Go back to menu" << endl;
-            std::cout << " Option: ";
-            cin >> k2;
-            while (!(k2 == "0")) {
-                cout << "Invalid input. Option: ";
-                cin >> k2;
-            }
-            cout << endl << endl;
-            Base();
+            displayAffected();
             break;
         case 0:
             Base();
@@ -369,4 +381,48 @@ void DisplayMenu::askContinue() {
         default:
             break;
     }
+}
+
+void DisplayMenu::displayAffected() {
+    cout << "-------------------------| Cities affected |------------------------" << endl;
+    cout << "Removed:";
+
+    bool first = true;
+    for (string code: removedCodes) {
+        if (!first) cout << ",";
+        else first = false;
+
+        if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
+        else if (code.size() < 5 && code[0] == 'P') cout << " station ";
+        else cout << " pipe ";
+        cout << code;
+    }
+    cout << endl << endl;
+
+    vector<int> new_res = menu.saveNewResults();
+    vector<pair<int, int>> diffs = menu.diffCities(new_res);
+    bool first2 = true;
+    for (pair<int, int> p: diffs) {
+        if (first2) {
+            first2 = false;
+            cout << "City: before -> after || demand" << endl;
+        }
+        int i = p.first;
+        cout <<  "C_" << i << ": " << menu.getResults()[i].first << " -> " << p.second << " || " << menu.getResults()[i].second << endl;
+    }
+    if (first2)
+        cout << "No city is affected!" << endl;
+
+
+    string k2;
+    cout << endl;
+    cout << " 0-> Go back to menu" << endl;
+    std::cout << " Option: ";
+    cin >> k2;
+    while (!(k2 == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k2;
+    }
+    cout << endl << endl;
+    Base();
 }
