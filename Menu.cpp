@@ -231,24 +231,21 @@ void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph->removeEdge(codeSour, codeDest);
 }
 
-void Menu::diffCities(vector<int> vect) {
-    bool first = true;
-    for (int i = 0; i < 23; i++) {
-        if (results[i].first != vect[i]) {
-            if (first) {
-                first = false;
-                cout << "City: before -> after || demand" << endl;
-            }
-            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " || " << results[i].second << endl;
-        }
-    }
-    if (first)
-        cout << "No city is affected!" << endl;
+
+vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
+    vector<pair<int, int>> affected;
+    for (int i = 1; i < 23; i++)
+        if (results[i].first != vect[i])
+            affected.push_back(make_pair(i,vect[i]));
+
+    return affected;
 }
+
 
 void Menu::diffRmStation() {
 
 }
+
 
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;

@@ -28,6 +28,7 @@ public:
         void changeStation();
         void changePipe();
         void askContinue();
+        void displayAffected();
 };
 
 
