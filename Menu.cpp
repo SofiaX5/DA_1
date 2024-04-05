@@ -4,6 +4,7 @@
 
 #include "Menu.h"
 #include <math.h>
+#include <algorithm>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -27,7 +28,7 @@ void Menu::addSuper(Graph<string> *g) {
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (!w->isVisited() && residual > 0 && !(w->getInfo()[0] == 'R' && e->getOrig()->getInfo() != "source")) {
+    if (!w->isVisited() && residual > 0 ) {
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
@@ -36,8 +37,6 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
-    bool Fc = false;
-    bool Fr = false;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
@@ -191,10 +190,10 @@ bool Menu::checkPipeline(string s1, string s2) {
     return false;
 }
 
-
 void Menu::clearAuxGraph() {
     auxGraph = new Graph<string>();
 }
+
 
 void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
@@ -290,10 +289,11 @@ void Menu::diffRmPipe() {
 
 
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
-    int total = 0;
+    double total = 0;
     int c = 0;
     for(auto v : graph.getVertexSet()){
         for (auto e : v->getAdj()){
+            if (v->getInfo() == "source" || e->getDest()->getInfo() == "target") continue;
             int d = e->getWeight() - e->getFlow();
             maxDiff = max(maxDiff,d);
             total += d;
@@ -309,6 +309,7 @@ double Menu::varianceOfDifferences(){
     double avg = avgDiffereceFlowCapacity(maxDiff);
     for(auto v : graph.getVertexSet()){
         for (auto e : v->getAdj()){
+            if (v->getInfo() == "source" || e->getDest()->getInfo() == "target") continue;
             int d = e->getWeight() - e->getFlow();
             total += (d-avg)*(d-avg);
             c++;
@@ -331,3 +332,64 @@ void Menu::waterDeficit() {
             i++;
     }
 }
+
+template <class T>
+bool isCycle(Vertex<T> *s, Vertex<T> *t){
+    if (s == t) return true;
+    while (s->getPath() != nullptr && s->getInfo()[0] != 'R'){
+        if (s->getPath()->getOrig() == t) return true;
+        s = s->getPath()->getOrig();
+    }
+    return false;
+}
+
+pair<double,int> Menu::reweightEdge(string source, string target, int flow){
+    for (auto v : graph.getVertexSet()){
+        v->setVisited(false);
+        v->setPath(nullptr);
+        v->setCombin({0,0});
+    }
+    auto s = graph.findVertex(source);
+    s->setVisited(true);
+    s->setCombin({flow, 0});
+    std::queue<Vertex<string> *> q;
+    q.push(s);
+    while(!q.empty()) {
+        auto v = q.front();
+        q.pop();
+        for(auto e: v->getAdj()) {
+            auto w = e->getDest();
+            double residual = e->getWeight() - e->getFlow();
+            if (residual > 0 && !isCycle(v,w) && (w->getInfo() == target || (w->getInfo()[0] == 'P'))){
+                if (!w->isVisited()){
+                    w->setVisited(true);
+                    w->setPath(e);
+                    w->setCombin({min(v->getCombin().first,residual),v->getCombin().second+1});
+                    q.push(w);
+                }else{
+                    int newV = min(v->getCombin().first,residual) * (v->getCombin().second+1);
+                    int lastV = w->getCombin().first * w->getCombin().second;
+                    if (newV > lastV){
+                        w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
+                        w->setPath(e);
+                        q.push(w);
+                    }
+                }
+            }
+        }
+    }
+    auto v = graph.findVertex(target);
+    return v->getCombin();
+}
+void Menu::balance(){
+    for (auto v : graph.getVertexSet()){
+        for (auto e : v->getAdj()){
+            auto k = reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
+            if (k.first*k.second > e->getFlow()){
+                augmentFlowAlongPath(v,e->getDest(),k.first);
+                e->setFlow(0);
+            }
+        }
+    }
+}
+
