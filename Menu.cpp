@@ -27,7 +27,7 @@ void Menu::addSuper(Graph<string> *g) {
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (!w->isVisited() && residual > 0 && !(w->getInfo()[0] == 'R' && e->getOrig()->getInfo() != "source")) {
+    if (!w->isVisited() && residual > 0 ) {
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
@@ -36,8 +36,6 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
-    bool Fc = false;
-    bool Fr = false;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
