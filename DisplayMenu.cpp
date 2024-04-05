@@ -69,7 +69,6 @@ void DisplayMenu::MaxFlow(){
         cin >> k;
     }
     cout << endl << endl;
-
     int option = stoi(k);
     switch (option){
         case 1:
@@ -85,7 +84,6 @@ void DisplayMenu::MaxFlow(){
     }
 
 }
-
 void DisplayMenu::MaxFlowCity() {
     cout << "--------------| Maximum amount of water for a city |--------------" << endl;
     cout << " 0-> Go back to menu" << endl << endl;
@@ -176,9 +174,7 @@ void DisplayMenu::Balance() {
     }
     cout << endl << endl;
     Base();
-
 }
-
 
 void DisplayMenu::Changes(){
     cout << "------------------------| Change network |------------------------" << endl;

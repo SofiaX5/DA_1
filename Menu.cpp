@@ -28,7 +28,7 @@ void Menu::addSuper(Graph<string> *g) {
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    if (!w->isVisited() && residual > 0) {
+    if (!w->isVisited() && residual > 0 ) {
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
@@ -190,7 +190,6 @@ bool Menu::checkPipeline(string s1, string s2) {
     return false;
 }
 
-
 void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
@@ -294,6 +293,7 @@ void Menu::waterDeficit() {
             i++;
     }
 }
+
 template <class T>
 bool isCycle(Vertex<T> *s, Vertex<T> *t){
     if (s == t) return true;
@@ -353,3 +353,4 @@ void Menu::balance(){
         }
     }
 }
+

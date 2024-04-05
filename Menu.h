@@ -7,7 +7,7 @@
 #include "Data.h"
 
 class Menu {
-public:
+private:
     Graph<string> graph;
     Graph<string> baseGraph;
     Graph<string> auxGraph;
