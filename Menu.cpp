@@ -217,7 +217,6 @@ void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
                     g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 }
 
-
 void Menu::removeReservoirOrStation(string code) {
     Vertex<string>* vertex = auxGraph->findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
@@ -231,6 +230,22 @@ void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph->removeEdge(codeSour, codeDest);
 }
 
+vector<int> Menu::saveNewResults() {
+    vector<int> new_res;
+    for (int i = 0; i < 23; i++) new_res.push_back(results[i].first);
+    edmondsKarp(auxGraph, "source", "target");
+    for (Vertex<string> *v : auxGraph->getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            for(auto e: v->getAdj()){
+                if (e->getDest()->getInfo() == "target"){
+                    int index = numCity(v->getInfo());
+                    new_res[index] = e->getFlow();
+                }
+            }
+        }
+    }
+    return new_res;
+}
 
 vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     vector<pair<int, int>> affected;
@@ -243,7 +258,28 @@ vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
 
 
 void Menu::diffRmStation() {
+    cout << "Remove pumping station -----------" << endl;
+    cout << "City: before -> after || demand" << endl << endl;
 
+    for (int ind = 1; ind < stations.size()+1; ind++) {
+        // Tentar encontrar a estação com a chave construída
+        auto s = stations.find("PS_" + to_string(ind));
+        cout << s->first << " -----------------------------" << endl;
+
+        clearAuxGraph();
+        copyBaseGraph(&baseGraph, auxGraph);
+        removeReservoirOrStation(s->first);
+
+        vector<int> new_res = saveNewResults();
+        vector<pair<int, int>> diffs = diffCities(new_res);
+        if (diffs.empty())
+            cout << "No city is affected!" << endl;
+        for (pair<int, int> p: diffs) {
+            int i = p.first;
+            cout <<  "C_" << i << ": " << getResults()[i].first << " -> " << p.second << " || " << getResults()[i].second << endl;
+        }
+        cout << endl;
+    }
 }
 
 

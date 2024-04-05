@@ -41,6 +41,7 @@ public:
     void copyBaseGraphVec(Graph<string> *g, vector<string> v);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
+    vector<int> saveNewResults();
     vector<pair<int, int>> diffCities(vector<int> vect);
     void diffRmStation();
 

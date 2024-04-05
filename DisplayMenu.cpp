@@ -342,19 +342,7 @@ void DisplayMenu::displayAffected() {
     }
     cout << endl << endl;
 
-    vector<int> new_res;
-    for (int i = 0; i < 23; i++) new_res.push_back(menu.getResults()[i].first);
-    menu.edmondsKarp(menu.getAuxGraph(), "source", "target");
-    for (Vertex<string> *v : menu.getAuxGraph()->getVertexSet()){
-        if (v->getInfo()[0] == 'C'){
-            for(auto e: v->getAdj()){
-                if (e->getDest()->getInfo() == "target"){
-                    int index = menu.numCity(v->getInfo());
-                    new_res[index] = e->getFlow();
-                }
-            }
-        }
-    }
+    vector<int> new_res = menu.saveNewResults();
     vector<pair<int, int>> diffs = menu.diffCities(new_res);
     bool first2 = true;
     for (pair<int, int> p: diffs) {
