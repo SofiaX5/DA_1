@@ -2,9 +2,7 @@
 
 /**
  * @brief Constructor of the Reservoir class.
- *
  * Constructor that initializes the atributes of the Reservoir class.
- *
  * @param name_ The name of the reservoir.
  * @param municipality_ The municipality where the reservoir is located.
  * @param id_ The identifier of the reservoir.
@@ -16,9 +14,7 @@ name(name_),municipality(municipality_),id(id_),code(code_),maxDelivery(maxDeliv
 
 /**
  * @brief Get the name of the reservoir.
- *
  * Getter function that returns the name of the reservoir.
- *
  * @return The name of the reservoir.
  */
 string Reservoir::getName(){
@@ -27,9 +23,7 @@ string Reservoir::getName(){
 
 /**
  * @brief Get the maximum delivery of the reservoir.
- *
  * Getter function that returns the maximum delivery of the reservoir.
- *
  * @return The maximum delivery of the reservoir.
  */
 int Reservoir::getMaxDelivery(){
