@@ -44,6 +44,7 @@ public:
     vector<int> saveNewResults();
     vector<pair<int, int>> diffCities(vector<int> vect);
     void diffRmStation();
+    void diffRmPipe();
 
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();

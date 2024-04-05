@@ -282,6 +282,12 @@ void Menu::diffRmStation() {
     }
 }
 
+void Menu::diffRmPipe() {
+    for (auto v: baseGraph.getVertexSet()) {
+        
+    }
+}
+
 
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;

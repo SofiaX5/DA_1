@@ -29,7 +29,7 @@ void DisplayMenu::Base(){
     cout << endl;
     std::cout << " Option: ";
     string k; cin >> k;
-    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "0")) {
+    while (!(k == "1" || k == "2" || k == "3" || k == "4" || k == "5" || k == "0")) {
         cout << "Invalid input. Option: ";
         cin >> k;
     }
