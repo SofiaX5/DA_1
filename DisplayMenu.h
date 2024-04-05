@@ -23,6 +23,7 @@ public:
         void MaxFlowAll();
     void CitiesLack();
     void Balance();
+    void ListAffected();
     void Changes();
         void changeReservoir();
         void changeStation();

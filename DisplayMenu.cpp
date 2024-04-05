@@ -22,7 +22,8 @@ void DisplayMenu::Base(){
     cout << " 1-> Maximum amount of water for a city or all cities" << endl; // 2.1
     cout << " 2-> Cities that cannot be supplied by the desired water rate" << endl; // 2.2
     cout << " 3-> Balanced distribution of water to each city" << endl; // 2.3
-    cout << " 4-> Change network" << endl;
+    cout << " 4-> List of affected cities" << endl;
+    cout << " 5-> Change network" << endl;
     cout << " 0-> Close menu" << endl;
 
     cout << endl;
@@ -46,6 +47,9 @@ void DisplayMenu::Base(){
             Balance();
             break;
         case 4:
+            ListAffected();
+            break;
+        case 5:
             newNetwork = true;
             Changes();
             break;
@@ -164,6 +168,48 @@ void DisplayMenu::Balance() {
     cout << endl << endl;
     Base();
 
+}
+
+void DisplayMenu::ListAffected() {
+    cout << "--------------------| List of affected cities |-------------------" << endl;
+    cout << " 1-> For pumping stations" << endl;
+    cout << " 2-> For pipelines" << endl;
+    cout << " 0-> Back" << endl << endl;
+
+    std::cout << " Option: ";
+    string k; cin >> k;
+    while (!(k == "1" || k == "2" || k == "0")) {
+        cout << "Invalid input. Option: ";
+        cin >> k;
+    }
+    cout << endl << endl;
+
+    int option = stoi(k);
+    switch (option) {
+        case 1:
+            menu.diffRmStation();
+            break;
+        case 2:
+            break;
+        case 0:
+            Base();
+            break;
+        default:
+            break;
+    }
+    if (option != 0) {
+        string k2;
+        cout << endl;
+        cout << " 0-> Go back to menu" << endl;
+        std::cout << " Option: ";
+        cin >> k2;
+        while (!(k2 == "0")) {
+            cout << "Invalid input. Option: ";
+            cin >> k2;
+        }
+        cout << endl << endl;
+        Base();
+    }
 }
 
 
