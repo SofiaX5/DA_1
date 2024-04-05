@@ -4,6 +4,7 @@
 
 #include "Menu.h"
 #include <math.h>
+#include <algorithm>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -12,6 +13,18 @@ void Menu::loadInfos() {
     Data::loadPipes(&graph);
 }
 
+void Menu::addSuper(Graph<string> *g) {
+    g->addVertex("source");
+    g->addVertex("target");
+    for (Vertex<string> *v : g->getVertexSet()){
+        if (v->getInfo()[0] == 'R'){
+            g->addEdge("source",v->getInfo(),reservoirs.find(v->getInfo())->second.getMaxDelivery());
+        }
+        else if (v->getInfo()[0] == 'C'){
+            g->addEdge(v->getInfo(),"target",cities.find(v->getInfo())->second.getDemand());
+        }
+    }
+}
 
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
@@ -34,13 +47,12 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            if (e->getDest() != t && e->getDest()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
         for(auto e: v->getIncoming()) {
-            if (e->getOrig() != t && e->getOrig()->getInfo()[0] != 'P') continue;
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
+
     }
     return t->isVisited();
 }
@@ -78,41 +90,58 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     }
 }
 
-double Menu::edmondsKarp(Graph<string> *g, string target) {
+double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     double total = 0;
-    int cityDemand = cities.find(target)->second.getDemand();
     Vertex<string>* t = g->findVertex(target);
-    for (Vertex<string> *s : g->getVertexSet()){
-        if (s->getInfo()[0] == 'R') {                   // To confirm that it is a Reservoir
-            while (s->getDist() > 0 && findAugmentingPath(g, s, t)) {
-                double f = findMinResidualAlongPath(s, t);
-                if (s->getDist() - f < 0){
-                    total += s->getDist();
-                    s->setDist(0);
-                    augmentFlowAlongPath(s, t, s->getDist());
-                    break;
-                }else if (total + f > cityDemand){
-                    augmentFlowAlongPath(s, t, cityDemand - total);
-                    return cityDemand;
-                }
-                total += f;
-                s->setDist(s->getDist() - f);
-                augmentFlowAlongPath(s, t, f);
-            }
-        }
+    Vertex<string>* s = g->findVertex(source);
+    while(findAugmentingPath(g, s, t)) {
+        double f = findMinResidualAlongPath(s, t);
+        total += f;
+        augmentFlowAlongPath(s, t, f);
     }
     return total;
 }
 
 
-Graph<string>* Menu::getGraph(){
-    return &graph;
+void Menu::saveResults() {
+    for (int i = 0; i < 23; i++) results.push_back(make_pair(0,0));
+    maxFlox = edmondsKarp(&graph, "source", "target");
+
+    for (Vertex<string> *v : graph.getVertexSet()){
+        if (v->getInfo()[0] == 'C'){
+            for(auto e: v->getAdj()){
+                if (e->getDest()->getInfo() == "target"){
+                    int index = numCity(v->getInfo());
+                    results[index] = make_pair(e->getFlow(), e->getWeight());
+                }
+            }
+        }
+    }
 }
+
+int Menu::numCity(string s) {
+    if (s.size() == 3)
+        return s[2]-'0';
+    else
+        return (s[2]-'0')*10 + (s[3]-'0');
+}
+
+
+Graph<string>* Menu::getGraph() { return &graph; }
+
+Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
+
+Graph<string> *Menu::getAuxGraph() { return &auxGraph; }
+
+vector<pair<int, int>> Menu::getResults() { return results; }
+
+int Menu::getMaxFlow() { return maxFlox; }
+
 
 string Menu::checkCity(string s){
     auto k = cities.find(s);
     if (k != nullptr) return s;
-    for (auto pair : cities){
+    for (auto pair : cities) {
         if (pair.second.getName() == s) return pair.first;
     }
     return "";
@@ -121,7 +150,7 @@ string Menu::checkCity(string s){
 string Menu::checkReservoir(string s){
     auto k = reservoirs.find(s);
     if (k != nullptr) return s;
-    for (auto pair : reservoirs){
+    for (auto pair : reservoirs) {
         if (pair.second.getName() == s) return pair.first;
     }
     return "";
@@ -134,15 +163,39 @@ string Menu::checkStation(string s){
     k = stations.find(concat);
     if (k != nullptr) return s;
     return "";
+}
 
+string Menu::checkVertex(string s) {
+    string v = checkCity(s);
+    if (!v.empty()) return v;
+
+    v = checkReservoir(s);
+    if (!v.empty()) return v;
+
+    v = checkStation(s);
+    if (!v.empty()) return v;
+
+    return "";
+}
+
+bool Menu::checkPipeline(string s1, string s2) {
+    if (checkVertex(s1).empty() || checkVertex(s2).empty())
+        return false;
+
+    auto v1 = graph.findVertex(s1);
+    for (auto adj: v1->getAdj())
+        if (adj->getDest()->getInfo() == s2)
+            return true;
+
+    return false;
 }
 
 
-void Menu::copyBaseGraph(Graph<string> *g) {
-    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
+void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
+    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
 
-    for (auto vertex: graph.getVertexSet())
+    for (auto vertex: base->getVertexSet())
         for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 
@@ -181,12 +234,28 @@ void Menu::removePipeline(string codeSour, string codeDest) {
     auxGraph.removeEdge(codeSour, codeDest);
 }
 
+void Menu::diffCities(vector<int> vect) {
+    bool first = true;
+    for (int i = 0; i < 23; i++) {
+        if (results[i].first != vect[i]) {
+            if (first) {
+                first = false;
+                cout << "City: before -> after || demand" << endl;
+            }
+            cout <<  "C_" << i << ": " << results[i].first << " -> " << vect[i] << " || " << results[i].second << endl;
+        }
+    }
+    if (first)
+        cout << "No city is affected!" << endl;
+}
+
 
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
-    int total = 0;
+    double total = 0;
     int c = 0;
     for(auto v : graph.getVertexSet()){
         for (auto e : v->getAdj()){
+            if (v->getInfo() == "source" || e->getDest()->getInfo() == "target") continue;
             int d = e->getWeight() - e->getFlow();
             maxDiff = max(maxDiff,d);
             total += d;
@@ -202,10 +271,85 @@ double Menu::varianceOfDifferences(){
     double avg = avgDiffereceFlowCapacity(maxDiff);
     for(auto v : graph.getVertexSet()){
         for (auto e : v->getAdj()){
+            if (v->getInfo() == "source" || e->getDest()->getInfo() == "target") continue;
             int d = e->getWeight() - e->getFlow();
             total += (d-avg)*(d-avg);
             c++;
         }
     }
     return sqrt(total/(c-1));
+}
+
+void Menu::waterDeficit() {
+    unordered_map<string, double> delivered;
+    for(const auto &city: cities) {
+        delivered[city.first]=0.0;
+    }
+    int i=1;
+    while (i < results.size()) {
+            double deficit = results[i].second - results[i].first;
+            if (deficit > 0) {
+                cout << "C_" << i << " deficit of: " << deficit << " m3/sec" << endl;
+            }
+            i++;
+    }
+}
+template <class T>
+bool isCycle(Vertex<T> *s, Vertex<T> *t){
+    if (s == t) return true;
+    while (s->getPath() != nullptr && s->getInfo()[0] != 'R'){
+        if (s->getPath()->getOrig() == t) return true;
+        s = s->getPath()->getOrig();
+    }
+    return false;
+}
+
+pair<double,int> Menu::reweightEdge(string source, string target, int flow){
+    for (auto v : graph.getVertexSet()){
+        v->setVisited(false);
+        v->setPath(nullptr);
+        v->setCombin({0,0});
+    }
+    auto s = graph.findVertex(source);
+    s->setVisited(true);
+    s->setCombin({flow, 0});
+    std::queue<Vertex<string> *> q;
+    q.push(s);
+    while(!q.empty()) {
+        auto v = q.front();
+        q.pop();
+        for(auto e: v->getAdj()) {
+            auto w = e->getDest();
+            double residual = e->getWeight() - e->getFlow();
+            if (residual > 0 && !isCycle(v,w) && (w->getInfo() == target || (w->getInfo()[0] == 'P'))){
+                if (!w->isVisited()){
+                    w->setVisited(true);
+                    w->setPath(e);
+                    w->setCombin({min(v->getCombin().first,residual),v->getCombin().second+1});
+                    q.push(w);
+                }else{
+                    int newV = min(v->getCombin().first,residual) * (v->getCombin().second+1);
+                    int lastV = w->getCombin().first * w->getCombin().second;
+                    if (newV > lastV){
+                        w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
+                        w->setPath(e);
+                        q.push(w);
+                    }
+                }
+            }
+        }
+    }
+    auto v = graph.findVertex(target);
+    return v->getCombin();
+}
+void Menu::balance(){
+    for (auto v : graph.getVertexSet()){
+        for (auto e : v->getAdj()){
+            auto k = reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
+            if (k.first*k.second > e->getFlow()){
+                augmentFlowAlongPath(v,e->getDest(),k.first);
+                e->setFlow(0);
+            }
+        }
+    }
 }

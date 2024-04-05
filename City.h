@@ -1,6 +1,3 @@
-//
-// Created by Alexandre on 06/03/2024.
-//
 
 #ifndef PROJETO1_CITY_H
 #define PROJETO1_CITY_H
@@ -18,7 +15,7 @@ public:
     City(string city_, int id_, string code_, int demand_, int population_);
     string getName();
 
-    double getDemand();
+    double getDemand() const;
 };
 
 

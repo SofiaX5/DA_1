@@ -9,27 +9,45 @@
 class Menu {
 public:
     Graph<string> graph;
+    Graph<string> baseGraph;
     Graph<string> auxGraph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
     unordered_map<string, City> cities;
-    vector<int> results;
+    vector<pair<int,int>> results; int maxFlox;
+
 public:
+    void loadInfos();
+    void addSuper(Graph<string> *g);
+    double edmondsKarp(Graph<string> *g,string source, string target);
+
+    void saveResults();
+    int numCity (string s);
+
+    Graph<string>* getGraph();
+    Graph<string>* getBaseGraph();
+    Graph<string>* getAuxGraph();
+    vector<pair<int,int>> getResults();
+    int getMaxFlow();
+
     string checkCity(string s);
     string checkReservoir(string s);
     string checkStation(string s);
-    void loadInfos();
-    double edmondsKarp(Graph<string> *g, string target);
+    string checkVertex(string s);
+    bool checkPipeline(string s1, string s2);
 
-    void copyBaseGraph(Graph<string> *g);
+    void copyBaseGraph(Graph<string> *base, Graph<string> *g);
     void copyBaseGraphVec(Graph<string> *g, vector<string> v);
     void removeReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
+    void diffCities(vector<int> vect);
 
-    void showChanges(vector<int> prev);
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
-    Graph<string>* getGraph();
+    void balance();
+    pair<double,int> reweightEdge(string source, string target, int flow);
+
+    void waterDeficit();
 };
 
 

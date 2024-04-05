@@ -8,16 +8,26 @@
 
 
 class DisplayMenu {
-public:
+private:
     Menu menu;
+    bool newNetwork;
+    vector<string> removedCodes;
+
 public:
+    void OpenMenu();
+    int CloseMenu();
 
     void Base();
     void MaxFlow();
+        void MaxFlowCity();
+        void MaxFlowAll();
+    void CitiesLack();
+    void Balance();
     void Changes();
         void changeReservoir();
         void changeStation();
         void changePipe();
+        void askContinue();
 };
 
 
