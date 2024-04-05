@@ -1,7 +1,7 @@
 #include "DisplayMenu.h"
 
 int main() {
-    DisplayMenu displayMenu=DisplayMenu();
+    DisplayMenu displayMenu = DisplayMenu();
     displayMenu.OpenMenu();
     return 0;
 }

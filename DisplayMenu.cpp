@@ -69,7 +69,6 @@ void DisplayMenu::MaxFlow(){
         cin >> k;
     }
     cout << endl << endl;
-
     int option = stoi(k);
     switch (option){
         case 1:
@@ -85,7 +84,6 @@ void DisplayMenu::MaxFlow(){
     }
 
 }
-
 void DisplayMenu::MaxFlowCity() {
     cout << "--------------| Maximum amount of water for a city |--------------" << endl;
     cout << " 0-> Go back to menu" << endl << endl;
@@ -151,7 +149,20 @@ void DisplayMenu::CitiesLack(){
 
 void DisplayMenu::Balance() {
     cout << "----------| Balanced distribution of water to each city |---------" << endl;
-    // CHAMAR FUNÇÃO
+    int iMaxDiff = 0;
+    double iAvg, iVarience;
+    int fMaxDiff = 0;
+    double fAvg, fVarience;
+    iAvg = menu.avgDiffereceFlowCapacity(iMaxDiff);
+    iVarience = menu.varianceOfDifferences();
+    menu.balance();
+    fAvg = menu.avgDiffereceFlowCapacity(fMaxDiff);
+    fVarience = menu.varianceOfDifferences();
+
+    cout << endl;
+    cout << "The average has gone from " << iAvg << " to " << fAvg << " , a " << iAvg - fAvg << " improvement" << endl;
+    cout << "The varience has gone from " << iVarience << " to " << fVarience << " , a " << iVarience - fVarience << " improvement" << endl;
+    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " , a " << iMaxDiff - fMaxDiff << " improvement" << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
@@ -163,9 +174,7 @@ void DisplayMenu::Balance() {
     }
     cout << endl << endl;
     Base();
-
 }
-
 
 void DisplayMenu::Changes(){
     cout << "------------------------| Change network |------------------------" << endl;

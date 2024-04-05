@@ -1,3 +1,4 @@
+
 // Original code by Gonçalo Leão
 // Updated by DA 2023/2024 Team
 
@@ -32,7 +33,9 @@ public:
     double getDist() const;
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
+    pair<double,int> getCombin() const;
 
+    void setCombin(pair<double,int> p);
     void setInfo(T info);
     void setVisited(bool visited);
     void setProcesssing(bool processing);
@@ -54,6 +57,7 @@ protected:
     unsigned int indegree; // used by topsort
     double dist = 0;
     Edge<T> *path = nullptr;
+    pair<double,int> combin;
 
     std::vector<Edge<T> *> incoming; // incoming edges
 
@@ -243,6 +247,15 @@ template <class T>
 std::vector<Edge<T> *> Vertex<T>::getIncoming() const {
     return this->incoming;
 }
+template <class T>
+pair<double,int> Vertex<T>::getCombin() const {
+    return combin;
+}
+template <class T>
+void Vertex<T>::setCombin(pair<double,int> p) {
+    combin = p;
+}
+
 
 template <class T>
 void Vertex<T>::setInfo(T in) {
@@ -512,7 +525,7 @@ void Graph<T>::dfsVisit(Vertex<T> *v, std::vector<T> & res) const {
  */
 template <class T>
 std::vector<T> Graph<T>::bfs(const T & source) const {
-    std::vector<T> res;
+    std::vector<int> res;
     // Get the source vertex
     auto s = findVertex(source);
     if (s == nullptr) {
@@ -532,22 +545,10 @@ std::vector<T> Graph<T>::bfs(const T & source) const {
         auto v = q.front();
         q.pop();
         res.push_back(v->getInfo());
-
         for (auto & e : v->getAdj()) {
             auto w = e->getDest();
             if ( ! w->isVisited()) {
                 q.push(w);
-                w->setVisited(true);
-            }
-        }
-
-        for (auto & i : v->getIncoming()) {
-            auto w = i->getOrig();
-            if ( ! w->isVisited()) {
-                if (w->getInfo()[0] == 'R')
-                    res.push_back(w->getInfo());
-                else
-                    q.push(w);
                 w->setVisited(true);
             }
         }
