@@ -24,8 +24,6 @@ void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double r
 
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
-    bool Fc = false;
-    bool Fr = false;
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
@@ -41,7 +39,6 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         for(auto e: v->getIncoming()) {
             testAndVisit(q, e, e->getOrig(), e->getFlow());
         }
-
     }
     return t->isVisited();
 }
@@ -152,6 +149,7 @@ double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     int total = 0;
     int c = 0;
     for(auto v : graph.getVertexSet()){
+        if (v->getInfo() == "source" || v->getInfo() == "target") continue;
         for (auto e : v->getAdj()){
             int d = e->getWeight() - e->getFlow();
             maxDiff = max(maxDiff,d);
