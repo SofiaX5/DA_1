@@ -453,6 +453,14 @@ double Menu::varianceOfDifferences(){
     return sqrt(total/(c-1));
 }
 
+/**
+ * flow weight
+ * @brief Calculates and shows the water deficit for each city if it is positive.
+ * This function initializes an unordered map to store the delivered water amounts for each city. It
+ * iterates through the results vector and calculates the deficit for each city by subtracting the flow
+ * from the weight. If the deficit is positive it shows a message indicating the deficit for that city.
+ * @return None
+ */
 void Menu::waterDeficit() {
     unordered_map<string, double> delivered;
     for(const auto &city: cities) {
