@@ -370,23 +370,21 @@ void Menu::reweightEdge(string source, string target, int flow){
 }
 
 void Menu::balance(){
-    for (auto v : graph.getVertexSet()){
-        if (v->getInfo() == "source" || v->getInfo() == "target" || v->getInfo()[0] == 'C') continue;
-        for (auto e : v->getAdj()){
-            if (e->getFlow() == 0) continue;
-            //cout << v->getInfo() << "," << e->getDest()->getInfo() << endl;
-            reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
-            if (e->getDest()->getPath() != nullptr && e->getDest()->getPath() != e){
-                //cout <<"here " <<e->getFlow()<<endl;
-                augmentFlowAlongPath(v,e->getDest(),e->getFlow());
-                e->setFlow(0);
+    bool change = true;
+    while (change){
+        change = false;
+        for (auto v : graph.getVertexSet()){
+            if (v->getInfo() == "source" || v->getInfo() == "target" || v->getInfo()[0] == 'C') continue;
+            for (auto e : v->getAdj()){
+                if (e->getFlow() == 0) continue;
+                reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
+                if (e->getDest()->getPath() != nullptr && e->getDest()->getPath() != e){
+                    augmentFlowAlongPath(v,e->getDest(),e->getFlow());
+                    e->setFlow(0);
+                    change = true;
+                }
             }
         }
     }
-    /*for (auto v : graph.getVertexSet()){
-        for (auto e : v->getAdj()){
-            cout << v->getInfo() << "->" << e->getDest()->getInfo() << " capacity: " << e->getFlow() << "||" << e->getWeight() << endl;
-         }
-    }*/
 }
 
