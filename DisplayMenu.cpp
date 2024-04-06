@@ -11,7 +11,7 @@
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
     menu.addSuper(menu.getGraph());
-    menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
+    menu.copyGraph(menu.getGraph(), menu.getBaseGraph());
     menu.saveResults();
     Base();
 }
@@ -151,7 +151,7 @@ void DisplayMenu::MaxFlowCity() {
 void DisplayMenu::MaxFlowAll() {
     cout << "------------| Maximum amount of water for all cities |------------" << endl;
     cout << "City -> flow || demand" << endl;
-    for (int i = 1; i < 23; i++) {
+    for (int i = 1; i < menu.getResults().size(); i++) {
         pair<int,int> p = menu.getResults()[i];
         cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
     }
@@ -211,9 +211,9 @@ void DisplayMenu::Balance() {
     fVarience = menu.varianceOfDifferences();
 
     cout << endl;
-    cout << "The average has gone from " << iAvg << " to " << fAvg << " , a " << iAvg - fAvg << " improvement" << endl;
-    cout << "The varience has gone from " << iVarience << " to " << fVarience << " , a " << iVarience - fVarience << " improvement" << endl;
-    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " , a " << iMaxDiff - fMaxDiff << " improvement" << endl;
+    cout << "The average has gone from " << iAvg << " to " << fAvg << " - a " << iAvg - fAvg << " improvement" << endl;
+    cout << "The varience has gone from " << iVarience << " to " << fVarience << " - a " << iVarience - fVarience << " improvement" << endl;
+    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " - a " << iMaxDiff - fMaxDiff << " improvement" << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
@@ -300,9 +300,8 @@ void DisplayMenu::Changes(){
     cout << endl << endl;
 
     if (newNetwork) {
-        menu.clearAuxGraph();
-        menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
-        newNetwork = false; removedCodes.clear();
+        newNetwork = false;
+        removedCodes.clear();
     }
 
     int option = stoi(k);
@@ -349,7 +348,7 @@ void DisplayMenu::changeReservoir(){
         r = menu.checkReservoir(k);
     }
 
-    if (k == "0") Base();
+    if (k == "0") Changes();
     else {
         menu.removeReservoirOrStation(r);
         removedCodes.push_back(r);
@@ -384,7 +383,7 @@ void DisplayMenu::changeStation(){
         s = menu.checkStation(k);
     }
 
-    if (k == "0") Base();
+    if (k == "0") Changes();
     else {
         menu.removeReservoirOrStation(s);
         removedCodes.push_back(s);
@@ -424,7 +423,7 @@ void DisplayMenu::changePipe(){
         c = menu.checkPipeline(a,b);
     }
 
-    if (a == "0" || b == "0") Base();
+    if (a == "0" || b == "0") Changes();
     else {
         string sour = menu.checkVertex(a), dest= menu.checkVertex(b);
         menu.removePipeline(sour, dest);
@@ -488,8 +487,8 @@ void DisplayMenu::displayAffected() {
         if (!first) cout << ",";
         else first = false;
 
-        if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
-        else if (code.size() < 5 && code[0] == 'P') cout << " station ";
+        if (code.size() <= 5 && code[0] == 'R') cout << " reservoir ";
+        else if (code.size() <= 5 && code[0] == 'P') cout << " station ";
         else cout << " pipe ";
         cout << code;
     }
@@ -509,7 +508,7 @@ void DisplayMenu::displayAffected() {
     if (first2)
         cout << "No city is affected!" << endl;
 
-
+    menu.restore(removedCodes);
     string k2;
     cout << endl;
     cout << " 0-> Go back to menu" << endl;

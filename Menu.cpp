@@ -80,6 +80,10 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
     while(! q.empty() && ! t->isVisited()) {
         auto v = q.front();
         q.pop();
+
+        if(v->isRemoved()) {
+            continue;
+        }
         for(auto e: v->getAdj()) {
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
@@ -151,7 +155,7 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
  * @return The total flow sent from the source to the target.
  */
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
-    double total = 0;
+    double total = 0; clearFlowGraph();
     Vertex<string>* t = g->findVertex(target);
     Vertex<string>* s = g->findVertex(source);
     while(findAugmentingPath(g, s, t)) {
@@ -170,7 +174,7 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
  * @return None
  */
 void Menu::saveResults() {
-    for (int i = 0; i < 23; i++) results.push_back(make_pair(0,0));
+    for (int i = 0; i < cities.size()+1; i++) results.push_back(make_pair(0,0));
     maxFlox = edmondsKarp(&graph, "source", "target");
 
     for (Vertex<string> *v : graph.getVertexSet()){
@@ -213,13 +217,6 @@ Graph<string>* Menu::getGraph() { return &graph; }
  * @return A pointer to the base graph.
  */
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
-
-/**
- * @brief Get a pointer to the auxiliary graph.
- * Getter function that returns a pointer to the auxiliary graph.
- * @return A pointer to the auxiliary graph.
- */
-Graph<string> *Menu::getAuxGraph() { return auxGraph; }
 
 /**
  * @brief Get the results vector.
@@ -289,13 +286,15 @@ bool Menu::checkPipeline(string s1, string s2) {
     return false;
 }
 
-void Menu::clearAuxGraph() {
-    auxGraph = new Graph<string>();
+void Menu::clearFlowGraph() {
+    for (auto v: graph.getVertexSet())
+        for (auto e: v->getAdj())
+            e->setFlow(0);
 }
 
 
-void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
-    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
+void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
+    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexes
         g->addVertex(vertex->getInfo());
 
     for (auto vertex: base->getVertexSet())
@@ -303,36 +302,41 @@ void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 }
 
-void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
-    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            g->addVertex(vertex->getInfo());
-
-    for (auto vertex: graph.getVertexSet())
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
-                if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
-                    g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+void Menu::removeReservoirOrStation(string code) {
+    graph.findVertex(code)->setRemoved(true);
 }
 
-void Menu::removeReservoirOrStation(string code) {
-    Vertex<string>* vertex = auxGraph->findVertex(code);
-    for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
-        string codeSour = inc->getDest()->getInfo();
-        auxGraph->removeEdge(codeSour, code);
-    }
-    auxGraph->removeVertex(code);    // Removing outgoing edges and vertex
+void Menu::addReservoirOrStation(string code) {
+    graph.findVertex(code)->setRemoved(false);
 }
 
 void Menu::removePipeline(string codeSour, string codeDest) {
-    auxGraph->removeEdge(codeSour, codeDest);
+    graph.removeEdge(codeSour, codeDest);
+}
+
+void Menu::addPipeline(string codeSour, string codeDest) {
+    Vertex<string>* v = baseGraph.findVertex(codeSour);
+    for (auto e: v->getAdj())
+        if (e->getDest()->getInfo() == codeDest)
+            graph.addEdge(codeSour, codeDest, e->getWeight());
+}
+
+void Menu::restore(vector<string> v) {
+    for (string code: v) {
+        if (code.size() <= 5)
+            addReservoirOrStation(code);
+        else {
+            size_t pos = code.find("->");
+            addPipeline(code.substr(0, pos), code.substr(pos + 2));
+        }
+    }
 }
 
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;
-    for (int i = 0; i < 23; i++) new_res.push_back(results[i].first);
-    edmondsKarp(auxGraph, "source", "target");
-    for (Vertex<string> *v : auxGraph->getVertexSet()){
+    for (int i = 0; i < cities.size()+1; i++) new_res.push_back(results[i].first);
+    edmondsKarp(&graph, "source", "target");
+    for (Vertex<string> *v : graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             for(auto e: v->getAdj()){
                 if (e->getDest()->getInfo() == "target"){
@@ -347,7 +351,7 @@ vector<int> Menu::saveNewResults() {
 
 vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     vector<pair<int, int>> affected;
-    for (int i = 1; i < 23; i++)
+    for (int i = 1; i < cities.size()+1; i++)
         if (results[i].first != vect[i])
             affected.push_back(make_pair(i,vect[i]));
 
@@ -360,12 +364,9 @@ void Menu::diffRmStation() {
     cout << "City: before -> after || demand" << endl << endl;
 
     for (int ind = 1; ind < stations.size()+1; ind++) {
-        // Tentar encontrar a estação com a chave construída
         auto s = stations.find("PS_" + to_string(ind));
         cout << s->first << " -----------------------------" << endl;
 
-        clearAuxGraph();
-        copyBaseGraph(&baseGraph, auxGraph);
         removeReservoirOrStation(s->first);
 
         vector<int> new_res = saveNewResults();
@@ -376,6 +377,7 @@ void Menu::diffRmStation() {
             int i = p.first;
             cout <<  "C_" << i << ": " << getResults()[i].first << " -> " << p.second << " || " << getResults()[i].second << endl;
         }
+        addReservoirOrStation(s->first);
         cout << endl;
     }
 }
@@ -386,15 +388,12 @@ void Menu::diffRmPipe() {
 
     map<int, vector<pair<string,string>>> mapCities;
     map<int, vector<int>> mapDefic;
-    clearAuxGraph();
     for (auto v: baseGraph.getVertexSet()) {
         for (auto e: v->getAdj()) {
             string orig = e->getOrig()->getInfo();
             string dest = e->getDest()->getInfo();
 
             if (orig != "target" && dest != "target" && orig != "source" && dest != "source") {
-                clearAuxGraph();
-                copyBaseGraph(&baseGraph, auxGraph);
                 removePipeline(orig, dest);
 
                 vector<int> new_res = saveNewResults();
@@ -403,17 +402,18 @@ void Menu::diffRmPipe() {
                     mapCities[p.first].push_back(make_pair(orig, dest));
                     mapDefic[p.first].push_back(p.second);
                 }
+                addPipeline(orig, dest);
             }
         }
     }
 
-    for (int i = 1; i < 23; i++) {
+    for (int i = 1; i < cities.size()+1; i++) {
         cout << "C_" << i << ": " << endl;
         int ind = 0;
         for (pair<string,string> p: mapCities[i]) {
             int def = results[i].first - mapDefic[i][ind];
             if (def != 0)
-                cout << p.first << " -> " << p.second << " | Deficit: " << def << endl;
+                cout << p.first << " -> " << p.second << " || Deficit: " << def << endl;
             ind++;
         }
         cout << endl << endl;
@@ -467,12 +467,13 @@ void Menu::waterDeficit() {
         delivered[city.first]=0.0;
     }
     int i=1;
+    cout << "City: Water deficit -> flow || demand" << endl;
     while (i < results.size()) {
-            double deficit = results[i].second - results[i].first;
-            if (deficit > 0) {
-                cout << "C_" << i << " deficit of: " << deficit << " m3/sec" << endl;
-            }
-            i++;
+        double deficit = results[i].second - results[i].first;
+        if (deficit > 0) {
+            cout << "C_" << i << ": " << deficit << " m3/sec -> " << results[i].first << " || " << results[i].second << endl;
+        }
+        i++;
     }
 }
 
@@ -539,4 +540,5 @@ void Menu::balance(){
         }
     }
 }
+
 
