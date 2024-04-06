@@ -387,8 +387,8 @@ void DisplayMenu::displayAffected() {
         if (!first) cout << ",";
         else first = false;
 
-        if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
-        else if (code.size() < 5 && code[0] == 'P') cout << " station ";
+        if (code.size() <= 5 && code[0] == 'R') cout << " reservoir ";
+        else if (code.size() <= 5 && code[0] == 'P') cout << " station ";
         else cout << " pipe ";
         cout << code;
     }
