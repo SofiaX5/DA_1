@@ -1,6 +1,3 @@
-//
-// Created by Alexandre on 19/03/2024.
-//
 
 #ifndef PROJETO1_DISPLAYMENU_H
 #define PROJETO1_DISPLAYMENU_H

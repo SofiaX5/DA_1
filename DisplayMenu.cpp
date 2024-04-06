@@ -1,10 +1,13 @@
-//
-// Created by Alexandre on 19/03/2024.
-//
-//cout << "-----------------------------------------------------------------" << endl;
 
 #include "DisplayMenu.h"
 
+/**
+ * @brief Opens the main menu and does some necessary operations.
+ * This function loads information about reservoirs, stations, cities and pipes,
+ * adds super vertices to the graph, copies the base graph to another graph, saves
+ * the results of of the maximum flow algorithm and displays the base menu.
+ * @return None
+ */
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
     menu.addSuper(menu.getGraph());
@@ -13,10 +16,21 @@ void DisplayMenu::OpenMenu() {
     Base();
 }
 
+/**
+ * @brief Closes the menu.
+ * This function closes the menu and returns 0.
+ * @return 0
+ */
 int DisplayMenu::CloseMenu(){
     return 0;
 }
 
+/**
+ * @brief Displays the base menu and lets user choose what he wants to display.
+ * This function displays the base menu options and executes the corresponding
+ * function based on the user's choice.
+ * @return None
+ */
 void DisplayMenu::Base(){
     cout << "-----------------------------| Menu |-----------------------------" << endl;
     cout << " 1-> Maximum amount of water for a city or all cities" << endl; // 2.1
@@ -60,6 +74,13 @@ void DisplayMenu::Base(){
     }
 }
 
+/**
+ * @brief Displays options for computing maximum amount of water.
+ * This function lets the user to choose between calculating the maximum flow for a single city
+ * or for all cities. Then, it executes the corresponding function based on the user's choice.
+ * It also has an option for closing the menu.
+ * @return None
+ */
 void DisplayMenu::MaxFlow(){
     cout << "--------------------| Maximum amount of water |-------------------" << endl;
     cout << " 1-> Maximum amount of water for a city" << endl;
@@ -86,8 +107,15 @@ void DisplayMenu::MaxFlow(){
         default:
             break;
     }
-
 }
+
+/**
+ * @brief Displays the maximum amount of water for a specific city.
+ * This function lets the user to enter the city's code or name. After receiving input,
+ * it displays the flow and demand for that city if the city exists. Otherwise, it asks
+ * the user to enter the city again.
+ * @return None
+ */
 void DisplayMenu::MaxFlowCity() {
     cout << "--------------| Maximum amount of water for a city |--------------" << endl;
     cout << " 0-> Go back to menu" << endl << endl;
@@ -114,6 +142,12 @@ void DisplayMenu::MaxFlowCity() {
     Base();
 }
 
+/**
+ * @brief Displays the maximum amount of water for all cities.
+ * This function iterates through the results and prints the flow and demand for each city.
+ * Then, it displays the maximum flow computed for all cities.
+ * @return None
+ */
 void DisplayMenu::MaxFlowAll() {
     cout << "------------| Maximum amount of water for all cities |------------" << endl;
     cout << "City -> flow || demand" << endl;
@@ -136,6 +170,12 @@ void DisplayMenu::MaxFlowAll() {
     Base();
 }
 
+/**
+ * @brief Displays cities that cannot be supplied by the desired water rate.
+ * This function calls the waterDeficit function from the Menu.cpp to compute and display
+ * the water deficit for each city. Then, it makes the user return to the base menu.
+ * @return None
+ */
 void DisplayMenu::CitiesLack(){
     cout << "---| Cities that cannot be supplied by the desired water rate |---" << endl;
     menu.waterDeficit();
@@ -151,6 +191,13 @@ void DisplayMenu::CitiesLack(){
     Base();
 }
 
+/**
+ * @brief Displays balanced distribution of water to each city.
+ * This function calculates the average difference in flow capacity and variance before
+ * and after balancing. Then, it displays the changes in average and variance and also
+ * in the maximum difference. Finally, it makes the user return to the base menu.
+ * @return None
+ */
 void DisplayMenu::Balance() {
     cout << "----------| Balanced distribution of water to each city |---------" << endl;
     int iMaxDiff = 0;
@@ -180,7 +227,12 @@ void DisplayMenu::Balance() {
     Base();
 }
 
-
+/**
+ * @brief Displays the list of affected cities.
+ * This function shows the affected cities for pumping stations or pipelines based on
+ * the user's choice. Then, it makes the user return to the base menu.
+ * @return None
+ */
 void DisplayMenu::ListAffected() {
     cout << "--------------------| List of affected cities |-------------------" << endl;
     cout << " 1-> For pumping stations" << endl;
@@ -224,7 +276,13 @@ void DisplayMenu::ListAffected() {
     }
 }
 
-
+/**
+ * @brief Change network options.
+ * This function gives options for changing the network configuration and lets
+ * the user remove reservoirs, pumping stations or pipelines. Then, it calls the
+ * corresponding function to do the removal.
+ * @return None
+ */
 void DisplayMenu::Changes(){
     cout << "------------------------| Change network |------------------------" << endl;
     cout << "What do you want to remove?" << endl;
@@ -266,6 +324,14 @@ void DisplayMenu::Changes(){
     }
 }
 
+/**
+ * @brief Remove Reservoir.
+ * This function lets the user enter the name or code of the reservoir to be removed and, if it is valid,
+ * removes the chosen reservoir from the network, adds its code to the list of removed codes and lets
+ * the user know that the removal was done. Then, it displays the askContinue menu. If the user writes
+ * '0' it goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changeReservoir(){
     cout << "-----------------------| Remove Reservoir |-----------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -293,6 +359,14 @@ void DisplayMenu::changeReservoir(){
     }
 }
 
+/**
+ * @brief Remove Station.
+ * This function lets the user enter the code of the station to be removed and, if it is valid, removes
+ * the chosen station from the network, adds its code to the list of removed codes and lets the user
+ * know that the removal was done. Then, it displays the askContinue menu. If the user writes '0' it
+ * goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changeStation(){
     cout << "------------------------| Remove Station |------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -320,6 +394,14 @@ void DisplayMenu::changeStation(){
     }
 }
 
+/**
+ * @brief Remove Pipe.
+ * This function lets the user enter the source and target vertices (codes or names) of the pipe to be removed
+ * and, if it is valid, removes the chosen pipe from the network, adds its its source and target to the list of
+ * removed codes and lets the user know that the removal was done. Then, it displays the askContinue menu. If
+ * the user writes '0' it goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changePipe(){
     cout << "--------------------------| Remove Pipe |-------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -353,6 +435,12 @@ void DisplayMenu::changePipe(){
     }
 }
 
+/**
+ * @brief Continuation menu of the change reservoir, station and pipe functions.
+ * This function lets the user choose if he wants to remove more components, check the
+ * differences or go back to the base menu.
+ * @return None
+ */
 void DisplayMenu::askContinue() {
     cout << "------------------------------------------------------------------" << endl;
     cout << "What do you want to do?" << endl;
@@ -384,6 +472,13 @@ void DisplayMenu::askContinue() {
     }
 }
 
+/**
+ * @brief Display the affected cities.
+ * This function lists the removed reservoirs, stations or pipes and then shows the changes in flow
+ * capacity for each city before and after the removal. If no city is affected, it displays that no
+ * city was affected. In the end, it goes to the base menu.
+ * @return None
+ */
 void DisplayMenu::displayAffected() {
     cout << "-------------------------| Cities affected |------------------------" << endl;
     cout << "Removed:";
