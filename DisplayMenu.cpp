@@ -240,7 +240,6 @@ void DisplayMenu::Changes(){
     }
     cout << endl << endl;
 
-    removedCodes.clear();
     int option = stoi(k);
     switch (option) {
         case 1:
@@ -280,10 +279,10 @@ void DisplayMenu::changeReservoir(){
     if (k == "0") Base();
     else {
         menu.removeReservoirOrStation(r);
-        removedCodes.push_back(r);
+        removedCode = r;
         cout << endl;
         cout << "The reservoir " << r << " was removed!" << endl << endl;
-        askContinue();
+        displayAffected();
     }
 }
 
@@ -307,10 +306,10 @@ void DisplayMenu::changeStation(){
     if (k == "0") Base();
     else {
         menu.removeReservoirOrStation(s);
-        removedCodes.push_back(s);
+        removedCode = s;
         cout << endl;
         cout << "The station " << s << " was removed!" << endl << endl;
-        askContinue();
+        displayAffected();
     }
 }
 
@@ -340,59 +339,15 @@ void DisplayMenu::changePipe(){
     else {
         string sour = menu.checkVertex(a), dest= menu.checkVertex(b);
         menu.removePipeline(sour, dest);
-        removedCodes.push_back(sour+"->"+dest);
+        removedCode = sour+"->"+dest;
         cout << endl;
         cout << "The pipeline from " << sour << " to " << dest << " was removed!" << endl << endl;
-        askContinue();
-    }
-}
-
-void DisplayMenu::askContinue() {
-    cout << "------------------------------------------------------------------" << endl;
-    cout << "What do you want to do?" << endl;
-    cout << " 1-> Remove more" << endl;
-    cout << " 2-> Check the differences" << endl;
-    cout << " 0-> Go back to menu" << endl << endl;
-
-    std::cout << " Option: ";
-    string k; cin >> k;
-    while (!(k == "1" || k == "2" || k == "0")) {
-        cout << "Invalid input. Option: ";
-        cin >> k;
-    }
-    cout << endl << endl;
-
-    int option = stoi(k);
-    switch (option) {
-        case 1:
-            Changes();
-            break;
-        case 2:
-            displayAffected();
-            break;
-        case 0:
-            Base();
-            break;
-        default:
-            break;
+        displayAffected();
     }
 }
 
 void DisplayMenu::displayAffected() {
     cout << "-------------------------| Cities affected |------------------------" << endl;
-    cout << "Removed:";
-
-    bool first = true;
-    for (string code: removedCodes) {
-        if (!first) cout << ",";
-        else first = false;
-
-        if (code.size() < 5 && code[0] == 'R') cout << " reservoir ";
-        else if (code.size() < 5 && code[0] == 'P') cout << " station ";
-        else cout << " pipe ";
-        cout << code;
-    }
-    cout << endl << endl;
 
     vector<int> new_res = menu.saveNewResults();
     vector<pair<int, int>> diffs = menu.diffCities(new_res);
@@ -408,7 +363,13 @@ void DisplayMenu::displayAffected() {
     if (first2)
         cout << "No city is affected!" << endl;
 
-    menu.restore(removedCodes);
+    if (removedCode.size() < 5)
+        menu.addReservoirOrStation(removedCode);
+    else {
+        size_t pos = removedCode.find("->");
+        menu.addPipeline(removedCode.substr(0, pos), removedCode.substr(pos + 2));
+    }
+
     string k2;
     cout << endl;
     cout << " 0-> Go back to menu" << endl;

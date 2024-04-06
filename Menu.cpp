@@ -236,25 +236,6 @@ void Menu::addPipeline(string codeSour, string codeDest) {
             graph.addEdge(codeSour, codeDest, e->getWeight());
 }
 
-void Menu::restore(vector<string> v) {
-    for (string c: v)
-        if (c.size() < 5) graph.addVertex(c);
-
-    for (string code: v) {
-        if (code.size() < 5) {
-            Vertex<string>* baseV = baseGraph.findVertex(code);
-            for (auto inc: baseV->getIncoming())
-                graph.addEdge(inc->getOrig()->getInfo(), inc->getDest()->getInfo(), inc->getWeight());
-            for (auto adj: baseV->getAdj())
-                graph.addEdge(adj->getOrig()->getInfo(), adj->getDest()->getInfo(), adj->getWeight());
-        }
-        else {
-            size_t pos = code.find("->");
-            addPipeline(code.substr(0, pos), code.substr(pos + 2));
-        }
-    }
-}
-
 
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;

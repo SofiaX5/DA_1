@@ -10,7 +10,7 @@
 class DisplayMenu {
 private:
     Menu menu;
-    vector<string> removedCodes;
+    string removedCode;
 
 public:
     void OpenMenu();
@@ -27,7 +27,6 @@ public:
         void changeReservoir();
         void changeStation();
         void changePipe();
-        void askContinue();
         void displayAffected();
 };
 

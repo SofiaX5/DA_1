@@ -40,7 +40,6 @@ public:
     void addReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
     void addPipeline(string codeSour, string codeDest);
-    void restore(vector<string> v);
     vector<int> saveNewResults();
     vector<pair<int, int>> diffCities(vector<int> vect);
     void diffRmStation();
