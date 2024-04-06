@@ -174,7 +174,7 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
  * @return None
  */
 void Menu::saveResults() {
-    for (int i = 0; i < 23; i++) results.push_back(make_pair(0,0));
+    for (int i = 0; i < cities.size()+1; i++) results.push_back(make_pair(0,0));
     maxFlox = edmondsKarp(&graph, "source", "target");
 
     for (Vertex<string> *v : graph.getVertexSet()){
@@ -334,7 +334,7 @@ void Menu::restore(vector<string> v) {
 
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;
-    for (int i = 0; i < 23; i++) new_res.push_back(results[i].first);
+    for (int i = 0; i < cities.size()+1; i++) new_res.push_back(results[i].first);
     edmondsKarp(&graph, "source", "target");
     for (Vertex<string> *v : graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
@@ -351,7 +351,7 @@ vector<int> Menu::saveNewResults() {
 
 vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     vector<pair<int, int>> affected;
-    for (int i = 1; i < 23; i++)
+    for (int i = 1; i < cities.size()+1; i++)
         if (results[i].first != vect[i])
             affected.push_back(make_pair(i,vect[i]));
 
@@ -407,7 +407,7 @@ void Menu::diffRmPipe() {
         }
     }
 
-    for (int i = 1; i < 23; i++) {
+    for (int i = 1; i < cities.size()+1; i++) {
         cout << "C_" << i << ": " << endl;
         int ind = 0;
         for (pair<string,string> p: mapCities[i]) {
