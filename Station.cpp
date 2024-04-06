@@ -1,7 +1,6 @@
 
 #include "Station.h"
 
-
 /**
  * @brief Constructor of the Station class.
  * Constructor that initializes the atributes of the Station class.
