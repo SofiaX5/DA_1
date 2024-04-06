@@ -7,7 +7,6 @@ class Menu {
 private:
     Graph<string> graph;
     Graph<string> baseGraph;
-    Graph<string>* auxGraph;
     unordered_map<string, Reservoir> reservoirs;
     unordered_map<string, Station> stations;
     unordered_map<string, City> cities;
@@ -23,7 +22,6 @@ public:
 
     Graph<string>* getGraph();
     Graph<string>* getBaseGraph();
-    Graph<string>* getAuxGraph();
     vector<pair<int,int>> getResults();
     int getMaxFlow();
 
@@ -33,11 +31,13 @@ public:
     string checkVertex(string s);
     bool checkPipeline(string s1, string s2);
 
-    void clearAuxGraph();
-    void copyBaseGraph(Graph<string> *base, Graph<string> *g);
-    void copyBaseGraphVec(Graph<string> *g, vector<string> v);
+    void clearFlowGraph();
+    void copyGraph(Graph<string> *base, Graph<string> *g);
     void removeReservoirOrStation(string code);
+    void addReservoirOrStation(string code);
     void removePipeline(string codeSour, string codeDest);
+    void addPipeline(string codeSour, string codeDest);
+    void restore(vector<string> v);
     vector<int> saveNewResults();
     vector<pair<int, int>> diffCities(vector<int> vect);
     void diffRmStation();

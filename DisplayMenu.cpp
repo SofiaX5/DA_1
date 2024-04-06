@@ -8,7 +8,7 @@
 void DisplayMenu::OpenMenu() {
     menu.loadInfos();
     menu.addSuper(menu.getGraph());
-    menu.copyBaseGraph(menu.getGraph(), menu.getBaseGraph());
+    menu.copyGraph(menu.getGraph(), menu.getBaseGraph());
     menu.saveResults();
     Base();
 }
@@ -242,9 +242,8 @@ void DisplayMenu::Changes(){
     cout << endl << endl;
 
     if (newNetwork) {
-        menu.clearAuxGraph();
-        menu.copyBaseGraph(menu.getBaseGraph(), menu.getAuxGraph());
-        newNetwork = false; removedCodes.clear();
+        newNetwork = false;
+        removedCodes.clear();
     }
 
     int option = stoi(k);
@@ -414,7 +413,7 @@ void DisplayMenu::displayAffected() {
     if (first2)
         cout << "No city is affected!" << endl;
 
-
+    removedCodes.clear();
     string k2;
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
