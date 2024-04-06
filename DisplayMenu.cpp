@@ -201,6 +201,7 @@ void DisplayMenu::ListAffected() {
             menu.diffRmStation();
             break;
         case 2:
+            menu.diffRmPipe();
             break;
         case 0:
             Base();

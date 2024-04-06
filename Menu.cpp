@@ -5,6 +5,7 @@
 #include "Menu.h"
 #include <math.h>
 #include <algorithm>
+#include <map>
 
 void Menu::loadInfos() {
     Data::loadReservoirs(&graph, &reservoirs);
@@ -282,8 +283,42 @@ void Menu::diffRmStation() {
 }
 
 void Menu::diffRmPipe() {
+    cout << "Remove pipelines --------------------------" << endl;
+    cout << "Affected City: pipe source -> pipe target " << endl << endl;
+
+    map<int, vector<pair<string,string>>> mapCities;
+    clearAuxGraph();
     for (auto v: baseGraph.getVertexSet()) {
-        
+        for (auto e: v->getAdj()) {
+            string orig = e->getOrig()->getInfo();
+            string dest = e->getDest()->getInfo();
+
+            if (orig != "target" && dest != "target" && orig != "source" && dest != "source") {
+                clearAuxGraph();
+                copyBaseGraph(&baseGraph, auxGraph);
+                removePipeline(orig, dest);
+
+                vector<int> new_res = saveNewResults();
+                vector<pair<int, int>> diffs = diffCities(new_res);
+                for (auto p: diffs) {
+                    mapCities[p.first].push_back(make_pair(orig, dest));
+                }
+            }
+        }
+    }
+
+    for (int i = 1; i < 23; i++) {
+        cout << "C_" << i << ": ";
+        bool first = true;
+        for (pair<string,string> p: mapCities[i]) {
+            if (first) {
+                first = false;
+                cout << p.first << " -> " << p.second;
+            }
+            else
+                cout << " | "<< p.first << " -> " << p.second;
+        }
+        cout << endl << endl;
     }
 }
 
