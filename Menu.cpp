@@ -132,8 +132,6 @@ Graph<string>* Menu::getGraph() { return &graph; }
 
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
 
-Graph<string> *Menu::getAuxGraph() { return auxGraph; }
-
 vector<pair<int, int>> Menu::getResults() { return results; }
 
 int Menu::getMaxFlow() { return maxFlox; }
@@ -191,12 +189,14 @@ bool Menu::checkPipeline(string s1, string s2) {
     return false;
 }
 
-void Menu::clearAuxGraph() {
-    auxGraph = new Graph<string>();
+void Menu::clearFlowGraph() {
+    for (auto v: graph.getVertexSet())
+        for (auto e: v->getAdj())
+            e->setFlow(0);
 }
 
 
-void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
+void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
         g->addVertex(vertex->getInfo());
 
@@ -205,36 +205,63 @@ void Menu::copyBaseGraph(Graph<string> *base, Graph<string> *g) {
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 }
 
-void Menu::copyBaseGraphVec(Graph<string> *g, vector<string> v) {
-    for (auto vertex: graph.getVertexSet())      // 1º Copy all vertexs
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            g->addVertex(vertex->getInfo());
-
-    for (auto vertex: graph.getVertexSet())
-        if (find(v.begin(), v.end(), vertex->getInfo()) != v.end())
-            for (auto edge: vertex->getAdj())       // 2º Copy outgoing edges
-                if (find(v.begin(), v.end(), edge->getDest()->getInfo()) != v.end())
-                    g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
-}
-
 void Menu::removeReservoirOrStation(string code) {
-    Vertex<string>* vertex = auxGraph->findVertex(code);
+    Vertex<string>* vertex = graph.findVertex(code);
     for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
         string codeSour = inc->getDest()->getInfo();
-        auxGraph->removeEdge(codeSour, code);
+        graph.removeEdge(codeSour, code);
     }
-    auxGraph->removeVertex(code);    // Removing outgoing edges and vertex
+    graph.removeVertex(code);    // Removing outgoing edges and vertex
+}
+
+void Menu::addReservoirOrStation(string code) {
+    graph.addVertex(code);
+    Vertex<string>* baseV = baseGraph.findVertex(code);
+
+    for (auto inc: baseV->getIncoming())
+        graph.addEdge(inc->getOrig()->getInfo(), inc->getDest()->getInfo(), inc->getWeight());
+
+    for (auto adj: baseV->getAdj())
+        graph.addEdge(adj->getOrig()->getInfo(), adj->getDest()->getInfo(), adj->getWeight());
 }
 
 void Menu::removePipeline(string codeSour, string codeDest) {
-    auxGraph->removeEdge(codeSour, codeDest);
+    graph.removeEdge(codeSour, codeDest);
 }
+
+void Menu::addPipeline(string codeSour, string codeDest) {
+    Vertex<string>* v = baseGraph.findVertex(codeSour);
+    for (auto e: v->getAdj())
+        if (e->getDest()->getInfo() == codeDest)
+            graph.addEdge(codeSour, codeDest, e->getWeight());
+}
+
+void Menu::restore(vector<string> v) {
+    for (string c: v)
+        if (c.size() < 5) graph.addVertex(c);
+
+    for (string code: v) {
+        if (code.size() < 5) {
+            Vertex<string>* baseV = baseGraph.findVertex(code);
+            for (auto inc: baseV->getIncoming())
+                graph.addEdge(inc->getOrig()->getInfo(), inc->getDest()->getInfo(), inc->getWeight());
+            for (auto adj: baseV->getAdj())
+                graph.addEdge(adj->getOrig()->getInfo(), adj->getDest()->getInfo(), adj->getWeight());
+        }
+        else {
+            size_t pos = code.find("->");
+            addPipeline(code.substr(0, pos), code.substr(pos + 2));
+        }
+    }
+}
+
 
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;
     for (int i = 0; i < 23; i++) new_res.push_back(results[i].first);
-    edmondsKarp(auxGraph, "source", "target");
-    for (Vertex<string> *v : auxGraph->getVertexSet()){
+    clearFlowGraph();
+    edmondsKarp(&graph, "source", "target");
+    for (Vertex<string> *v : graph.getVertexSet()){
         if (v->getInfo()[0] == 'C'){
             for(auto e: v->getAdj()){
                 if (e->getDest()->getInfo() == "target"){
@@ -266,8 +293,6 @@ void Menu::diffRmStation() {
         auto s = stations.find("PS_" + to_string(ind));
         cout << s->first << " -----------------------------" << endl;
 
-        clearAuxGraph();
-        copyBaseGraph(&baseGraph, auxGraph);
         removeReservoirOrStation(s->first);
 
         vector<int> new_res = saveNewResults();
@@ -278,6 +303,8 @@ void Menu::diffRmStation() {
             int i = p.first;
             cout <<  "C_" << i << ": " << getResults()[i].first << " -> " << p.second << " || " << getResults()[i].second << endl;
         }
+
+        addReservoirOrStation(s->first);
         cout << endl;
     }
 }
@@ -287,15 +314,12 @@ void Menu::diffRmPipe() {
     cout << "Affected City: pipe source -> pipe target " << endl << endl;
 
     map<int, vector<pair<string,string>>> mapCities;
-    clearAuxGraph();
     for (auto v: baseGraph.getVertexSet()) {
         for (auto e: v->getAdj()) {
             string orig = e->getOrig()->getInfo();
             string dest = e->getDest()->getInfo();
 
             if (orig != "target" && dest != "target" && orig != "source" && dest != "source") {
-                clearAuxGraph();
-                copyBaseGraph(&baseGraph, auxGraph);
                 removePipeline(orig, dest);
 
                 vector<int> new_res = saveNewResults();
@@ -303,6 +327,7 @@ void Menu::diffRmPipe() {
                 for (auto p: diffs) {
                     mapCities[p.first].push_back(make_pair(orig, dest));
                 }
+                addPipeline(orig, dest);
             }
         }
     }
