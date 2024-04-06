@@ -47,6 +47,9 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
     while(! q.empty() && ! t->isVisited()) {
         auto v = q.front();
         q.pop();
+        if(v->isRemoved) {
+            continue; // Ignorar este vértice
+        }
         for(auto e: v->getAdj()) {
             testAndVisit(q, e, e->getDest(), e->getWeight() - e->getFlow());
         }
@@ -206,23 +209,11 @@ void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
 }
 
 void Menu::removeReservoirOrStation(string code) {
-    Vertex<string>* vertex = graph.findVertex(code);
-    for (auto inc: vertex->getIncoming()) {     // Removing incoming edges
-        string codeSour = inc->getDest()->getInfo();
-        graph.removeEdge(codeSour, code);
-    }
-    graph.removeVertex(code);    // Removing outgoing edges and vertex
+    graph.findVertex(code)->isRemoved = true;
 }
 
 void Menu::addReservoirOrStation(string code) {
-    graph.addVertex(code);
-    Vertex<string>* baseV = baseGraph.findVertex(code);
-
-    for (auto inc: baseV->getIncoming())
-        graph.addEdge(inc->getOrig()->getInfo(), inc->getDest()->getInfo(), inc->getWeight());
-
-    for (auto adj: baseV->getAdj())
-        graph.addEdge(adj->getOrig()->getInfo(), adj->getDest()->getInfo(), adj->getWeight());
+    graph.findVertex(code)->isRemoved = false;
 }
 
 void Menu::removePipeline(string codeSour, string codeDest) {

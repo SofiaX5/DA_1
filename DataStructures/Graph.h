@@ -22,6 +22,7 @@ class Edge;
 template <class T>
 class Vertex {
 public:
+    bool isRemoved = false;
     Vertex(T in);
     bool operator<(Vertex<T> & vertex) const; // // required by MutablePriorityQueue
 
