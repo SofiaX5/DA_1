@@ -50,6 +50,7 @@ void DisplayMenu::Base(){
             ListAffected();
             break;
         case 5:
+            newNetwork = true;
             Changes();
             break;
         case 0:
@@ -116,7 +117,7 @@ void DisplayMenu::MaxFlowCity() {
 void DisplayMenu::MaxFlowAll() {
     cout << "------------| Maximum amount of water for all cities |------------" << endl;
     cout << "City -> flow || demand" << endl;
-    for (int i = 1; i < 23; i++) {
+    for (int i = 1; i < menu.getResults().size(); i++) {
         pair<int,int> p = menu.getResults()[i];
         cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
     }
@@ -240,6 +241,11 @@ void DisplayMenu::Changes(){
     }
     cout << endl << endl;
 
+    if (newNetwork) {
+        newNetwork = false;
+        removedCodes.clear();
+    }
+
     int option = stoi(k);
     switch (option) {
         case 1:
@@ -252,7 +258,6 @@ void DisplayMenu::Changes(){
             changePipe();
             break;
         case 0:
-            removedCodes.clear();
             Base();
             break;
         default:
@@ -409,7 +414,6 @@ void DisplayMenu::displayAffected() {
         cout << "No city is affected!" << endl;
 
     menu.restore(removedCodes);
-    removedCodes.clear();
     string k2;
     cout << endl;
     cout << " 0-> Go back to menu" << endl;

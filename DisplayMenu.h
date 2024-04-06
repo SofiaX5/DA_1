@@ -10,6 +10,7 @@
 class DisplayMenu {
 private:
     Menu menu;
+    bool newNetwork;
     vector<string> removedCodes;
 
 public:
