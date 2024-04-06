@@ -459,12 +459,13 @@ void Menu::waterDeficit() {
         delivered[city.first]=0.0;
     }
     int i=1;
+    cout << "City: Water deficit | flow -> demand" << endl;
     while (i < results.size()) {
-            double deficit = results[i].second - results[i].first;
-            if (deficit > 0) {
-                cout << "C_" << i << " deficit of: " << deficit << " m3/sec" << endl;
-            }
-            i++;
+        double deficit = results[i].second - results[i].first;
+        if (deficit > 0) {
+            cout << "C_" << i << ": " << deficit << " m3/sec || " << results[i].first << " -> " << results[i].second << endl;
+        }
+        i++;
     }
 }
 
