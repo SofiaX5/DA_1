@@ -164,9 +164,9 @@ void DisplayMenu::Balance() {
     fVarience = menu.varianceOfDifferences();
 
     cout << endl;
-    cout << "The average has gone from " << iAvg << " to " << fAvg << " , a " << iAvg - fAvg << " improvement" << endl;
-    cout << "The varience has gone from " << iVarience << " to " << fVarience << " , a " << iVarience - fVarience << " improvement" << endl;
-    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " , a " << iMaxDiff - fMaxDiff << " improvement" << endl;
+    cout << "The average has gone from " << iAvg << " to " << fAvg << " - a " << iAvg - fAvg << " improvement" << endl;
+    cout << "The varience has gone from " << iVarience << " to " << fVarience << " - a " << iVarience - fVarience << " improvement" << endl;
+    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " - a " << iMaxDiff - fMaxDiff << " improvement" << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;

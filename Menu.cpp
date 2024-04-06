@@ -413,7 +413,7 @@ void Menu::diffRmPipe() {
         for (pair<string,string> p: mapCities[i]) {
             int def = results[i].first - mapDefic[i][ind];
             if (def != 0)
-                cout << p.first << " -> " << p.second << " | Deficit: " << def << endl;
+                cout << p.first << " -> " << p.second << " || Deficit: " << def << endl;
             ind++;
         }
         cout << endl << endl;
@@ -459,7 +459,7 @@ void Menu::waterDeficit() {
         delivered[city.first]=0.0;
     }
     int i=1;
-    cout << "City: Water deficit | flow -> demand" << endl;
+    cout << "City: Water deficit || flow -> demand" << endl;
     while (i < results.size()) {
         double deficit = results[i].second - results[i].first;
         if (deficit > 0) {
