@@ -11,6 +11,7 @@ void Menu::loadInfos() {
     Data::loadStations(&graph, &stations);
     Data::loadCities(&graph, &cities);
     Data::loadPipes(&graph);
+    for (auto v : graph.getVertexSet()) v->setIndegree(0);
 }
 
 void Menu::addSuper(Graph<string> *g) {
@@ -76,7 +77,9 @@ double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
 
 template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
+    int k = 0;
     for (auto v = t; v != s; ) {
+        k++;
         auto e = v->getPath();
         double flow = e->getFlow();
         if (e->getDest() == v) {
@@ -88,6 +91,7 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
             v = e->getDest();
         }
     }
+    cout << "!" << k << endl;
 }
 
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
@@ -343,53 +347,46 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
     return false;
 }
 
-pair<double,int> Menu::reweightEdge(string source, string target, int flow){
+void Menu::reweightEdge(string source, string target, int flow){
     for (auto v : graph.getVertexSet()){
         v->setVisited(false);
         v->setPath(nullptr);
-        v->setCombin({0,0});
     }
     auto s = graph.findVertex(source);
     s->setVisited(true);
-    s->setCombin({flow, 0});
     std::queue<Vertex<string> *> q;
     q.push(s);
     while(!q.empty()) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            auto w = e->getDest();
-            double residual = e->getWeight() - e->getFlow();
-            if (residual > 0 && !isCycle(v,w) && (w->getInfo() == target || (w->getInfo()[0] == 'P'))){
-                if (!w->isVisited()){
-                    w->setVisited(true);
-                    w->setPath(e);
-                    w->setCombin({min(v->getCombin().first,residual),v->getCombin().second+1});
-                    q.push(w);
-                }else{
-                    int newV = min(v->getCombin().first,residual) * (v->getCombin().second+1);
-                    int lastV = w->getCombin().first * w->getCombin().second;
-                    if (newV > lastV){
-                        w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
-                        w->setPath(e);
-                        q.push(w);
-                    }
-                }
-            }
+            auto d = e->getDest();
+            int residual = e->getWeight() - e->getFlow();
+            if (residual < flow || isCycle(v,d) || d->getInfo()[0] == 'C') continue;
+            d->setPath(e);
+            q.push(d);
         }
     }
-    auto v = graph.findVertex(target);
-    return v->getCombin();
 }
+
 void Menu::balance(){
     for (auto v : graph.getVertexSet()){
+        if (v->getInfo() == "source" || v->getInfo() == "target" || v->getInfo()[0] == 'C') continue;
         for (auto e : v->getAdj()){
-            auto k = reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
-            if (k.first*k.second > e->getFlow()){
-                augmentFlowAlongPath(v,e->getDest(),k.first);
+            if (e->getFlow() == 0) continue;
+            //cout << v->getInfo() << "," << e->getDest()->getInfo() << endl;
+            reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
+            if (e->getDest()->getPath() != nullptr && e->getDest()->getPath() != e){
+                //cout <<"here " <<e->getFlow()<<endl;
+                augmentFlowAlongPath(v,e->getDest(),e->getFlow());
                 e->setFlow(0);
             }
         }
     }
+    /*for (auto v : graph.getVertexSet()){
+        for (auto e : v->getAdj()){
+            cout << v->getInfo() << "->" << e->getDest()->getInfo() << " capacity: " << e->getFlow() << "||" << e->getWeight() << endl;
+         }
+    }*/
 }
 
