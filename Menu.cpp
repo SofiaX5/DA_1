@@ -382,9 +382,10 @@ void Menu::diffRmStation() {
 
 void Menu::diffRmPipe() {
     cout << "Remove pipelines --------------------------" << endl;
-    cout << "Affected City: pipe source -> pipe target " << endl << endl;
+    cout << "Affected City: pipe source -> pipe target | Water deficit from original" << endl << endl;
 
     map<int, vector<pair<string,string>>> mapCities;
+    map<int, vector<int>> mapDefic;
     clearAuxGraph();
     for (auto v: baseGraph.getVertexSet()) {
         for (auto e: v->getAdj()) {
@@ -400,21 +401,20 @@ void Menu::diffRmPipe() {
                 vector<pair<int, int>> diffs = diffCities(new_res);
                 for (auto p: diffs) {
                     mapCities[p.first].push_back(make_pair(orig, dest));
+                    mapDefic[p.first].push_back(p.second);
                 }
             }
         }
     }
 
     for (int i = 1; i < 23; i++) {
-        cout << "C_" << i << ": ";
-        bool first = true;
+        cout << "C_" << i << ": " << endl;
+        int ind = 0;
         for (pair<string,string> p: mapCities[i]) {
-            if (first) {
-                first = false;
-                cout << p.first << " -> " << p.second;
-            }
-            else
-                cout << " | "<< p.first << " -> " << p.second;
+            int def = results[i].first - mapDefic[i][ind];
+            if (def != 0)
+                cout << p.first << " -> " << p.second << " | Deficit: " << def << endl;
+            ind++;
         }
         cout << endl << endl;
     }
