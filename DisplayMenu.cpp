@@ -363,7 +363,7 @@ void DisplayMenu::displayAffected() {
     if (first2)
         cout << "No city is affected!" << endl;
 
-    if (removedCode.size() < 5)
+    if (removedCode.size() <= 5)
         menu.addReservoirOrStation(removedCode);
     else {
         size_t pos = removedCode.find("->");

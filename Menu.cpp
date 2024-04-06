@@ -270,7 +270,6 @@ void Menu::diffRmStation() {
     cout << "City: before -> after || demand" << endl << endl;
 
     for (int ind = 1; ind < stations.size()+1; ind++) {
-        // Tentar encontrar a estação com a chave construída
         auto s = stations.find("PS_" + to_string(ind));
         cout << s->first << " -----------------------------" << endl;
 
