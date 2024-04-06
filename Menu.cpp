@@ -294,7 +294,7 @@ void Menu::clearFlowGraph() {
 
 
 void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
-    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexs
+    for (auto vertex: base->getVertexSet())      // 1º Copy all vertexes
         g->addVertex(vertex->getInfo());
 
     for (auto vertex: base->getVertexSet())
@@ -364,7 +364,6 @@ void Menu::diffRmStation() {
     cout << "City: before -> after || demand" << endl << endl;
 
     for (int ind = 1; ind < stations.size()+1; ind++) {
-        // Tentar encontrar a estação com a chave construída
         auto s = stations.find("PS_" + to_string(ind));
         cout << s->first << " -----------------------------" << endl;
 
@@ -460,11 +459,11 @@ void Menu::waterDeficit() {
         delivered[city.first]=0.0;
     }
     int i=1;
-    cout << "City: Water deficit || flow -> demand" << endl;
+    cout << "City: Water deficit -> flow || demand" << endl;
     while (i < results.size()) {
         double deficit = results[i].second - results[i].first;
         if (deficit > 0) {
-            cout << "C_" << i << ": " << deficit << " m3/sec || " << results[i].first << " -> " << results[i].second << endl;
+            cout << "C_" << i << ": " << deficit << " m3/sec -> " << results[i].first << " || " << results[i].second << endl;
         }
         i++;
     }

@@ -50,7 +50,6 @@ void DisplayMenu::Base(){
             ListAffected();
             break;
         case 5:
-            newNetwork = true;
             Changes();
             break;
         case 0:
@@ -241,11 +240,6 @@ void DisplayMenu::Changes(){
     }
     cout << endl << endl;
 
-    if (newNetwork) {
-        newNetwork = false;
-        removedCodes.clear();
-    }
-
     int option = stoi(k);
     switch (option) {
         case 1:
@@ -258,6 +252,7 @@ void DisplayMenu::Changes(){
             changePipe();
             break;
         case 0:
+            removedCodes.clear();
             Base();
             break;
         default:
@@ -282,7 +277,7 @@ void DisplayMenu::changeReservoir(){
         r = menu.checkReservoir(k);
     }
 
-    if (k == "0") Base();
+    if (k == "0") Changes();
     else {
         menu.removeReservoirOrStation(r);
         removedCodes.push_back(r);
@@ -309,7 +304,7 @@ void DisplayMenu::changeStation(){
         s = menu.checkStation(k);
     }
 
-    if (k == "0") Base();
+    if (k == "0") Changes();
     else {
         menu.removeReservoirOrStation(s);
         removedCodes.push_back(s);
@@ -341,7 +336,7 @@ void DisplayMenu::changePipe(){
         c = menu.checkPipeline(a,b);
     }
 
-    if (a == "0" || b == "0") Base();
+    if (a == "0" || b == "0") Changes();
     else {
         string sour = menu.checkVertex(a), dest= menu.checkVertex(b);
         menu.removePipeline(sour, dest);
@@ -413,6 +408,7 @@ void DisplayMenu::displayAffected() {
     if (first2)
         cout << "No city is affected!" << endl;
 
+    menu.restore(removedCodes);
     removedCodes.clear();
     string k2;
     cout << endl;
