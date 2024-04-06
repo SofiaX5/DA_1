@@ -276,7 +276,13 @@ void DisplayMenu::ListAffected() {
     }
 }
 
-
+/**
+ * @brief Change network options.
+ * This function gives options for changing the network configuration and lets
+ * the user remove reservoirs, pumping stations or pipelines. Then, it calls the
+ * corresponding function to do the removal.
+ * @return None
+ */
 void DisplayMenu::Changes(){
     cout << "------------------------| Change network |------------------------" << endl;
     cout << "What do you want to remove?" << endl;
@@ -318,6 +324,14 @@ void DisplayMenu::Changes(){
     }
 }
 
+/**
+ * @brief Remove Reservoir.
+ * This function lets the user enter the name or code of the reservoir to be removed and, if it is valid,
+ * removes the chosen reservoir from the network, adds its code to the list of removed codes and lets
+ * the user know that the removal was done. Then, it displays the askContinue menu. If the user writes
+ * '0' it goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changeReservoir(){
     cout << "-----------------------| Remove Reservoir |-----------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -345,6 +359,14 @@ void DisplayMenu::changeReservoir(){
     }
 }
 
+/**
+ * @brief Remove Station.
+ * This function lets the user enter the code of the station to be removed and, if it is valid, removes
+ * the chosen station from the network, adds its code to the list of removed codes and lets the user
+ * know that the removal was done. Then, it displays the askContinue menu. If the user writes '0' it
+ * goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changeStation(){
     cout << "------------------------| Remove Station |------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -372,6 +394,14 @@ void DisplayMenu::changeStation(){
     }
 }
 
+/**
+ * @brief Remove Pipe.
+ * This function lets the user enter the source and target vertices (codes or names) of the pipe to be removed
+ * and, if it is valid, removes the chosen pipe from the network, adds its its source and target to the list of
+ * removed codes and lets the user know that the removal was done. Then, it displays the askContinue menu. If
+ * the user writes '0' it goes back to the base menu.
+ * @return None
+ */
 void DisplayMenu::changePipe(){
     cout << "--------------------------| Remove Pipe |-------------------------" << endl;
     cout << " 0-> Back" << endl << endl;
@@ -405,6 +435,12 @@ void DisplayMenu::changePipe(){
     }
 }
 
+/**
+ * @brief Continuation menu of the change reservoir, station and pipe functions.
+ * This function lets the user choose if he wants to remove more components, check the
+ * differences or go back to the base menu.
+ * @return None
+ */
 void DisplayMenu::askContinue() {
     cout << "------------------------------------------------------------------" << endl;
     cout << "What do you want to do?" << endl;
@@ -436,6 +472,13 @@ void DisplayMenu::askContinue() {
     }
 }
 
+/**
+ * @brief Display the affected cities.
+ * This function lists the removed reservoirs, stations or pipes and then shows the changes in flow
+ * capacity for each city before and after the removal. If no city is affected, it displays that no
+ * city was affected. In the end, it goes to the base menu.
+ * @return None
+ */
 void DisplayMenu::displayAffected() {
     cout << "-------------------------| Cities affected |------------------------" << endl;
     cout << "Removed:";
