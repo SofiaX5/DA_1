@@ -153,7 +153,7 @@ void DisplayMenu::MaxFlowAll() {
     cout << "City -> flow || demand" << endl;
     for (int i = 1; i < menu.getResults().size(); i++) {
         pair<int,int> p = menu.getResults()[i];
-        cout << "C_" << i << " -> " << p.first << " || " << p.second << endl;
+        cout << "(C_" << i << ") "<< menu.getCities().find("C_"+ to_string(i))->second.getName() <<" -> " << p.first << " || " << p.second << endl;
     }
     cout << endl;
     cout << "Maximum flow: " << menu.getMaxFlow() << endl;
@@ -213,7 +213,7 @@ void DisplayMenu::Balance() {
     cout << endl;
     cout << "The average has gone from " << iAvg << " to " << fAvg << " - a " << iAvg - fAvg << " improvement" << endl;
     cout << "The varience has gone from " << iVarience << " to " << fVarience << " - a " << iVarience - fVarience << " improvement" << endl;
-    cout << "The average has gone from " << iMaxDiff << " to " << fMaxDiff << " - a " << iMaxDiff - fMaxDiff << " improvement" << endl;
+    cout << "The max pipe difference has gone from " << iMaxDiff << " to " << fMaxDiff << " - a " << iMaxDiff - fMaxDiff << " improvement" << endl;
 
     cout << endl;
     cout << " 0-> Go back to menu" << endl;
