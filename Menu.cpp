@@ -24,8 +24,8 @@ void Menu::loadInfos() {
  * vertex with a weight corresponding to the maximum delivery of the reservoir. If it represents a city ('C') an
  * edge is added from the city vertex to the target vertex with a weight corresponding to the demand of the city.
  * @param g Pointer to the graph.
- * @complexity O(V), V: number of vertices.
  * @return None
+ * @details Complexity O(V), V: number of vertices.
  */
 void Menu::addSuper(Graph<string> *g) {
     g->addVertex("source");
@@ -152,8 +152,8 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
  * @param g Pointer to the graph.
  * @param source String "source".
  * @param target String "target".
- * @complexity O(V * E^2), V: number of vertices, E: number of vertices.
  * @return The total flow sent from the source to the target.
+ * @details Complexity O(V * E^2), V: number of vertices, E: number of vertices.
  */
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     double total = 0; clearFlowGraph();
@@ -172,8 +172,8 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
  * This function initializes the results vector with values of (0,0) for each city. Then it
  * computes the maximum flow using the Edmonds-Karp algorithm and finally updates the results
  * vector with the flow and weight values of edges from cities to the target vertex in the graph.
- * @complexity O(V * E^2), V: number of vertices, E: number of vertices.
  * @return None
+ * @details Complexity O(V * E^2), V: number of vertices, E: number of vertices.
  */
 void Menu::saveResults() {
     for (int i = 0; i < cities.size()+1; i++) results.push_back(make_pair(0,0));
@@ -197,8 +197,8 @@ void Menu::saveResults() {
  * value. If the size of the string is 3 it returns the integer value of the last character
  * and if it is not, returns the integer value of the last 2 characters of the string.
  * @param s The string representing the city identifier.
- * @complexity O(1).
  * @return The numerical value of the city identifier.
+ * @details Complexity O(1).
  */
 int Menu::numCity(string s) {
     if (s.size() == 3)
@@ -210,16 +210,16 @@ int Menu::numCity(string s) {
 /**
  * @brief Get a pointer to the graph.
  * Getter function that returns a pointer to the graph.
- * @complexity O(1).
  * @return A pointer to the graph.
+ * @details Complexity O(1).
  */
 Graph<string>* Menu::getGraph() { return &graph; }
 
 /**
  * @brief Get a pointer to the base graph.
  * Getter function that returns a pointer to the base graph.
- * @complexity O(1).
  * @return A pointer to the base graph.
+ * @details Complexity O(1).
  */
 Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
 
@@ -227,23 +227,23 @@ Graph<string> *Menu::getBaseGraph() { return &baseGraph; }
  * @brief Get the results vector.
  * Getter function that returns a vector with pairs containing the flow and weight
  * of the city with corresponding index, which are results of the maximum flow algorithm.
- * @complexity O(1).
  * @return A vector of pairs representing the results of flow and weight.
+ * @details Complexity O(1).
  */
 vector<pair<int, int>> Menu::getResults() { return results; }
 
 /**
  * @brief Get the maximum flow value.
  * Getter function that returns the maximum flow value.
- * @complexity O(1).
  * @return The maximum flow value.
+ * @details Complexity O(1).
  */
 int Menu::getMaxFlow() { return maxFlox; }
 /**
  * @brief Get the cities map
  * Getter function that returns the mapping between the code of the city and his structure.
- * @complexity O(1).
  * @return The cities map
+ * @details Complexity O(1).
  */
 unordered_map<string, City> Menu::getCities(){
     return cities;
@@ -254,9 +254,9 @@ unordered_map<string, City> Menu::getCities(){
  * This function searches for the city by its code and by its name. If the city is
  * found it returns the city code. If it isn't, it returns an empty string.
  * @param s String with either the city code or name to be checked.
- * @complexity O(C), C: number of cities.
  * @return Returns a string with the city's code if the city is found and an empty
  * string ("") if it isn't.
+ * @details Complexity O(C), C: number of cities.
  */
 string Menu::checkCity(string s){
     auto k = cities.find(s);
@@ -272,9 +272,9 @@ string Menu::checkCity(string s){
  * This function searches for the reservoir by its code and by its name. If the reservoir is
  * found it returns the reservoir code. If it isn't, it returns an empty string.
  * @param s String with either the reservoir code or name to be checked.
- * @complexity O(R), R: number of reservoirs.
  * @return Returns a string with the reservoir's code if the reservoir is found and an empty
  * string ("") if it isn't.
+ * @details Complexity O(R), R: number of reservoirs.
  */
 string Menu::checkReservoir(string s){
     auto k = reservoirs.find(s);
@@ -290,9 +290,9 @@ string Menu::checkReservoir(string s){
  * This function searches for the station by its code. If the station is found it returns
  * the station code. If it isn't, it returns an empty string.
  * @param s The string with the station code.
- * @complexity O(S), S: number of stations.
  * @return Returns the string with the station code if the station is found and an empty
  * string ("") if it isn't.
+ * @details Complexity O(S), S: number of stations.
  */
 string Menu::checkStation(string s){
     auto k = stations.find(s);
@@ -305,9 +305,9 @@ string Menu::checkStation(string s){
  * This function checks if a given string has the code of a city, reservoir or station (or name of the city and reservoir).
  * If the string is any of them it returns the corresponding code. If it isn't, it returns an empty string.
  * @param s The string with either a city code, city name, reservoir code, reservoir name or station code.
- * @complexity O(C + R + S), C: number of cities, S: number of stations, R: number of reservoirs.
  * @return If the string is a city, reservoir, or station returns the corresponding code. If it isn't
  * returns an empty string.
+ * @details Complexity O(C + R + S), C: number of cities, S: number of stations, R: number of reservoirs.
  */
 string Menu::checkVertex(string s) {
     string v = checkCity(s);
@@ -341,8 +341,8 @@ bool Menu::checkPipeline(string s1, string s2) {
  * @brief Clears the flow of the graph.
  * This function puts the value of the flow of all edges in the graph to zero. It goes through
  * all vertices in the graph and sets the flow of each outgoing edge to zero.
- * @complexity O(E), E: number of edges.
  * @return none
+ * @details Complexity O(E), E: number of edges.
  */
 void Menu::clearFlowGraph() {
     for (auto v: graph.getVertexSet())
@@ -355,8 +355,8 @@ void Menu::clearFlowGraph() {
  * This function copies all vertices and edges from the base graph to the target graph.
  * @param base Pointer to the base graph to copy from.
  * @param g Pointer to the target graph to copy to.
- *  @complexity O(V + E), E: number of edges, V: number of vertices.
  * @return none
+ * @details Complexity O(V + E), E: number of edges, V: number of vertices.
  */
 void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexes
@@ -420,8 +420,8 @@ void Menu::addPipeline(string codeSour, string codeDest) {
  * This function receives a vector of the codes of the reservoirs, stations or pipelines
  * removed and adds them back to the graph.
  * @param v A vector containing codes of elements that were eliminated.
- * @complexity O(E), E: number of edges.
  * @return none
+ * @details Complexity O(E), E: number of edges.
  */
 void Menu::restore(vector<string> v) {
     for (string code: v) {
@@ -438,8 +438,8 @@ void Menu::restore(vector<string> v) {
  * @brief Saves the new flow results after the changes.
  * This function saves the previous flow results, recalculates the maximum flow in
  * the modified graph and updates the flow results.
- * @complexity O(V * E^2), V: number of vertices, E: number of vertices.
  * @return A vector with the new flow results for each city.
+ * @details Complexity O(V * E^2), V: number of vertices, E: number of vertices.
  */
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;
@@ -463,8 +463,8 @@ vector<int> Menu::saveNewResults() {
  * This function compares the flow stored in the results vector with the provided vector
  * with new flow capacities and stores the cities where the flow capacities have changed.
  * @param vect A vector containing the new flow capacities for each city.
- * @complexity O(C), C: number of cities.
  * @return A vector of pairs with the id of the affected cities and their new flow capacities.
+ * @details Complexity O(C), C: number of cities.
  */
 vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     vector<pair<int, int>> affected;
@@ -553,8 +553,8 @@ void Menu::diffRmPipe() {
  * @brief Computes the average of differences between capacity and flow for each pipe.
  * Also computes the max difference value passed by argument.
  * @param maxDiff Int to put the value of the max difference.
- * @complexity O(E), E: number of edges.
- * @return The value of the average
+ * @return The value of the average.
+ * @details Complexity O(E), E: number of edges.
  */
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     double total = 0;
@@ -573,8 +573,8 @@ double Menu::avgDiffereceFlowCapacity(int& maxDiff){
 
 /**
  * @brief Computes the variance of differences between capacity and flow for each pipe.
- * @complexity O(E), E: number of edges.
  * @return The value of the variance.
+ * @details Complexity O(E), E: number of edges.
  */
 double Menu::varianceOfDifferences(){
     int maxDiff = 0;
@@ -597,8 +597,8 @@ double Menu::varianceOfDifferences(){
  * This function initializes an unordered map to store the delivered water amounts for each city. It
  * iterates through the results vector and calculates the deficit for each city by subtracting the flow
  * from the weight. If the deficit is positive it shows a message indicating the deficit for that city.
- * @complexity O(C), C: number of cities.
  * @return None
+ * @details Complexity O(C), C: number of cities.
  */
 void Menu::waterDeficit() {
     unordered_map<string, double> delivered;
@@ -621,8 +621,8 @@ void Menu::waterDeficit() {
  * Checks if the target is in the path of the source.
  * @param s Source vertex.
  * @param t Target vertex.
- * @complexity O(E), E: number of edges.
- * @return True if there is a cycle, False otherwise
+ * @return True if there is a cycle, False otherwise.
+ * @details Complexity O(E), E: number of edges.
  */
 template <class T>
 bool isCycle(Vertex<T> *s, Vertex<T> *t){
@@ -637,8 +637,8 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
  * @brief Finds the longest paths with capacity to hold a flow from a given source.
  * @param s Source vertex.
  * @param flow Int flow of the new path.
- * @complexity O(V + E^2), E: number of edges, V: number of vertices.
- * @return void
+ * @return void.
+ * @details Complexity O(V + E^2), E: number of edges, V: number of vertices.
  */
 void Menu::reweightEdge(Vertex<string> *s, int flow){
     for (auto v : graph.getVertexSet()){
@@ -664,9 +664,9 @@ void Menu::reweightEdge(Vertex<string> *s, int flow){
  * @brief Balance algorithm to minimize the differences between capacity and flow for each pipe.
  * This function redirects the flow of an edge if there is a longer path.
  * Half the incoming flow goes to the new path and the original edge get his flow cut in half.
- * @complexity O(K*E*(V + E^2)), k: nºof balances while the graph is improving,
- * E: nºof edges, V: nºof vertices.
- * @return void
+ * @return void.
+ * @details Complexity O(K*E*(V + E^2)), k: number of balances while the graph is improving,
+ * E: number of edges, V: number of vertices.
  */
 void Menu::balance(){
     bool change = true;
