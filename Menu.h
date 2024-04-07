@@ -24,6 +24,7 @@ public:
     Graph<string>* getBaseGraph();
     vector<pair<int,int>> getResults();
     int getMaxFlow();
+    unordered_map<string, City> getCities();
 
     string checkCity(string s);
     string checkReservoir(string s);

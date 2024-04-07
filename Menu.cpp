@@ -8,7 +8,6 @@
  * @brief Loads the information of the reservoirs, stations, cities and pipes.
  * This function calls the functions that load the information of the reservoirs,
  * stations, cities and pipes and stores them in the respective unordered map.
- * @param None
  * @return None
  */
 void Menu::loadInfos() {
@@ -25,6 +24,7 @@ void Menu::loadInfos() {
  * vertex with a weight corresponding to the maximum delivery of the reservoir. If it represents a city ('C') an
  * edge is added from the city vertex to the target vertex with a weight corresponding to the demand of the city.
  * @param g Pointer to the graph.
+ * Complexity O(V), V: nºof vertices
  * @return None
  */
 void Menu::addSuper(Graph<string> *g) {
@@ -152,6 +152,7 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
  * @param g Pointer to the graph.
  * @param source String "source".
  * @param target String "target".
+ * Complexity O(V * E^2), V: nºof vertices, E: nºof vertices
  * @return The total flow sent from the source to the target.
  */
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
@@ -171,6 +172,7 @@ double Menu::edmondsKarp(Graph<string> *g,string source, string target){
  * This function initializes the results vector with values of (0,0) for each city. Then it
  * computes the maximum flow using the Edmonds-Karp algorithm and finally updates the results
  * vector with the flow and weight values of edges from cities to the target vertex in the graph.
+ * Complexity O(V * E^2), V: nºof vertices, E: nºof vertices
  * @return None
  */
 void Menu::saveResults() {
@@ -195,6 +197,7 @@ void Menu::saveResults() {
  * value. If the size of the string is 3 it returns the integer value of the last character
  * and if it is not, returns the integer value of the last 2 characters of the string.
  * @param s The string representing the city identifier.
+ * Complexity O(1)
  * @return The numerical value of the city identifier.
  */
 int Menu::numCity(string s) {
@@ -524,7 +527,13 @@ void Menu::diffRmPipe() {
     }
 }
 
-//costinha
+/**
+ * @brief Computes the average of differences between capacity and flow for each pipe
+ * Also computes the max difference value passed by argument
+ * @param maxDiff Int to put the value of the max difference.
+ * Complexity O(E), E : nºof edges
+ * @return The value of the average
+ */
 double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     double total = 0;
     int c = 0;
@@ -540,7 +549,11 @@ double Menu::avgDiffereceFlowCapacity(int& maxDiff){
     return total / c;
 }
 
-//costinha
+/**
+ * @brief Computes the variance of differences between capacity and flow for each pipe
+ * Complexity O(E), E : nºof edges
+ * @return The value of the variance
+ */
 double Menu::varianceOfDifferences(){
     int maxDiff = 0;
     int c = 0;
@@ -554,7 +567,7 @@ double Menu::varianceOfDifferences(){
             c++;
         }
     }
-    return sqrt(total/(c-1));
+    return total/(c-1);
 }
 
 /**
@@ -562,6 +575,7 @@ double Menu::varianceOfDifferences(){
  * This function initializes an unordered map to store the delivered water amounts for each city. It
  * iterates through the results vector and calculates the deficit for each city by subtracting the flow
  * from the weight. If the deficit is positive it shows a message indicating the deficit for that city.
+ * Complexity O(C), C: nºof cities
  * @return None
  */
 void Menu::waterDeficit() {
@@ -574,13 +588,20 @@ void Menu::waterDeficit() {
     while (i < results.size()) {
         double deficit = results[i].second - results[i].first;
         if (deficit > 0) {
-            cout << "C_" << i << ": " << deficit << " m3/sec -> " << results[i].first << " || " << results[i].second << endl;
+            cout << "(C_" << i << ") "<< cities.find("C_"+ to_string(i))->second.getName()<< ": " << deficit << " m3/sec -> " << results[i].first << " || " << results[i].second << endl;
         }
         i++;
     }
 }
 
-//costinha
+/**
+ * @brief Finds if there is a cycle between two vertex
+ * Checks if the target is in the path of the source
+ * @param s Source vertex.
+ * @param t Target vertex.
+ * Complexity O(E), E : nºof edges
+ * @return True if there is a cycle, False otherwise
+ */
 template <class T>
 bool isCycle(Vertex<T> *s, Vertex<T> *t){
     if (s == t) return true;
@@ -590,7 +611,13 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
     }
     return false;
 }
-
+/**
+ * @brief Finds the longest paths with capacity to hold a flow from a given source
+ * @param s Source vertex.
+ * @param flow Int flow of the new path
+ * Complexity O(V + E^2), E : nºof edges, V : nºof vertices
+ * @return void
+ */
 void Menu::reweightEdge(Vertex<string> *s, int flow){
     for (auto v : graph.getVertexSet()){
         v->setVisited(false);
@@ -611,7 +638,14 @@ void Menu::reweightEdge(Vertex<string> *s, int flow){
         }
     }
 }
-
+/**
+ * @brief Balance algorithm to minimize the differences between capacity and flow for each pipe
+ * This function redirects the flow of an edge if there is a longer path
+ * Half the incoming flow goes to the new path and the original edge get his flow cut in half
+ * Complexity O(K * E * (V + E^2)), k : nºof balances while the graph is improving
+ * E : nºof edges, V : nºof vertices
+ * @return void
+ */
 void Menu::balance(){
     bool change = true;
     while (change){
@@ -629,6 +663,14 @@ void Menu::balance(){
             }
         }
     }
+}
+/**
+ * @brief Get the cities map
+ * Getter function that returns the mapping between the code of the city and his structure
+ * @return The cities map
+ */
+unordered_map<string, City> Menu::getCities(){
+    return cities;
 }
 
 
