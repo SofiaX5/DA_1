@@ -103,7 +103,7 @@ void DisplayMenu::MaxFlow(){
             MaxFlowAll();
             break;
         case 0:
-            CloseMenu();
+            Base();
         default:
             break;
     }
