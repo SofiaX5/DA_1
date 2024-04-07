@@ -233,7 +233,14 @@ vector<pair<int, int>> Menu::getResults() { return results; }
  */
 int Menu::getMaxFlow() { return maxFlox; }
 
-
+/**
+ * @brief Check if a city exists.
+ * This function searches for the city by its code and by its name. If the city is
+ * found it returns the city code. If it isn't, it returns an empty string.
+ * @param s String with either the city code or name to be checked.
+ * @return Returns a string with the city's code if the city is found and an empty
+ * string ("") if it isn't.
+ */
 string Menu::checkCity(string s){
     auto k = cities.find(s);
     if (k != nullptr) return s;
@@ -243,6 +250,14 @@ string Menu::checkCity(string s){
     return "";
 }
 
+/**
+ * @brief Check if a reservoir exists.
+ * This function searches for the reservoir by its code and by its name. If the reservoir is
+ * found it returns the reservoir code. If it isn't, it returns an empty string.
+ * @param s String with either the reservoir code or name to be checked.
+ * @return Returns a string with the reservoir's code if the reservoir is found and an empty
+ * string ("") if it isn't.
+ */
 string Menu::checkReservoir(string s){
     auto k = reservoirs.find(s);
     if (k != nullptr) return s;
@@ -252,47 +267,75 @@ string Menu::checkReservoir(string s){
     return "";
 }
 
+/**
+ * @brief Checks if a station exists.
+ * This function searches for the station by its code. If the station is found it returns
+ * the station code. If it isn't, it returns an empty string.
+ * @param s The string with the station code.
+ * @return Returns the string with the station code if the station is found and an empty
+ * string ("") if it isn't.
+ */
 string Menu::checkStation(string s){
     auto k = stations.find(s);
     if (k != nullptr) return s;
-    string concat = "PS_" + s;
-    k = stations.find(concat);
-    if (k != nullptr) return s;
     return "";
 }
 
+/**
+ * @brief Checks if a vertex exists.
+ * This function checks if a given string has the code of a city, reservoir or station (or name of the city and reservoir).
+ * If the string is any of them it returns the corresponding code. If it isn't, it returns an empty string.
+ * @param s The string with either a city code, city name, reservoir code, reservoir name or station code.
+ * @return If the string is a city, reservoir, or station returns the corresponding code. If it isn't
+ * returns an empty string.
+ */
 string Menu::checkVertex(string s) {
     string v = checkCity(s);
     if (!v.empty()) return v;
-
     v = checkReservoir(s);
     if (!v.empty()) return v;
-
     v = checkStation(s);
     if (!v.empty()) return v;
-
     return "";
 }
 
+/**
+ * @brief Checks if a pipeline exists.
+ * This function checks if there is a pipeline between two given vertices (cities, reservoirs or stations).
+ * It verifies if both vertices exist in the graph and then checks if there is an edge between them.
+ * @param s1 String with the code of the first vertex.
+ * @param s2 String with the code of the second vertex.
+ * @return True if exists a pipeline between the two vertices and false if it doesn't exist.
+ */
 bool Menu::checkPipeline(string s1, string s2) {
     if (checkVertex(s1).empty() || checkVertex(s2).empty())
         return false;
-
     auto v1 = graph.findVertex(s1);
     for (auto adj: v1->getAdj())
         if (adj->getDest()->getInfo() == s2)
             return true;
-
     return false;
 }
 
+/**
+ * @brief Clears the flow of the graph.
+ * This function puts the value of the flow of all edges in the graph to zero. It goes through
+ * all vertices in the graph and sets the flow of each outgoing edge to zero.
+ * @return none
+ */
 void Menu::clearFlowGraph() {
     for (auto v: graph.getVertexSet())
         for (auto e: v->getAdj())
             e->setFlow(0);
 }
 
-
+/**
+ * @brief Copies a graph.
+ * This function copies all vertices and edges from the base graph to the target graph.
+ * @param base Pointer to the base graph to copy from.
+ * @param g Pointer to the target graph to copy to.
+ * @return none
+ */
 void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
     for (auto vertex: base->getVertexSet())      // 1º Copy all vertexes
         g->addVertex(vertex->getInfo());
@@ -302,18 +345,47 @@ void Menu::copyGraph(Graph<string> *base, Graph<string> *g) {
             g->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
 }
 
+/**
+ * @brief Removes a reservoir or a station.
+ * This function marks a reservoir or station vertex in the graph as removed by
+ * setting the removed flag of that vertex to true.
+ * @param code The code of the reservoir or station to be removed.
+ * @return none
+ */
 void Menu::removeReservoirOrStation(string code) {
     graph.findVertex(code)->setRemoved(true);
 }
 
+
+/**
+ * @brief Adds a reservoir or a station.
+ * This function marks a reservoir or station vertex in the graph as not removed by
+ * setting the removed flag of that vertex to true.
+ * @param code The code of the reservoir or station to be added.
+ * @return none
+ */
 void Menu::addReservoirOrStation(string code) {
     graph.findVertex(code)->setRemoved(false);
 }
 
+/**
+ * @brief Removes a pipeline.
+ * This function removes the pipeline between the source ('codeSour') and destination ('codeDest') vertices.
+ * @param codeSour A string with the code of the source vertex of the pipeline to be removed.
+ * @param codeDest A string with the code of the destination vertex of the pipeline to be removed.
+ * @return none
+ */
 void Menu::removePipeline(string codeSour, string codeDest) {
     graph.removeEdge(codeSour, codeDest);
 }
 
+/**
+ * @brief Adds a pipeline.
+ * This function adds the pipeline between the source ('codeSour') and destination ('codeDest') vertices.
+ * @param codeSour A string with the code of the source vertex of the pipeline to be added.
+ * @param codeDest A string with the code of the destination vertex of the pipeline to be added.
+ * @return none
+ */
 void Menu::addPipeline(string codeSour, string codeDest) {
     Vertex<string>* v = baseGraph.findVertex(codeSour);
     for (auto e: v->getAdj())
@@ -321,6 +393,13 @@ void Menu::addPipeline(string codeSour, string codeDest) {
             graph.addEdge(codeSour, codeDest, e->getWeight());
 }
 
+/**
+ * @brief Restores elements that were previously removed from the graph.
+ * This function receives a vector of the codes of the reservoirs, stations or pipelines
+ * removed and adds them back to the graph.
+ * @param v A vector containing codes of elements that were eliminated.
+ * @return none
+ */
 void Menu::restore(vector<string> v) {
     for (string code: v) {
         if (code.size() <= 5)
@@ -332,6 +411,12 @@ void Menu::restore(vector<string> v) {
     }
 }
 
+/**
+ * @brief Saves the new flow results after the changes.
+ * This function saves the previous flow results, recalculates the maximum flow in
+ * the modified graph and updates the flow results.
+ * @return A vector with the new flow results for each city.
+ */
 vector<int> Menu::saveNewResults() {
     vector<int> new_res;
     for (int i = 0; i < cities.size()+1; i++) new_res.push_back(results[i].first);
@@ -349,6 +434,13 @@ vector<int> Menu::saveNewResults() {
     return new_res;
 }
 
+/**
+ * @brief Computes the differences in flow capacities for each city.
+ * This function compares the flow stored in the results vector with the provided vector
+ * with new flow capacities and stores the cities where the flow capacities have changed.
+ * @param vect A vector containing the new flow capacities for each city.
+ * @return A vector of pairs with the id of the affected cities and their new flow capacities.
+ */
 vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     vector<pair<int, int>> affected;
     for (int i = 1; i < cities.size()+1; i++)
@@ -358,7 +450,13 @@ vector<pair<int, int>> Menu::diffCities(vector<int> vect) {
     return affected;
 }
 
-
+/**
+ * @brief Computes the differences in the flow after removing pumping stations.
+ * This function loops over all pumping stations, removes them from the graph temporarily,
+ * computes the new flow capacities and identifies the affected cities. It also prints the
+ * changes in the flow for each affected city.
+ * @return none
+ */
 void Menu::diffRmStation() {
     cout << "Remove pumping station -----------" << endl;
     cout << "City: before -> after || demand" << endl << endl;
@@ -382,6 +480,12 @@ void Menu::diffRmStation() {
     }
 }
 
+/**
+ * @brief Computes the differences in the flow after removing pipes.
+ * This function loops over all pipes, removes them from the graph temporarily, computes the new flow capacities and
+ * identifies the affected cities. It also prints the changes in the flow for each affected city.
+ * @return none
+ */
 void Menu::diffRmPipe() {
     cout << "Remove pipelines --------------------------" << endl;
     cout << "Affected City: pipe source -> pipe target | Water deficit from original" << endl << endl;
@@ -454,7 +558,6 @@ double Menu::varianceOfDifferences(){
 }
 
 /**
- * flow weight
  * @brief Calculates and shows the water deficit for each city if it is positive.
  * This function initializes an unordered map to store the delivered water amounts for each city. It
  * iterates through the results vector and calculates the deficit for each city by subtracting the flow
