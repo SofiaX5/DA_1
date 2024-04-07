@@ -11,7 +11,6 @@ void Menu::loadInfos() {
     Data::loadStations(&graph, &stations);
     Data::loadCities(&graph, &cities);
     Data::loadPipes(&graph);
-    for (auto v : graph.getVertexSet()) v->setIndegree(0);
 }
 
 void Menu::addSuper(Graph<string> *g) {
@@ -77,9 +76,7 @@ double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
 
 template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
-    int k = 0;
     for (auto v = t; v != s; ) {
-        k++;
         auto e = v->getPath();
         double flow = e->getFlow();
         if (e->getDest() == v) {
@@ -91,7 +88,6 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
             v = e->getDest();
         }
     }
-    cout << "!" << k << endl;
 }
 
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
@@ -347,12 +343,11 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
     return false;
 }
 
-void Menu::reweightEdge(string source, string target, int flow){
+void Menu::reweightEdge(Vertex<string> *s, int flow){
     for (auto v : graph.getVertexSet()){
         v->setVisited(false);
         v->setPath(nullptr);
     }
-    auto s = graph.findVertex(source);
     s->setVisited(true);
     std::queue<Vertex<string> *> q;
     q.push(s);
@@ -377,10 +372,10 @@ void Menu::balance(){
             if (v->getInfo() == "source" || v->getInfo() == "target" || v->getInfo()[0] == 'C') continue;
             for (auto e : v->getAdj()){
                 if (e->getFlow() == 0) continue;
-                reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
+                reweightEdge(v, e->getFlow());
                 if (e->getDest()->getPath() != nullptr && e->getDest()->getPath() != e){
-                    augmentFlowAlongPath(v,e->getDest(),e->getFlow());
-                    e->setFlow(0);
+                    augmentFlowAlongPath(v,e->getDest(),e->getFlow()/2);
+                    e->setFlow(e->getFlow()/2);
                     change = true;
                 }
             }

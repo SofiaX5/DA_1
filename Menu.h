@@ -49,7 +49,7 @@ public:
     double avgDiffereceFlowCapacity(int& maxDiff);
     double varianceOfDifferences();
     void balance();
-    void reweightEdge(string source, string target, int flow);
+    void reweightEdge(Vertex<string> *s, int flow);
 
     void waterDeficit();
 };
