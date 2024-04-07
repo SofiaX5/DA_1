@@ -153,7 +153,7 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
  * @param source String "source".
  * @param target String "target".
  * @return The total flow sent from the source to the target.
- * @details Complexity O(V * E^2), V: number of vertices, E: number of vertices.
+ * @details Complexity O(V * E^2), V: number of vertices, E: number of edges.
  */
 double Menu::edmondsKarp(Graph<string> *g,string source, string target){
     double total = 0; clearFlowGraph();
@@ -509,7 +509,9 @@ void Menu::diffRmStation() {
  * @brief Computes the differences in the flow after removing pipes.
  * This function loops over all pipes, removes them from the graph temporarily, computes the new flow capacities and
  * identifies the affected cities. It also prints the changes in the flow for each affected city.
- * @return none
+ * @return none.
+ * @details Complexity O(E^2*C), E=number of edges, C=number of cities.
+
  */
 void Menu::diffRmPipe() {
     cout << "Remove pipelines --------------------------" << endl;
