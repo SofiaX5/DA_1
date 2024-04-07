@@ -508,7 +508,7 @@ void Menu::diffRmStation() {
  */
 void Menu::diffRmPipe() {
     cout << "Remove pipelines --------------------------" << endl;
-    cout << "Affected City: pipe source -> pipe target | Water deficit from original" << endl << endl;
+    cout << "Affected City: pipe source -> pipe target | Water deficit/increase from initial" << endl << endl;
 
     map<int, vector<pair<string,string>>> mapCities;
     map<int, vector<int>> mapDefic;
@@ -536,8 +536,10 @@ void Menu::diffRmPipe() {
         int ind = 0;
         for (pair<string,string> p: mapCities[i]) {
             int def = results[i].first - mapDefic[i][ind];
-            if (def != 0)
-                cout << p.first << " -> " << p.second << " || Deficit: " << def << endl;
+            if (def > 0)
+                cout << p.first << " -> " << p.second << " || Deficit: -" << def << endl;
+            else if (def < 0)
+                cout << p.first << " -> " << p.second << " || Increase: +" << -def << endl;
             ind++;
         }
         cout << endl << endl;
@@ -584,6 +586,7 @@ double Menu::varianceOfDifferences(){
             c++;
         }
     }
+
     return total/(c-1);
 }
 
