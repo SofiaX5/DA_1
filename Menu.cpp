@@ -488,54 +488,41 @@ bool isCycle(Vertex<T> *s, Vertex<T> *t){
     return false;
 }
 
-//costinha
-pair<double,int> Menu::reweightEdge(string source, string target, int flow){
+void Menu::reweightEdge(Vertex<string> *s, int flow){
     for (auto v : graph.getVertexSet()){
         v->setVisited(false);
         v->setPath(nullptr);
-        v->setCombin({0,0});
     }
-    auto s = graph.findVertex(source);
     s->setVisited(true);
-    s->setCombin({flow, 0});
     std::queue<Vertex<string> *> q;
     q.push(s);
     while(!q.empty()) {
         auto v = q.front();
         q.pop();
         for(auto e: v->getAdj()) {
-            auto w = e->getDest();
-            double residual = e->getWeight() - e->getFlow();
-            if (residual > 0 && !isCycle(v,w) && (w->getInfo() == target || (w->getInfo()[0] == 'P'))){
-                if (!w->isVisited()){
-                    w->setVisited(true);
-                    w->setPath(e);
-                    w->setCombin({min(v->getCombin().first,residual),v->getCombin().second+1});
-                    q.push(w);
-                }else{
-                    int newV = min(v->getCombin().first,residual) * (v->getCombin().second+1);
-                    int lastV = w->getCombin().first * w->getCombin().second;
-                    if (newV > lastV){
-                        w->setCombin({min(e->getOrig()->getCombin().first,residual),e->getOrig()->getCombin().second+1});
-                        w->setPath(e);
-                        q.push(w);
-                    }
-                }
-            }
+            auto d = e->getDest();
+            int residual = e->getWeight() - e->getFlow();
+            if (residual < flow || isCycle(v,d) || d->getInfo()[0] == 'C') continue;
+            d->setPath(e);
+            q.push(d);
         }
     }
-    auto v = graph.findVertex(target);
-    return v->getCombin();
 }
 
-//costinha
 void Menu::balance(){
-    for (auto v : graph.getVertexSet()){
-        for (auto e : v->getAdj()){
-            auto k = reweightEdge(v->getInfo(),e->getDest()->getInfo(),e->getFlow());
-            if (k.first*k.second > e->getFlow()){
-                augmentFlowAlongPath(v,e->getDest(),k.first);
-                e->setFlow(0);
+    bool change = true;
+    while (change){
+        change = false;
+        for (auto v : graph.getVertexSet()){
+            if (v->getInfo() == "source" || v->getInfo() == "target" || v->getInfo()[0] == 'C') continue;
+            for (auto e : v->getAdj()){
+                if (e->getFlow() == 0) continue;
+                reweightEdge(v, e->getFlow());
+                if (e->getDest()->getPath() != nullptr && e->getDest()->getPath() != e){
+                    augmentFlowAlongPath(v,e->getDest(),e->getFlow()/2);
+                    e->setFlow(e->getFlow()/2);
+                    change = true;
+                }
             }
         }
     }
