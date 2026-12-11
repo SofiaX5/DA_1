@@ -260,7 +260,7 @@ unordered_map<string, City> Menu::getCities(){
  */
 string Menu::checkCity(string s){
     auto k = cities.find(s);
-    if (k != nullptr) return s;
+    if (k != cities.end()) return s;
     for (auto pair : cities) {
         if (pair.second.getName() == s) return pair.first;
     }
@@ -278,7 +278,7 @@ string Menu::checkCity(string s){
  */
 string Menu::checkReservoir(string s){
     auto k = reservoirs.find(s);
-    if (k != nullptr) return s;
+    if (k != reservoirs.end()) return s;
     for (auto pair : reservoirs) {
         if (pair.second.getName() == s) return pair.first;
     }
@@ -296,7 +296,7 @@ string Menu::checkReservoir(string s){
  */
 string Menu::checkStation(string s){
     auto k = stations.find(s);
-    if (k != nullptr) return s;
+    if (k != stations.end()) return s;
     return "";
 }
 

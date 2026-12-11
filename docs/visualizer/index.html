@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Supply Network: max-flow visualizer</title>
+  <meta name="description" content="Interactive simulation of Edmonds-Karp max-flow and a flow-balancing heuristic on Portugal's water supply network.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="stage" aria-label="Network map">
+      <svg id="map" role="img" aria-label="Water supply network map"></svg>
+      <div class="legend" aria-hidden="true">
+        <div class="legend-row"><span class="sw sw-res"></span>Reservoir</div>
+        <div class="legend-row"><span class="sw sw-sta"></span>Pumping station</div>
+        <div class="legend-row"><span class="sw sw-city"></span>City (ring = demand met)</div>
+        <div class="legend-row legend-grad"><span>Pipe usage</span><span class="grad"></span><span class="grad-labels"><i>0%</i><i>100%</i></span></div>
+      </div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <header class="panel-head">
+        <h1>Water Supply Network</h1>
+        <p class="sub">Max-flow simulation of a national water network</p>
+        <div class="seg" role="tablist" aria-label="Dataset">
+          <button data-ds="portugal" class="on">Portugal</button>
+          <button data-ds="madeira">Madeira</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Mode">
+        <button data-tab="flow" class="on"><b>1</b>Max flow</button>
+        <button data-tab="balance"><b>2</b>Balance</button>
+        <button data-tab="whatif"><b>3</b>What if</button>
+      </nav>
+
+      <div class="tab-body" data-body="flow">
+        <p class="explain">Edmonds-Karp pushes water from a <em>super source</em> (feeding every reservoir) to a <em>super sink</em> (fed by every city), one shortest augmenting path at a time.</p>
+        <div class="big">
+          <div><span class="big-num" id="totalFlow">0</span><span class="big-unit">m³/s delivered</span></div>
+          <div class="big-side"><span id="totalDemand">0</span> m³/s demanded</div>
+        </div>
+        <div class="progress"><div id="flowBar"></div></div>
+        <p class="step-log" id="stepLog">Press play to start.</p>
+        <div class="controls">
+          <button id="play" class="primary">Play</button>
+          <button id="step">Step</button>
+          <button id="finish">Finish</button>
+          <button id="reset" class="ghost">Reset</button>
+          <label class="speed">Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+        </div>
+      </div>
+
+      <div class="tab-body" data-body="balance" hidden>
+        <p class="explain">Max flow saturates some pipes and leaves others idle. The balancing heuristic moves half of a pipe's flow onto a longer route with spare capacity, repeating while it improves. Every city still gets the same water.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Avg. spare capacity</span><span class="stat-val" id="sAvg">-</span><span class="stat-from" id="sAvg0"></span></div>
+          <div class="stat"><span class="stat-label">Variance</span><span class="stat-val" id="sVar">-</span><span class="stat-from" id="sVar0"></span></div>
+          <div class="stat"><span class="stat-label">Max spare</span><span class="stat-val" id="sMax">-</span><span class="stat-from" id="sMax0"></span></div>
+        </div>
+        <div class="progress"><div id="balBar"></div></div>
+        <p class="step-log" id="balLog">Spare capacity = capacity − flow, per pipe. Lower variance means a more even load.</p>
+        <div class="controls">
+          <button id="balRun" class="primary">Run balancing</button>
+          <button id="balReset" class="ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="tab-body" data-body="whatif" hidden>
+        <p class="explain">Click a <b>reservoir</b>, <b>pumping station</b> or <b>pipe</b> on the map to take it out of service. Max flow is recomputed and the affected cities are listed.</p>
+        <div class="chips" id="removedList"><span class="muted">Nothing removed yet.</span></div>
+        <div class="controls">
+          <button id="wiReset" class="ghost">Restore network</button>
+        </div>
+      </div>
+
+      <section class="cities">
+        <div class="cities-head"><span id="citiesTitle">Cities</span><span class="muted" id="citiesHint">flow / demand</span></div>
+        <ol id="cityList"></ol>
+      </section>
+
+      <footer class="foot">
+        A JavaScript port of the project's C++ algorithms, checked against the original program's output.
+        <a href="https://github.com/SofiaX5/DA_1" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="datasets.js"></script>
+  <script src="flow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

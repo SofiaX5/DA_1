@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#8b9bb7"/>
+    </marker>
+    <style>
+      .box { fill: #14203a; stroke: #2f4268; stroke-width: 1.5; }
+      .hl { stroke: #38bdf8; }
+      .t { fill: #e6edf7; font-size: 15px; font-weight: 700; }
+      .d { fill: #8b9bb7; font-size: 12px; }
+      .e { stroke: #8b9bb7; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+      .lbl { fill: #8b9bb7; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    </style>
+  </defs>
+  <rect width="1000" height="440" rx="16" fill="#0a1120"/>
+
+  <!-- C++ program -->
+  <text x="30" y="40" class="lbl">C++ PROGRAM (Projeto1)</text>
+  <rect x="30" y="56" width="150" height="56" rx="10" class="box"/>
+  <text x="105" y="82" text-anchor="middle" class="t">main.cpp</text>
+  <text x="105" y="100" text-anchor="middle" class="d">entry point</text>
+
+  <rect x="230" y="56" width="250" height="72" rx="10" class="box"/>
+  <text x="250" y="82" class="t">DisplayMenu</text>
+  <text x="250" y="101" class="d">terminal menus, input validation,</text>
+  <text x="250" y="117" class="d">prints results</text>
+
+  <rect x="230" y="168" width="250" height="140" rx="10" class="box hl"/>
+  <text x="250" y="194" class="t">Menu</text>
+  <text x="250" y="214" class="d">addSuper: super source / sink</text>
+  <text x="250" y="231" class="d">edmondsKarp: max flow</text>
+  <text x="250" y="248" class="d">waterDeficit: cities short of water</text>
+  <text x="250" y="265" class="d">balance + avg / variance stats</text>
+  <text x="250" y="282" class="d">remove / restore reservoirs, stations,</text>
+  <text x="250" y="298" class="d">pipes and diff the affected cities</text>
+
+  <rect x="530" y="168" width="200" height="72" rx="10" class="box"/>
+  <text x="550" y="194" class="t">Graph&lt;T&gt;</text>
+  <text x="550" y="213" class="d">Vertex, Edge (flow, path,</text>
+  <text x="550" y="229" class="d">removed flag); course template</text>
+
+  <rect x="30" y="168" width="150" height="72" rx="10" class="box"/>
+  <text x="50" y="194" class="t">Data</text>
+  <text x="50" y="213" class="d">CSV loaders for the</text>
+  <text x="50" y="229" class="d">four dataset files</text>
+
+  <rect x="30" y="280" width="150" height="72" rx="10" class="box"/>
+  <text x="50" y="306" class="t">Model</text>
+  <text x="50" y="325" class="d">Reservoir, Station,</text>
+  <text x="50" y="341" class="d">City</text>
+
+  <rect x="530" y="280" width="200" height="72" rx="10" class="box"/>
+  <text x="550" y="306" class="t">Data/*.csv</text>
+  <text x="550" y="325" class="d">Portugal (127 nodes, 173 pipes)</text>
+  <text x="550" y="341" class="d">Madeira (26 nodes, 41 pipes)</text>
+
+  <path class="e" d="M180,84 L228,88"/>
+  <path class="e" d="M355,128 L355,166"/>
+  <path class="e" d="M480,204 L528,204"/>
+  <path class="e" d="M230,204 L182,204"/>
+  <path class="e" d="M105,240 L105,278"/>
+  <path class="e" d="M180,232 L205,232 L205,390 L630,390 L630,356"/><text x="400" y="406" class="d" text-anchor="middle">reads</text>
+
+  <!-- Visualizer -->
+  <line x1="770" y1="30" x2="770" y2="415" stroke="#22314f" stroke-dasharray="4 5"/>
+  <text x="800" y="40" class="lbl">WEB VISUALIZER (docs/)</text>
+  <rect x="800" y="56" width="170" height="72" rx="10" class="box"/>
+  <text x="818" y="82" class="t">datasets.js</text>
+  <text x="818" y="101" class="d">built from Data/*.csv +</text>
+  <text x="818" y="117" class="d">traced map layout</text>
+  <rect x="800" y="168" width="170" height="72" rx="10" class="box hl"/>
+  <text x="818" y="194" class="t">flow.js</text>
+  <text x="818" y="213" class="d">line-by-line JS port of</text>
+  <text x="818" y="229" class="d">Graph.h + Menu.cpp</text>
+  <rect x="800" y="280" width="170" height="72" rx="10" class="box"/>
+  <text x="818" y="306" class="t">app.js</text>
+  <text x="818" y="325" class="d">SVG map, step replay,</text>
+  <text x="818" y="341" class="d">what-if editing</text>
+  <path class="e" d="M885,128 L885,166"/>
+  <path class="e" d="M885,240 L885,278"/>
+  <path class="e" d="M732,316 Q765,360 798,330" stroke-dasharray="4 4"/>
+  <text x="800" y="392" class="d">tools/verify.js checks flow.js against</text>
+  <text x="800" y="408" class="d">the C++ program's printed results.</text>
+  <path class="e" d="M732,204 L798,204" stroke-dasharray="4 4"/>
+  <text x="742" y="196" class="d" font-size="10">port</text>
+</svg>

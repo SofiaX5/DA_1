@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0L10,5L0,10z" fill="#8b9bb7"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="400" rx="16" fill="#0a1120"/>
+  <text x="500" y="38" text-anchor="middle" fill="#e6edf7" font-size="20" font-weight="700">The water network as a flow network</text>
+  <text x="500" y="62" text-anchor="middle" fill="#8b9bb7" font-size="13">Edge capacity in m³/s. Edmonds-Karp computes the max flow from the super source to the super sink.</text>
+
+  <!-- column labels -->
+  <g fill="#8b9bb7" font-size="12" font-weight="600" text-anchor="middle" letter-spacing=".08em">
+    <text x="80" y="110">SUPER SOURCE</text>
+    <text x="300" y="110">RESERVOIRS</text>
+    <text x="500" y="110">PUMPING STATIONS</text>
+    <text x="700" y="110">CITIES</text>
+    <text x="920" y="110">SUPER SINK</text>
+  </g>
+
+  <!-- edges source -> reservoirs -->
+  <g stroke="#8b9bb7" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M104,230 L272,170"/><path d="M104,230 L272,230"/><path d="M104,230 L272,290"/>
+    <path d="M328,170 L478,170"/><path d="M328,230 L478,230"/><path d="M328,290 L478,290"/><path d="M328,170 L478,230"/>
+    <path d="M522,170 L674,170"/><path d="M522,230 L674,230"/><path d="M522,290 L674,290"/><path d="M522,230 L674,290"/>
+    <path d="M726,170 L896,230"/><path d="M726,230 L896,230"/><path d="M726,290 L896,230"/>
+  </g>
+  <!-- bidirectional pipe between stations -->
+  <path d="M500,190 L500,210" stroke="#8b9bb7" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- nodes -->
+  <circle cx="80" cy="230" r="24" fill="#14203a" stroke="#e6edf7" stroke-width="2"/>
+  <text x="80" y="235" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">S</text>
+  <circle cx="920" cy="230" r="24" fill="#14203a" stroke="#e6edf7" stroke-width="2"/>
+  <text x="920" y="235" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">T</text>
+  <g fill="rgba(59,130,246,.25)" stroke="#3b82f6" stroke-width="2">
+    <circle cx="300" cy="170" r="22"/><circle cx="300" cy="230" r="22"/><circle cx="300" cy="290" r="22"/>
+  </g>
+  <g fill="#e6edf7" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="300" y="174">R_1</text><text x="300" y="234">R_2</text><text x="300" y="294">R_…</text>
+  </g>
+  <g fill="#94a3b8"><circle cx="500" cy="170" r="10"/><circle cx="500" cy="230" r="10"/><circle cx="500" cy="290" r="10"/></g>
+  <g fill="#cbd5e1" font-size="11" text-anchor="start">
+    <text x="514" y="160">PS_1</text><text x="514" y="250">PS_2</text><text x="514" y="310">PS_…</text>
+  </g>
+  <g fill="#0b1426" stroke="#34d399" stroke-width="4">
+    <circle cx="700" cy="170" r="22"/><circle cx="700" cy="230" r="22"/>
+  </g>
+  <circle cx="700" cy="290" r="22" fill="#0b1426" stroke="#2d3c5a" stroke-width="4"/>
+  <path d="M700,268 A22,22 0 1 1 681,301" fill="none" stroke="#f87171" stroke-width="4"/>
+  <g fill="#e6edf7" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="700" y="174">C_1</text><text x="700" y="234">C_2</text><text x="700" y="294">C_…</text>
+  </g>
+
+  <!-- capacity annotations -->
+  <g font-size="12" fill="#fbbf24">
+    <text x="130" y="330">capacity = reservoir</text>
+    <text x="130" y="346">max delivery</text>
+    <text x="370" y="330">capacity = pipe capacity</text>
+    <text x="370" y="346">(one-way or both ways)</text>
+    <text x="770" y="330">capacity = city demand</text>
+  </g>
+  <text x="500" y="380" text-anchor="middle" fill="#8b9bb7" font-size="12">A city whose edge to T is not saturated is short of water (red ring); the gap is its deficit.</text>
+</svg>

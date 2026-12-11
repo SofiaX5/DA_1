@@ -1,0 +1,39 @@
+{
+  "title": "Water Supply Management",
+  "tagline": "Max-flow analysis of Portugal's water network: who gets water, who falls short, and what breaks when part of it fails.",
+  "year": 2024,
+  "context": "University course (FEUP – Desenho de Algoritmos, L.EIC, 2023/24)",
+  "team": [
+    { "name": "Alexandre Costa", "role": "Max flow (Edmonds-Karp), flow balancing heuristic and statistics, CSV parsing, complexity analysis" },
+    { "name": "Sofia Gonçalves", "role": "Graph setup, network changes and affected-city analysis, terminal menu" },
+    { "name": "Beatriz Bernardo", "role": "Water-deficit report, balancing menu, Doxygen documentation" }
+  ],
+  "myRole": "Implemented the core algorithms: Edmonds-Karp max flow with a super source and super sink, the flow balancing heuristic and its statistics, and the CSV parsing. Later built the interactive web visualizer (a verified JavaScript port of the C++ algorithms).",
+  "tags": ["algorithms", "graphs", "max-flow", "cpp", "university", "visualization"],
+  "tech": ["C++17", "CMake", "Edmonds-Karp", "BFS", "Doxygen", "JavaScript", "SVG"],
+  "highlights": [
+    "Models reservoirs, pumping stations, cities and pipes as one flow network with a super source and super sink: a single Edmonds-Karp run (O(V·E²)) gives every city's maximum supply",
+    "Original flow balancing heuristic that reroutes half of a pipe's flow onto longer routes with spare capacity: variance of spare capacity −13% on Portugal and −61% on Madeira, with every city's supply unchanged",
+    "Resilience analysis: take reservoirs, stations or pipes offline and see which cities lose water and by how much",
+    "Interactive visualizer replaying the 83 augmenting paths and 6,907 balancing moves on a map of Portugal, checked pipe by pipe against the C++ program"
+  ],
+  "media": {
+    "hero": "media/hero.gif",
+    "thumbnail": "media/thumbnail.png",
+    "screenshots": [
+      "media/screenshots/01-max-flow.png",
+      "media/screenshots/02-balance.png",
+      "media/screenshots/03-what-if.png",
+      "media/screenshots/04-madeira.png",
+      "media/screenshots/05-terminal.png",
+      "media/screenshots/06-slides-class-diagram.png"
+    ],
+    "clips": ["media/clips/visualizer-demo.mp4"]
+  },
+  "links": {
+    "repo": "https://github.com/SofiaX5/DA_1",
+    "video": "",
+    "demo": "",
+    "report": "slides.pdf"
+  }
+}
